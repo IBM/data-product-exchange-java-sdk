@@ -23,7 +23,91 @@ public class DQServerMapping extends GenericModel {
   protected String server;
   protected DQConnection connection;
 
+  /**
+   * Builder.
+   */
+  public static class Builder {
+    private String server;
+    private DQConnection connection;
+
+    /**
+     * Instantiates a new Builder from an existing DQServerMapping instance.
+     *
+     * @param dqServerMapping the instance to initialize the Builder with
+     */
+    private Builder(DQServerMapping dqServerMapping) {
+      this.server = dqServerMapping.server;
+      this.connection = dqServerMapping.connection;
+    }
+
+    /**
+     * Instantiates a new builder.
+     */
+    public Builder() {
+    }
+
+    /**
+     * Instantiates a new builder with required properties.
+     *
+     * @param server the server
+     * @param connection the connection
+     */
+    public Builder(String server, DQConnection connection) {
+      this.server = server;
+      this.connection = connection;
+    }
+
+    /**
+     * Builds a DQServerMapping.
+     *
+     * @return the new DQServerMapping instance
+     */
+    public DQServerMapping build() {
+      return new DQServerMapping(this);
+    }
+
+    /**
+     * Set the server.
+     *
+     * @param server the server
+     * @return the DQServerMapping builder
+     */
+    public Builder server(String server) {
+      this.server = server;
+      return this;
+    }
+
+    /**
+     * Set the connection.
+     *
+     * @param connection the connection
+     * @return the DQServerMapping builder
+     */
+    public Builder connection(DQConnection connection) {
+      this.connection = connection;
+      return this;
+    }
+  }
+
   protected DQServerMapping() { }
+
+  protected DQServerMapping(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.server,
+      "server cannot be null");
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.connection,
+      "connection cannot be null");
+    server = builder.server;
+    connection = builder.connection;
+  }
+
+  /**
+   * New builder.
+   *
+   * @return a DQServerMapping builder
+   */
+  public Builder newBuilder() {
+    return new Builder(this);
+  }
 
   /**
    * Gets the server.
@@ -32,7 +116,7 @@ public class DQServerMapping extends GenericModel {
    *
    * @return the server
    */
-  public String getServer() {
+  public String server() {
     return server;
   }
 
@@ -43,7 +127,7 @@ public class DQServerMapping extends GenericModel {
    *
    * @return the connection
    */
-  public DQConnection getConnection() {
+  public DQConnection connection() {
     return connection;
   }
 }

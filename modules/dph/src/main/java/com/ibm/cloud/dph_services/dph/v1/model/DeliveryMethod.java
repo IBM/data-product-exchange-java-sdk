@@ -13,6 +13,7 @@
 
 package com.ibm.cloud.dph_services.dph.v1.model;
 
+import com.google.gson.annotations.SerializedName;
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
 
 /**
@@ -22,6 +23,7 @@ public class DeliveryMethod extends GenericModel {
 
   protected String id;
   protected ContainerReference container;
+  @SerializedName("properties")
   protected DeliveryMethodPropertiesModel getproperties;
 
   /**

@@ -31,9 +31,27 @@ public class DQContractTest {
 
   @Test
   public void testDQContract() throws Throwable {
-    DQContract dqContractModel = new DQContract();
-    assertNull(dqContractModel.getId());
-    assertNull(dqContractModel.getName());
-    assertNull(dqContractModel.getVersion());
+    DQContract dqContractModel = new DQContract.Builder()
+      .id("0ea9cf16-542f-4f3d-baf6-9e20da1939f8")
+      .name("my contract")
+      .version("1.2.3")
+      .build();
+    assertEquals(dqContractModel.id(), "0ea9cf16-542f-4f3d-baf6-9e20da1939f8");
+    assertEquals(dqContractModel.name(), "my contract");
+    assertEquals(dqContractModel.version(), "1.2.3");
+
+    String json = TestUtilities.serialize(dqContractModel);
+
+    DQContract dqContractModelNew = TestUtilities.deserialize(json, DQContract.class);
+    assertTrue(dqContractModelNew instanceof DQContract);
+    assertEquals(dqContractModelNew.id(), "0ea9cf16-542f-4f3d-baf6-9e20da1939f8");
+    assertEquals(dqContractModelNew.name(), "my contract");
+    assertEquals(dqContractModelNew.version(), "1.2.3");
   }
+
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDQContractError() throws Throwable {
+    new DQContract.Builder().build();
+  }
+
 }

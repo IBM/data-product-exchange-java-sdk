@@ -303,11 +303,6 @@
                             </goals>
                         </execution>
                     </executions>
-                    <configuration>
-                        <systemPropertyVariables>
-                            <jacoco-agent.destfile>${project.build.directory}</jacoco-agent.destfile>
-                        </systemPropertyVariables>
-                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -434,6 +429,7 @@
                 <version>${surefire-version}</version>
                 <configuration>
                     <skipTests>${skip.unit.tests}</skipTests>
+                    <argLine>${argLine}</argLine>
                 </configuration>
             </plugin>
             <plugin>

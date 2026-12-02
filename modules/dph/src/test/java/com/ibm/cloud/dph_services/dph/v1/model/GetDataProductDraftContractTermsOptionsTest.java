@@ -39,6 +39,8 @@ public class GetDataProductDraftContractTermsOptionsTest {
       .includeContractDocuments(true)
       .autopopulateServerInformation(false)
       .serverId("testString")
+      .triggerDqMigration(false)
+      .autopopulateSchemaInformation(true)
       .build();
     assertEquals(getDataProductDraftContractTermsOptionsModel.dataProductId(), "testString");
     assertEquals(getDataProductDraftContractTermsOptionsModel.draftId(), "testString");
@@ -47,6 +49,8 @@ public class GetDataProductDraftContractTermsOptionsTest {
     assertEquals(getDataProductDraftContractTermsOptionsModel.includeContractDocuments(), Boolean.valueOf(true));
     assertEquals(getDataProductDraftContractTermsOptionsModel.autopopulateServerInformation(), Boolean.valueOf(false));
     assertEquals(getDataProductDraftContractTermsOptionsModel.serverId(), "testString");
+    assertEquals(getDataProductDraftContractTermsOptionsModel.triggerDqMigration(), Boolean.valueOf(false));
+    assertEquals(getDataProductDraftContractTermsOptionsModel.autopopulateSchemaInformation(), Boolean.valueOf(true));
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

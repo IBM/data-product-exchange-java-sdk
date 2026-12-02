@@ -32,17 +32,17 @@ public class ContractAssetTest {
   @Test
   public void testContractAsset() throws Throwable {
     ContractAsset contractAssetModel = new ContractAsset.Builder()
-      .id("testString")
       .name("testString")
+      .id("testString")
       .build();
-    assertEquals(contractAssetModel.id(), "testString");
     assertEquals(contractAssetModel.name(), "testString");
+    assertEquals(contractAssetModel.id(), "testString");
 
     String json = TestUtilities.serialize(contractAssetModel);
 
     ContractAsset contractAssetModelNew = TestUtilities.deserialize(json, ContractAsset.class);
     assertTrue(contractAssetModelNew instanceof ContractAsset);
-    assertEquals(contractAssetModelNew.id(), "testString");
     assertEquals(contractAssetModelNew.name(), "testString");
+    assertEquals(contractAssetModelNew.id(), "testString");
   }
 }

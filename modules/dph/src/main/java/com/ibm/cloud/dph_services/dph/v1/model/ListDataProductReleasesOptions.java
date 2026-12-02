@@ -36,6 +36,7 @@ public class ListDataProductReleasesOptions extends GenericModel {
   protected String version;
   protected Long limit;
   protected String start;
+  protected Long page;
 
   /**
    * Builder.
@@ -47,6 +48,7 @@ public class ListDataProductReleasesOptions extends GenericModel {
     private String version;
     private Long limit;
     private String start;
+    private Long page;
 
     /**
      * Instantiates a new Builder from an existing ListDataProductReleasesOptions instance.
@@ -60,6 +62,7 @@ public class ListDataProductReleasesOptions extends GenericModel {
       this.version = listDataProductReleasesOptions.version;
       this.limit = listDataProductReleasesOptions.limit;
       this.start = listDataProductReleasesOptions.start;
+      this.page = listDataProductReleasesOptions.page;
     }
 
     /**
@@ -168,6 +171,17 @@ public class ListDataProductReleasesOptions extends GenericModel {
       this.start = start;
       return this;
     }
+
+    /**
+     * Set the page.
+     *
+     * @param page the page
+     * @return the ListDataProductReleasesOptions builder
+     */
+    public Builder page(long page) {
+      this.page = page;
+      return this;
+    }
   }
 
   protected ListDataProductReleasesOptions() { }
@@ -181,6 +195,7 @@ public class ListDataProductReleasesOptions extends GenericModel {
     version = builder.version;
     limit = builder.limit;
     start = builder.start;
+    page = builder.page;
   }
 
   /**
@@ -257,6 +272,17 @@ public class ListDataProductReleasesOptions extends GenericModel {
    */
   public String start() {
     return start;
+  }
+
+  /**
+   * Gets the page.
+   *
+   * Page number for pagination (1-based). If provided, fetches all data and returns the specified page.
+   *
+   * @return the page
+   */
+  public Long page() {
+    return page;
   }
 }
 

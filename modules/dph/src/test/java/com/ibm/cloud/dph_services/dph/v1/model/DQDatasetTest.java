@@ -31,7 +31,27 @@ public class DQDatasetTest {
 
   @Test
   public void testDQDataset() throws Throwable {
-    DQDataset dqDatasetModel = new DQDataset();
-    assertNull(dqDatasetModel.getName());
+    DQDataset dqDatasetModel = new DQDataset.Builder()
+      .name("BNFT_PKG_PRCP")
+      .assetId("019fd636-3693-453c-b857-ad857ddc9642")
+      .field("CLAIM_ID")
+      .build();
+    assertEquals(dqDatasetModel.name(), "BNFT_PKG_PRCP");
+    assertEquals(dqDatasetModel.assetId(), "019fd636-3693-453c-b857-ad857ddc9642");
+    assertEquals(dqDatasetModel.field(), "CLAIM_ID");
+
+    String json = TestUtilities.serialize(dqDatasetModel);
+
+    DQDataset dqDatasetModelNew = TestUtilities.deserialize(json, DQDataset.class);
+    assertTrue(dqDatasetModelNew instanceof DQDataset);
+    assertEquals(dqDatasetModelNew.name(), "BNFT_PKG_PRCP");
+    assertEquals(dqDatasetModelNew.assetId(), "019fd636-3693-453c-b857-ad857ddc9642");
+    assertEquals(dqDatasetModelNew.field(), "CLAIM_ID");
   }
+
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDQDatasetError() throws Throwable {
+    new DQDataset.Builder().build();
+  }
+
 }

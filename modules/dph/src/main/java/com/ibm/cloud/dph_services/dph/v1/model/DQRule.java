@@ -22,8 +22,107 @@ public class DQRule extends GenericModel {
 
   protected String id;
   protected String name;
+  protected DQJob job;
+
+  /**
+   * Builder.
+   */
+  public static class Builder {
+    private String id;
+    private String name;
+    private DQJob job;
+
+    /**
+     * Instantiates a new Builder from an existing DQRule instance.
+     *
+     * @param dqRule the instance to initialize the Builder with
+     */
+    private Builder(DQRule dqRule) {
+      this.id = dqRule.id;
+      this.name = dqRule.name;
+      this.job = dqRule.job;
+    }
+
+    /**
+     * Instantiates a new builder.
+     */
+    public Builder() {
+    }
+
+    /**
+     * Instantiates a new builder with required properties.
+     *
+     * @param id the id
+     * @param name the name
+     */
+    public Builder(String id, String name) {
+      this.id = id;
+      this.name = name;
+    }
+
+    /**
+     * Builds a DQRule.
+     *
+     * @return the new DQRule instance
+     */
+    public DQRule build() {
+      return new DQRule(this);
+    }
+
+    /**
+     * Set the id.
+     *
+     * @param id the id
+     * @return the DQRule builder
+     */
+    public Builder id(String id) {
+      this.id = id;
+      return this;
+    }
+
+    /**
+     * Set the name.
+     *
+     * @param name the name
+     * @return the DQRule builder
+     */
+    public Builder name(String name) {
+      this.name = name;
+      return this;
+    }
+
+    /**
+     * Set the job.
+     *
+     * @param job the job
+     * @return the DQRule builder
+     */
+    public Builder job(DQJob job) {
+      this.job = job;
+      return this;
+    }
+  }
 
   protected DQRule() { }
+
+  protected DQRule(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.id,
+      "id cannot be null");
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.name,
+      "name cannot be null");
+    id = builder.id;
+    name = builder.name;
+    job = builder.job;
+  }
+
+  /**
+   * New builder.
+   *
+   * @return a DQRule builder
+   */
+  public Builder newBuilder() {
+    return new Builder(this);
+  }
 
   /**
    * Gets the id.
@@ -32,7 +131,7 @@ public class DQRule extends GenericModel {
    *
    * @return the id
    */
-  public String getId() {
+  public String id() {
     return id;
   }
 
@@ -43,8 +142,19 @@ public class DQRule extends GenericModel {
    *
    * @return the name
    */
-  public String getName() {
+  public String name() {
     return name;
+  }
+
+  /**
+   * Gets the job.
+   *
+   * Job details for a data quality test run.
+   *
+   * @return the job
+   */
+  public DQJob job() {
+    return job;
   }
 }
 

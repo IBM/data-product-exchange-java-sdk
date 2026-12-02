@@ -73,9 +73,11 @@ public class DataProductPartTest {
     ProducerInputModel producerInputModelModel = new ProducerInputModel.Builder()
       .engineDetails(engineDetailsModelModel)
       .engines(java.util.Arrays.asList(engineDetailsModelModel))
+      .accessTokenIds(java.util.Arrays.asList("testString"))
       .build();
     assertEquals(producerInputModelModel.engineDetails(), engineDetailsModelModel);
     assertEquals(producerInputModelModel.engines(), java.util.Arrays.asList(engineDetailsModelModel));
+    assertEquals(producerInputModelModel.accessTokenIds(), java.util.Arrays.asList("testString"));
 
     DeliveryMethodPropertiesModel deliveryMethodPropertiesModelModel = new DeliveryMethodPropertiesModel.Builder()
       .producerInput(producerInputModelModel)

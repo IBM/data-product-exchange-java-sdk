@@ -13,10 +13,8 @@
 
 package com.ibm.cloud.dph_services.dph.v1.model;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
 
@@ -27,8 +25,9 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
 
   protected String dataProductId;
   protected String releaseId;
-  protected InputStream body;
-  protected String contentType;
+  protected List<String> ownerIds;
+  protected Boolean expandAccessGroups;
+  protected String reason;
 
   /**
    * Builder.
@@ -36,8 +35,9 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
   public static class Builder {
     private String dataProductId;
     private String releaseId;
-    private InputStream body;
-    private String contentType;
+    private List<String> ownerIds;
+    private Boolean expandAccessGroups;
+    private String reason;
 
     /**
      * Instantiates a new Builder from an existing CreateRevokeAccessProcessOptions instance.
@@ -47,8 +47,9 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
     private Builder(CreateRevokeAccessProcessOptions createRevokeAccessProcessOptions) {
       this.dataProductId = createRevokeAccessProcessOptions.dataProductId;
       this.releaseId = createRevokeAccessProcessOptions.releaseId;
-      this.body = createRevokeAccessProcessOptions.body;
-      this.contentType = createRevokeAccessProcessOptions.contentType;
+      this.ownerIds = createRevokeAccessProcessOptions.ownerIds;
+      this.expandAccessGroups = createRevokeAccessProcessOptions.expandAccessGroups;
+      this.reason = createRevokeAccessProcessOptions.reason;
     }
 
     /**
@@ -78,6 +79,22 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
     }
 
     /**
+     * Adds a new element to ownerIds.
+     *
+     * @param ownerIds the new element to be added
+     * @return the CreateRevokeAccessProcessOptions builder
+     */
+    public Builder addOwnerIds(String ownerIds) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(ownerIds,
+        "ownerIds cannot be null");
+      if (this.ownerIds == null) {
+        this.ownerIds = new ArrayList<String>();
+      }
+      this.ownerIds.add(ownerIds);
+      return this;
+    }
+
+    /**
      * Set the dataProductId.
      *
      * @param dataProductId the dataProductId
@@ -100,37 +117,36 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
     }
 
     /**
-     * Set the body.
+     * Set the ownerIds.
+     * Existing ownerIds will be replaced.
      *
-     * @param body the body
+     * @param ownerIds the ownerIds
      * @return the CreateRevokeAccessProcessOptions builder
      */
-    public Builder body(InputStream body) {
-      this.body = body;
+    public Builder ownerIds(List<String> ownerIds) {
+      this.ownerIds = ownerIds;
       return this;
     }
 
     /**
-     * Set the contentType.
+     * Set the expandAccessGroups.
      *
-     * @param contentType the contentType
+     * @param expandAccessGroups the expandAccessGroups
      * @return the CreateRevokeAccessProcessOptions builder
      */
-    public Builder contentType(String contentType) {
-      this.contentType = contentType;
+    public Builder expandAccessGroups(Boolean expandAccessGroups) {
+      this.expandAccessGroups = expandAccessGroups;
       return this;
     }
 
     /**
-     * Set the body.
+     * Set the reason.
      *
-     * @param body the body
+     * @param reason the reason
      * @return the CreateRevokeAccessProcessOptions builder
-     *
-     * @throws FileNotFoundException if the file could not be found
      */
-    public Builder body(File body) throws FileNotFoundException {
-      this.body = new FileInputStream(body);
+    public Builder reason(String reason) {
+      this.reason = reason;
       return this;
     }
   }
@@ -144,8 +160,9 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
       "releaseId cannot be empty");
     dataProductId = builder.dataProductId;
     releaseId = builder.releaseId;
-    body = builder.body;
-    contentType = builder.contentType;
+    ownerIds = builder.ownerIds;
+    expandAccessGroups = builder.expandAccessGroups;
+    reason = builder.reason;
   }
 
   /**
@@ -180,25 +197,37 @@ public class CreateRevokeAccessProcessOptions extends GenericModel {
   }
 
   /**
-   * Gets the body.
+   * Gets the ownerIds.
    *
-   * Request parameters to handle revoke access from subscriptions.
+   * Collection of Owner Ids (users or access groups) of subscriptions.
    *
-   * @return the body
+   * @return the ownerIds
    */
-  public InputStream body() {
-    return body;
+  public List<String> ownerIds() {
+    return ownerIds;
   }
 
   /**
-   * Gets the contentType.
+   * Gets the expandAccessGroups.
    *
-   * The type of the input.
+   * Whether to expand access groups to individual members. When true, access group IDs in owner_ids will be expanded to
+   * include all group members.
    *
-   * @return the contentType
+   * @return the expandAccessGroups
    */
-  public String contentType() {
-    return contentType;
+  public Boolean expandAccessGroups() {
+    return expandAccessGroups;
+  }
+
+  /**
+   * Gets the reason.
+   *
+   * The reason why access is being revoked by the producer.
+   *
+   * @return the reason
+   */
+  public String reason() {
+    return reason;
   }
 }
 

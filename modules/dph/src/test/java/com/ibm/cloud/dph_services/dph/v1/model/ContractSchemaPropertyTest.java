@@ -124,7 +124,7 @@ public class ContractSchemaPropertyTest {
       .name("testString")
       .unit("testString")
       .query("testString")
-      .arguments(java.util.Collections.singletonMap("anyKey", "anyValue"))
+      .arguments(java.util.Collections.singletonMap("key1", "testString"))
       .authoritativeDefinitions(java.util.Arrays.asList(contractAuthoritativeDefinitionModel))
       .build();
     assertEquals(contractQualityRuleModel.id(), "quality-rule-001");
@@ -155,7 +155,7 @@ public class ContractSchemaPropertyTest {
     assertEquals(contractQualityRuleModel.name(), "testString");
     assertEquals(contractQualityRuleModel.unit(), "testString");
     assertEquals(contractQualityRuleModel.query(), "testString");
-    assertEquals(contractQualityRuleModel.arguments(), java.util.Collections.singletonMap("anyKey", "anyValue"));
+    assertEquals(contractQualityRuleModel.arguments(), java.util.Collections.singletonMap("key1", "testString"));
     assertEquals(contractQualityRuleModel.authoritativeDefinitions(), java.util.Arrays.asList(contractAuthoritativeDefinitionModel));
 
     ContractSchemaRelationship contractSchemaRelationshipModel = new ContractSchemaRelationship.Builder()

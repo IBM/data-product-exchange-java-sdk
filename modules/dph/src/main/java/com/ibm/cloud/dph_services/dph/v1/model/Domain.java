@@ -16,9 +16,7 @@ package com.ibm.cloud.dph_services.dph.v1.model;
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
 
 /**
- * Domain that the data product version belongs to. If this is the first version of a data product, this field is
- * required. If this is a new version of an existing data product, the domain will default to the domain of the previous
- * version of the data product.
+ * Domain information.
  */
 public class Domain extends GenericModel {
 

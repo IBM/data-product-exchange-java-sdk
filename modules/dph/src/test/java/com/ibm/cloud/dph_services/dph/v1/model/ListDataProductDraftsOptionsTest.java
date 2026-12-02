@@ -37,12 +37,14 @@ public class ListDataProductDraftsOptionsTest {
       .version("testString")
       .limit(Long.valueOf("200"))
       .start("testString")
+      .page(Long.valueOf("1"))
       .build();
     assertEquals(listDataProductDraftsOptionsModel.dataProductId(), "testString");
     assertEquals(listDataProductDraftsOptionsModel.assetContainerId(), "testString");
     assertEquals(listDataProductDraftsOptionsModel.version(), "testString");
     assertEquals(listDataProductDraftsOptionsModel.limit(), Long.valueOf("200"));
     assertEquals(listDataProductDraftsOptionsModel.start(), "testString");
+    assertEquals(listDataProductDraftsOptionsModel.page(), Long.valueOf("1"));
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

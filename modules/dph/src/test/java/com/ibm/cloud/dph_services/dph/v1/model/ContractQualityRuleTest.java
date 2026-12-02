@@ -84,7 +84,7 @@ public class ContractQualityRuleTest {
       .name("testString")
       .unit("testString")
       .query("testString")
-      .arguments(java.util.Collections.singletonMap("anyKey", "anyValue"))
+      .arguments(java.util.Collections.singletonMap("key1", "testString"))
       .authoritativeDefinitions(java.util.Arrays.asList(contractAuthoritativeDefinitionModel))
       .build();
     assertEquals(contractQualityRuleModel.id(), "quality-rule-001");
@@ -115,7 +115,7 @@ public class ContractQualityRuleTest {
     assertEquals(contractQualityRuleModel.name(), "testString");
     assertEquals(contractQualityRuleModel.unit(), "testString");
     assertEquals(contractQualityRuleModel.query(), "testString");
-    assertEquals(contractQualityRuleModel.arguments(), java.util.Collections.singletonMap("anyKey", "anyValue"));
+    assertEquals(contractQualityRuleModel.arguments(), java.util.Collections.singletonMap("key1", "testString"));
     assertEquals(contractQualityRuleModel.authoritativeDefinitions(), java.util.Arrays.asList(contractAuthoritativeDefinitionModel));
 
     String json = TestUtilities.serialize(contractQualityRuleModel);
@@ -145,7 +145,6 @@ public class ContractQualityRuleTest {
     assertEquals(contractQualityRuleModelNew.name(), "testString");
     assertEquals(contractQualityRuleModelNew.unit(), "testString");
     assertEquals(contractQualityRuleModelNew.query(), "testString");
-    assertEquals(contractQualityRuleModelNew.arguments().toString(), java.util.Collections.singletonMap("anyKey", "anyValue").toString());
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

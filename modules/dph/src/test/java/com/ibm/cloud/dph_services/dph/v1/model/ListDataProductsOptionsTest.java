@@ -34,8 +34,16 @@ public class ListDataProductsOptionsTest {
     ListDataProductsOptions listDataProductsOptionsModel = new ListDataProductsOptions.Builder()
       .limit(Long.valueOf("200"))
       .start("testString")
+      .name("testString")
+      .domain("testString")
+      .publishedBy("testString")
+      .description("testString")
       .build();
     assertEquals(listDataProductsOptionsModel.limit(), Long.valueOf("200"));
     assertEquals(listDataProductsOptionsModel.start(), "testString");
+    assertEquals(listDataProductsOptionsModel.name(), "testString");
+    assertEquals(listDataProductsOptionsModel.domain(), "testString");
+    assertEquals(listDataProductsOptionsModel.publishedBy(), "testString");
+    assertEquals(listDataProductsOptionsModel.description(), "testString");
   }
 }

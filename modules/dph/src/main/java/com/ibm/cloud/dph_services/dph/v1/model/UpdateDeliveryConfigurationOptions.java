@@ -144,8 +144,12 @@ public class UpdateDeliveryConfigurationOptions extends GenericModel {
    * Gets the jsonPatchOperation.
    *
    * JSON array of patch operations as defined in RFC 6902. Only the 'enabled' attribute can be modified. Supported
-   * operations: add, remove, replace. &lt;br/&gt;&lt;br/&gt;Common paths: &lt;br/&gt;&lt;br/&gt; - /delivery_methods
-   * &lt;br/&gt;- /persist_consumer_connection &lt;br/&gt;.
+   * operations: add, remove, replace.
+   *
+   * Common paths:
+   *
+   * - /delivery_methods
+   * - /persist_consumer_connection.
    *
    * @return the jsonPatchOperation
    */

@@ -24,7 +24,109 @@ public class DQContract extends GenericModel {
   protected String name;
   protected String version;
 
+  /**
+   * Builder.
+   */
+  public static class Builder {
+    private String id;
+    private String name;
+    private String version;
+
+    /**
+     * Instantiates a new Builder from an existing DQContract instance.
+     *
+     * @param dqContract the instance to initialize the Builder with
+     */
+    private Builder(DQContract dqContract) {
+      this.id = dqContract.id;
+      this.name = dqContract.name;
+      this.version = dqContract.version;
+    }
+
+    /**
+     * Instantiates a new builder.
+     */
+    public Builder() {
+    }
+
+    /**
+     * Instantiates a new builder with required properties.
+     *
+     * @param id the id
+     * @param name the name
+     * @param version the version
+     */
+    public Builder(String id, String name, String version) {
+      this.id = id;
+      this.name = name;
+      this.version = version;
+    }
+
+    /**
+     * Builds a DQContract.
+     *
+     * @return the new DQContract instance
+     */
+    public DQContract build() {
+      return new DQContract(this);
+    }
+
+    /**
+     * Set the id.
+     *
+     * @param id the id
+     * @return the DQContract builder
+     */
+    public Builder id(String id) {
+      this.id = id;
+      return this;
+    }
+
+    /**
+     * Set the name.
+     *
+     * @param name the name
+     * @return the DQContract builder
+     */
+    public Builder name(String name) {
+      this.name = name;
+      return this;
+    }
+
+    /**
+     * Set the version.
+     *
+     * @param version the version
+     * @return the DQContract builder
+     */
+    public Builder version(String version) {
+      this.version = version;
+      return this;
+    }
+  }
+
   protected DQContract() { }
+
+  protected DQContract(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.id,
+      "id cannot be null");
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.name,
+      "name cannot be null");
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.version,
+      "version cannot be null");
+    id = builder.id;
+    name = builder.name;
+    version = builder.version;
+  }
+
+  /**
+   * New builder.
+   *
+   * @return a DQContract builder
+   */
+  public Builder newBuilder() {
+    return new Builder(this);
+  }
 
   /**
    * Gets the id.
@@ -33,7 +135,7 @@ public class DQContract extends GenericModel {
    *
    * @return the id
    */
-  public String getId() {
+  public String id() {
     return id;
   }
 
@@ -44,7 +146,7 @@ public class DQContract extends GenericModel {
    *
    * @return the name
    */
-  public String getName() {
+  public String name() {
     return name;
   }
 
@@ -55,7 +157,7 @@ public class DQContract extends GenericModel {
    *
    * @return the version
    */
-  public String getVersion() {
+  public String version() {
     return version;
   }
 }

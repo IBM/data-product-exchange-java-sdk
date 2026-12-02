@@ -360,9 +360,7 @@ public class Overview extends GenericModel {
   /**
    * Gets the domain.
    *
-   * Domain that the data product version belongs to. If this is the first version of a data product, this field is
-   * required. If this is a new version of an existing data product, the domain will default to the domain of the
-   * previous version of the data product.
+   * Domain information.
    *
    * @return the domain
    */

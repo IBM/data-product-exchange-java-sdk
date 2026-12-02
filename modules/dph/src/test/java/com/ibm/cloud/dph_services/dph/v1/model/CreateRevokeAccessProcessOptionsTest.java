@@ -19,7 +19,6 @@ import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
-import org.apache.commons.io.IOUtils;
 import org.testng.annotations.Test;
 import static org.testng.Assert.*;
 
@@ -35,13 +34,15 @@ public class CreateRevokeAccessProcessOptionsTest {
     CreateRevokeAccessProcessOptions createRevokeAccessProcessOptionsModel = new CreateRevokeAccessProcessOptions.Builder()
       .dataProductId("testString")
       .releaseId("testString")
-      .body(TestUtilities.createMockStream("This is a mock file."))
-      .contentType("testString")
+      .ownerIds(java.util.Arrays.asList("testString"))
+      .expandAccessGroups(true)
+      .reason("testString")
       .build();
     assertEquals(createRevokeAccessProcessOptionsModel.dataProductId(), "testString");
     assertEquals(createRevokeAccessProcessOptionsModel.releaseId(), "testString");
-    assertEquals(IOUtils.toString(createRevokeAccessProcessOptionsModel.body()), IOUtils.toString(TestUtilities.createMockStream("This is a mock file.")));
-    assertEquals(createRevokeAccessProcessOptionsModel.contentType(), "testString");
+    assertEquals(createRevokeAccessProcessOptionsModel.ownerIds(), java.util.Arrays.asList("testString"));
+    assertEquals(createRevokeAccessProcessOptionsModel.expandAccessGroups(), Boolean.valueOf(true));
+    assertEquals(createRevokeAccessProcessOptionsModel.reason(), "testString");
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

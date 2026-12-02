@@ -38,6 +38,7 @@ public class ListDataProductReleasesOptionsTest {
       .version("testString")
       .limit(Long.valueOf("200"))
       .start("testString")
+      .page(Long.valueOf("1"))
       .build();
     assertEquals(listDataProductReleasesOptionsModel.dataProductId(), "testString");
     assertEquals(listDataProductReleasesOptionsModel.assetContainerId(), "testString");
@@ -45,6 +46,7 @@ public class ListDataProductReleasesOptionsTest {
     assertEquals(listDataProductReleasesOptionsModel.version(), "testString");
     assertEquals(listDataProductReleasesOptionsModel.limit(), Long.valueOf("200"));
     assertEquals(listDataProductReleasesOptionsModel.start(), "testString");
+    assertEquals(listDataProductReleasesOptionsModel.page(), Long.valueOf("1"));
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

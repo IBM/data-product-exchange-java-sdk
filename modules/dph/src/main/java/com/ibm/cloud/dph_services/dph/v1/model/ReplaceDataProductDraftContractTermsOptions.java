@@ -38,9 +38,14 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
   protected ContractTemplateSLA sla;
   protected List<ContractTemplateSupportAndCommunication> support;
   protected List<ContractTemplateCustomProperty> customProperties;
-  protected ContractTest contractTest;
+  protected List<DataContractDQTestResult> contractTest;
   protected List<ContractServer> servers;
   protected List<ContractSchema> schema;
+  protected String dataContractId;
+  protected Boolean retainDocuments;
+  protected Boolean retainServers;
+  protected Boolean retainSchema;
+  protected Boolean retainDomain;
 
   /**
    * Builder.
@@ -61,9 +66,14 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
     private ContractTemplateSLA sla;
     private List<ContractTemplateSupportAndCommunication> support;
     private List<ContractTemplateCustomProperty> customProperties;
-    private ContractTest contractTest;
+    private List<DataContractDQTestResult> contractTest;
     private List<ContractServer> servers;
     private List<ContractSchema> schema;
+    private String dataContractId;
+    private Boolean retainDocuments;
+    private Boolean retainServers;
+    private Boolean retainSchema;
+    private Boolean retainDomain;
 
     /**
      * Instantiates a new Builder from an existing ReplaceDataProductDraftContractTermsOptions instance.
@@ -89,6 +99,11 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
       this.contractTest = replaceDataProductDraftContractTermsOptions.contractTest;
       this.servers = replaceDataProductDraftContractTermsOptions.servers;
       this.schema = replaceDataProductDraftContractTermsOptions.schema;
+      this.dataContractId = replaceDataProductDraftContractTermsOptions.dataContractId;
+      this.retainDocuments = replaceDataProductDraftContractTermsOptions.retainDocuments;
+      this.retainServers = replaceDataProductDraftContractTermsOptions.retainServers;
+      this.retainSchema = replaceDataProductDraftContractTermsOptions.retainSchema;
+      this.retainDomain = replaceDataProductDraftContractTermsOptions.retainDomain;
     }
 
     /**
@@ -180,6 +195,22 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
         this.customProperties = new ArrayList<ContractTemplateCustomProperty>();
       }
       this.customProperties.add(customProperties);
+      return this;
+    }
+
+    /**
+     * Adds a new element to contractTest.
+     *
+     * @param contractTest the new element to be added
+     * @return the ReplaceDataProductDraftContractTermsOptions builder
+     */
+    public Builder addContractTest(DataContractDQTestResult contractTest) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(contractTest,
+        "contractTest cannot be null");
+      if (this.contractTest == null) {
+        this.contractTest = new ArrayList<DataContractDQTestResult>();
+      }
+      this.contractTest.add(contractTest);
       return this;
     }
 
@@ -386,11 +417,12 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
 
     /**
      * Set the contractTest.
+     * Existing contractTest will be replaced.
      *
      * @param contractTest the contractTest
      * @return the ReplaceDataProductDraftContractTermsOptions builder
      */
-    public Builder contractTest(ContractTest contractTest) {
+    public Builder contractTest(List<DataContractDQTestResult> contractTest) {
       this.contractTest = contractTest;
       return this;
     }
@@ -420,6 +452,61 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
     }
 
     /**
+     * Set the dataContractId.
+     *
+     * @param dataContractId the dataContractId
+     * @return the ReplaceDataProductDraftContractTermsOptions builder
+     */
+    public Builder dataContractId(String dataContractId) {
+      this.dataContractId = dataContractId;
+      return this;
+    }
+
+    /**
+     * Set the retainDocuments.
+     *
+     * @param retainDocuments the retainDocuments
+     * @return the ReplaceDataProductDraftContractTermsOptions builder
+     */
+    public Builder retainDocuments(Boolean retainDocuments) {
+      this.retainDocuments = retainDocuments;
+      return this;
+    }
+
+    /**
+     * Set the retainServers.
+     *
+     * @param retainServers the retainServers
+     * @return the ReplaceDataProductDraftContractTermsOptions builder
+     */
+    public Builder retainServers(Boolean retainServers) {
+      this.retainServers = retainServers;
+      return this;
+    }
+
+    /**
+     * Set the retainSchema.
+     *
+     * @param retainSchema the retainSchema
+     * @return the ReplaceDataProductDraftContractTermsOptions builder
+     */
+    public Builder retainSchema(Boolean retainSchema) {
+      this.retainSchema = retainSchema;
+      return this;
+    }
+
+    /**
+     * Set the retainDomain.
+     *
+     * @param retainDomain the retainDomain
+     * @return the ReplaceDataProductDraftContractTermsOptions builder
+     */
+    public Builder retainDomain(Boolean retainDomain) {
+      this.retainDomain = retainDomain;
+      return this;
+    }
+
+    /**
      * Set the contractTerms.
      *
      * @param contractTerms the contractTerms
@@ -441,6 +528,7 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
       this.contractTest = contractTerms.contractTest();
       this.servers = contractTerms.servers();
       this.schema = contractTerms.schema();
+      this.dataContractId = contractTerms.dataContractId();
       return this;
     }
   }
@@ -472,6 +560,11 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
     contractTest = builder.contractTest;
     servers = builder.servers;
     schema = builder.schema;
+    dataContractId = builder.dataContractId;
+    retainDocuments = builder.retainDocuments;
+    retainServers = builder.retainServers;
+    retainSchema = builder.retainSchema;
+    retainDomain = builder.retainDomain;
   }
 
   /**
@@ -651,11 +744,11 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
   /**
    * Gets the contractTest.
    *
-   * Contains the contract test status and related metadata.
+   * Test result and metadata for this contract.
    *
    * @return the contractTest
    */
-  public ContractTest contractTest() {
+  public List<DataContractDQTestResult> contractTest() {
     return contractTest;
   }
 
@@ -679,6 +772,65 @@ public class ReplaceDataProductDraftContractTermsOptions extends GenericModel {
    */
   public List<ContractSchema> schema() {
     return schema;
+  }
+
+  /**
+   * Gets the dataContractId.
+   *
+   * The contract ID for Contract asset created in Data Quality API.
+   *
+   * @return the dataContractId
+   */
+  public String dataContractId() {
+    return dataContractId;
+  }
+
+  /**
+   * Gets the retainDocuments.
+   *
+   * When true (default), the existing contract documents are retained and the incoming documents field is ignored. Set
+   * to false to replace documents with the value supplied in the request body.
+   *
+   * @return the retainDocuments
+   */
+  public Boolean retainDocuments() {
+    return retainDocuments;
+  }
+
+  /**
+   * Gets the retainServers.
+   *
+   * When false (default), the existing auto-generated servers list is replaced by the value supplied in the request
+   * body. Set to true to preserve the stored servers regardless of what is supplied.
+   *
+   * @return the retainServers
+   */
+  public Boolean retainServers() {
+    return retainServers;
+  }
+
+  /**
+   * Gets the retainSchema.
+   *
+   * When false (default), the existing auto-generated schema list is replaced by the value supplied in the request
+   * body. Set to true to preserve the stored schema regardless of what is supplied.
+   *
+   * @return the retainSchema
+   */
+  public Boolean retainSchema() {
+    return retainSchema;
+  }
+
+  /**
+   * Gets the retainDomain.
+   *
+   * When true (default), the domain inside the overview section is preserved from the stored contract terms. Set to
+   * false to allow the incoming domain value to be applied as-is.
+   *
+   * @return the retainDomain
+   */
+  public Boolean retainDomain() {
+    return retainDomain;
   }
 }
 

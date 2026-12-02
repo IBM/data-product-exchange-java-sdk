@@ -13,11 +13,14 @@
 
 package com.ibm.cloud.dph_services.dph.v1;
 
+import com.ibm.cloud.dph_services.dph.v1.model.AssetListAggregation;
 import com.ibm.cloud.dph_services.dph.v1.model.AssetPrototype;
 import com.ibm.cloud.dph_services.dph.v1.model.AssetReference;
 import com.ibm.cloud.dph_services.dph.v1.model.BucketResponse;
 import com.ibm.cloud.dph_services.dph.v1.model.BucketValidationResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.CatalogWorkflowSettings;
 import com.ibm.cloud.dph_services.dph.v1.model.CompleteDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CompleteDraftUploadFileOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ContainerIdentity;
 import com.ibm.cloud.dph_services.dph.v1.model.ContainerReference;
 import com.ibm.cloud.dph_services.dph.v1.model.ContractAuthoritativeDefinition;
@@ -33,10 +36,6 @@ import com.ibm.cloud.dph_services.dph.v1.model.ContractTemplateSupportAndCommuni
 import com.ibm.cloud.dph_services.dph.v1.model.ContractTerms;
 import com.ibm.cloud.dph_services.dph.v1.model.ContractTermsDocument;
 import com.ibm.cloud.dph_services.dph.v1.model.ContractTermsTeam;
-import com.ibm.cloud.dph_services.dph.v1.model.ContractTest;
-import com.ibm.cloud.dph_services.dph.v1.model.ContractTestSummary;
-import com.ibm.cloud.dph_services.dph.v1.model.ContractValidationResponse;
-import com.ibm.cloud.dph_services.dph.v1.model.CreateContractTemplateOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDataAssetVisualizationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDataContractTestRunOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDataProductDomainOptions;
@@ -47,12 +46,19 @@ import com.ibm.cloud.dph_services.dph.v1.model.CreateDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDraftContractTermsDocumentOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateRevokeAccessProcessOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateS3BucketOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateSubscriptionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DQCheckResult;
+import com.ibm.cloud.dph_services.dph.v1.model.DQConnection;
+import com.ibm.cloud.dph_services.dph.v1.model.DQContract;
+import com.ibm.cloud.dph_services.dph.v1.model.DQDataset;
+import com.ibm.cloud.dph_services.dph.v1.model.DQLogEntry;
+import com.ibm.cloud.dph_services.dph.v1.model.DQRule;
+import com.ibm.cloud.dph_services.dph.v1.model.DQServerMapping;
 import com.ibm.cloud.dph_services.dph.v1.model.DataAssetRelationship;
 import com.ibm.cloud.dph_services.dph.v1.model.DataAssetVisualizationRes;
 import com.ibm.cloud.dph_services.dph.v1.model.DataContractDQTestResult;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProduct;
-import com.ibm.cloud.dph_services.dph.v1.model.DataProductContractTemplate;
-import com.ibm.cloud.dph_services.dph.v1.model.DataProductContractTemplateCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDomain;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDomainCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraft;
@@ -64,20 +70,23 @@ import com.ibm.cloud.dph_services.dph.v1.model.DataProductIdentity;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductRelease;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleaseSummary;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleasesPager;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductStatisticsModel;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersion;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersionCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductsPager;
-import com.ibm.cloud.dph_services.dph.v1.model.DeleteDataProductContractTemplateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteCommunityMemberOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDataProductDraftOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDomainOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteWorkflowDefinitionOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodConfig;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodRes;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodResCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.Description;
 import com.ibm.cloud.dph_services.dph.v1.model.Domain;
-import com.ibm.cloud.dph_services.dph.v1.model.GetContractTemplateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ErrorModelResource;
 import com.ibm.cloud.dph_services.dph.v1.model.GetContractTemplatesByDomainOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetContractTermsInSpecifiedFormatOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataContractTestResultsOptions;
@@ -86,6 +95,9 @@ import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductDraftContractTermsO
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductDraftOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductReleaseOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataSharesOverTimeStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataSharesOverTimeStatisticsPager;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDeliveryConfigurationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDomainOptions;
@@ -96,17 +108,22 @@ import com.ibm.cloud.dph_services.dph.v1.model.GetReleaseContractTermsDocumentOp
 import com.ibm.cloud.dph_services.dph.v1.model.GetRevokeAccessProcessStateOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetS3BucketValidationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetServiceIdCredentialsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetSubscriptionListOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetSubscriptionStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetTopDataProductStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetWorkflowSettingsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.InitializeOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.InitializeResource;
 import com.ibm.cloud.dph_services.dph.v1.model.InitializeSubDomain;
 import com.ibm.cloud.dph_services.dph.v1.model.JsonPatchOperation;
-import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductContractTemplateOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductDomainsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductDraftsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductReleasesOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDeliveryMethodsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListRetiredDataProductReleasesLatestOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListWorkflowDefinitionsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ManageApiKeysOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.Overview;
 import com.ibm.cloud.dph_services.dph.v1.model.Pricing;
@@ -120,7 +137,10 @@ import com.ibm.cloud.dph_services.dph.v1.model.RevokeAccessStateResponse;
 import com.ibm.cloud.dph_services.dph.v1.model.Roles;
 import com.ibm.cloud.dph_services.dph.v1.model.ServerMapping;
 import com.ibm.cloud.dph_services.dph.v1.model.ServiceIdCredentials;
-import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductContractTemplateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionsListStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.TopDataProductsStatisticsModel;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDomainOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDraftContractTermsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDraftOptions;
@@ -128,7 +148,12 @@ import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductReleaseOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDeliveryConfigurationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDraftContractTermsDocumentOptions;
-import com.ibm.cloud.dph_services.dph.v1.model.ValidateContractTemplateYamlOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateSubscriptionItemOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateWorkflowSettingsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinition;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionConfigurationIdentity;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionsPager;
 import com.ibm.cloud.sdk.core.http.Response;
 import com.ibm.cloud.sdk.core.service.exception.ServiceResponseException;
 import com.ibm.cloud.sdk.core.util.CredentialUtils;
@@ -190,6 +215,7 @@ public class DphExamples {
     String deleteContractDocumentByDataProductIdLink = null;
     String deleteContractTermsDocumentByDocumentIdLink = null;
     String deleteDraftOfDataProductByDataProductIdLink = null;
+    String deleteWorkflowDefinitionByIdLink = null;
     String getADraftByContractTermsIdLink = null;
     String getADraftContractDocumentByDraftIdLink = null;
     String getADraftOfDataProductByDataProductIdLink = null;
@@ -206,6 +232,7 @@ public class DphExamples {
     String getReleaseContractDocumentByDataProductIdLink = null;
     String getReleaseContractDocumentByDocumentIdLink = null;
     String getStatusByCatalogIdLink = null;
+    String getWorkflowDefinitionByWorkflowDefinitionIdLink = null;
     String publishADraftByDraftIdLink = null;
     String publishADraftOfDataProductByDataProductIdLink = null;
     String retireAReleaseContractTermsByReleaseIdLink = null;
@@ -218,6 +245,7 @@ public class DphExamples {
     String updateContractTermsDocumentByDocumentIdLink = null;
     String updateDraftOfDataProductByDataProductIdLink = null;
     String updateReleaseOfDataProductByDataProductIdLink = null;
+    String updateWorkflowDefinitionByIdLink = null;
     String uploadContractTermsDocByDataProductIdLink = null;
 
     try {
@@ -251,6 +279,7 @@ public class DphExamples {
         .container(containerIdentityModel)
         .build();
       DataProductDraftPrototype dataProductDraftPrototypeModel = new DataProductDraftPrototype.Builder()
+        .state("draft")
         .name("My New Data Product")
         .asset(assetPrototypeModel)
         .build();
@@ -304,6 +333,7 @@ public class DphExamples {
         .build();
       CreateDataProductDraftOptions createDataProductDraftOptions = new CreateDataProductDraftOptions.Builder()
         .dataProductId(createNewDraftByDataProductIdLink)
+        .state("draft")
         .asset(assetPrototypeModel)
         .version("1.2.0")
         .dataProduct(dataProductIdentityModel)
@@ -380,6 +410,32 @@ public class DphExamples {
       getAReleaseContractTermsByReleaseIdLink = dataProductRelease.getId();
       retireAReleaseContractTermsByReleaseIdLink = dataProductRelease.getId();
       getAReleaseByReleaseIdLink = dataProductRelease.getId();
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("createWorkflowDefinition() result:");
+      // begin-create_workflow_definition
+      WorkflowDefinitionConfigurationIdentity workflowDefinitionConfigurationIdentityModel = new WorkflowDefinitionConfigurationIdentity.Builder()
+        .id("d29c42eb-7100-4b7a-8257-c196dbcca1cd")
+        .build();
+      CreateWorkflowDefinitionOptions createWorkflowDefinitionOptions = new CreateWorkflowDefinitionOptions.Builder()
+        .name("Financial Approval Flow")
+        .workflowConfiguration(workflowDefinitionConfigurationIdentityModel)
+        .description("The description of this custom workflow")
+        .build();
+
+      Response<WorkflowDefinition> response = dphService.createWorkflowDefinition(createWorkflowDefinitionOptions).execute();
+      WorkflowDefinition workflowDefinition = response.getResult();
+
+      System.out.println(workflowDefinition);
+      // end-create_workflow_definition
+
+      getWorkflowDefinitionByWorkflowDefinitionIdLink = workflowDefinition.getId();
+      updateWorkflowDefinitionByIdLink = workflowDefinition.getId();
+      deleteWorkflowDefinitionByIdLink = workflowDefinition.getId();
     } catch (ServiceResponseException e) {
         logger.error(String.format("Service returned status code %s: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
@@ -529,6 +585,10 @@ public class DphExamples {
       // begin-list_data_products
       ListDataProductsOptions listDataProductsOptions = new ListDataProductsOptions.Builder()
         .limit(Long.valueOf("10"))
+        .name("testString")
+        .domain("testString")
+        .publishedBy("testString")
+        .description("testString")
         .build();
 
       DataProductsPager pager = new DataProductsPager(dphService, listDataProductsOptions);
@@ -583,6 +643,25 @@ public class DphExamples {
     }
 
     try {
+      System.out.println("completeDraftUploadFile() result:");
+      // begin-complete_draft_upload_file
+      CompleteDraftUploadFileOptions completeDraftUploadFileOptions = new CompleteDraftUploadFileOptions.Builder()
+        .dataProductId("testString")
+        .draftId("testString")
+        .attachmentId("testString")
+        .build();
+
+      Response<DataProductVersion> response = dphService.completeDraftUploadFile(completeDraftUploadFileOptions).execute();
+      DataProductVersion dataProductVersion = response.getResult();
+
+      System.out.println(dataProductVersion);
+      // end-complete_draft_upload_file
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
       System.out.println("listDataProductDrafts() result:");
       // begin-list_data_product_drafts
       ListDataProductDraftsOptions listDataProductDraftsOptions = new ListDataProductDraftsOptions.Builder()
@@ -590,6 +669,7 @@ public class DphExamples {
         .assetContainerId("testString")
         .version("testString")
         .limit(Long.valueOf("10"))
+        .page(Long.valueOf("1"))
         .build();
 
       DataProductDraftsPager pager = new DataProductDraftsPager(dphService, listDataProductDraftsOptions);
@@ -617,11 +697,12 @@ public class DphExamples {
         .dataProductId("testString")
         .projectId("f29c42eb-7100-4b7a-8257-c196dbcca1cd")
         .catalogId("d29c42eb-7100-4b7a-8257-c196dbcca1cd")
-        .contractName("My Data Contract")
-        .contractYaml("version: 1.0")
         .assetIds(java.util.Arrays.asList("b50c42eb-7100-4b7a-8257-c196dbcca1cd", "c69c42eb-7100-4b7a-8257-c196dbcca1cd"))
         .serverMapping(java.util.Arrays.asList(serverMappingModel))
+        .contractYaml("version: 1.0")
         .dataContractId("58be8340-2844-47ab-9528-c6d0cb235354")
+        .contractTermsId("b50c42eb-7100-4b7a-8257-c196dbcca1cd@b50c42eb-7100-4b7a-8257-c196dbcca1cd")
+        .draftId("b50c42eb-7100-4b7a-8257-c196dbcca1cd@b50c42eb-7100-4b7a-8257-c196dbcca1cd")
         .build();
 
       Response<DataContractDQTestResult> response = dphService.createDataContractTestRun(createDataContractTestRunOptions).execute();
@@ -812,20 +893,56 @@ public class DphExamples {
         .channel("channel")
         .url("https://www.example.coms")
         .build();
-      ContractTestSummary contractTestSummaryModel = new ContractTestSummary.Builder()
-        .status("pass")
-        .check("Schema Validation")
-        .assetName("customer_events")
-        .recordsReturned("1500000")
+      DQContract dqContractModel = new DQContract.Builder()
+        .id("2b0bf220-079c-41ee-be56-0242ac120002")
+        .name("Customer Analytics Data Contract")
+        .version("1.0.0")
         .build();
-      ContractTest contractTestModel = new ContractTest.Builder()
+      DQConnection dqConnectionModel = new DQConnection.Builder()
+        .id("e4f6f8d8-7d38-43a5-b5e2-93edf7e65ac9")
+        .build();
+      DQServerMapping dqServerMappingModel = new DQServerMapping.Builder()
+        .server("prod-postgres-01")
+        .connection(dqConnectionModel)
+        .build();
+      DQLogEntry dqLogEntryModel = new DQLogEntry.Builder()
+        .level("info")
+        .message("Data contract test initiated")
+        .timestamp(DateUtils.parseAsDateTime("2024-02-05T06:00:00.000Z"))
+        .build();
+      DQDataset dqDatasetModel = new DQDataset.Builder()
+        .name("customer_events")
+        .build();
+      DQRule dqRuleModel = new DQRule.Builder()
+        .id("9e1c1ecb-5122-4dab-95ff-cf8c7f45261a")
+        .name("Completeness Check")
+        .build();
+      DQCheckResult dqCheckResultModel = new DQCheckResult.Builder()
+        .dataset(dqDatasetModel)
+        .dataQualityRule(dqRuleModel)
         .status("pass")
-        .lastTestedTime(DateUtils.parseAsDateTime("2024-02-05T06:00:00Z"))
+        .failedRecordCount(Long.valueOf("0"))
+        .testedRecordCount(Long.valueOf("1500000"))
+        .passedRecordCount(Long.valueOf("1500000"))
+        .start(DateUtils.parseAsDateTime("2024-02-05T06:00:00.000Z"))
+        .end(DateUtils.parseAsDateTime("2024-02-05T06:05:00.000Z"))
+        .build();
+      DataContractDQTestResult dataContractDqTestResultModel = new DataContractDQTestResult.Builder()
+        .id("abcd9e0f-1a2b-4c4d-8e6f-7a8b9c0d1e2f")
+        .status("pass")
         .dataContractId("2b0bf220-079c-41ee-be56-0242ac120002")
-        .projectId("a1b2c3d4-e5f6-4890-abcd-ef1234567890")
+        .dataContractName("Customer Analytics Data Contract")
+        .dataContractVersion("1.0.0")
+        .startTime(DateUtils.parseAsDateTime("2024-02-05T06:00:00Z"))
+        .runBy("IBMid-5500085A3F")
         .message("All quality checks passed successfully")
-        .testRunId("abcd9e0f-1a2b-4c4d-8e6f-7a8b9c0d1e2f")
-        .testSummary(java.util.Arrays.asList(contractTestSummaryModel))
+        .contract(dqContractModel)
+        .serverMappings(java.util.Arrays.asList(dqServerMappingModel))
+        .start(DateUtils.parseAsDateTime("2024-02-05T06:00:00.000Z"))
+        .end(DateUtils.parseAsDateTime("2024-02-05T06:05:00.000Z"))
+        .logs(java.util.Arrays.asList(dqLogEntryModel))
+        .checkResults(java.util.Arrays.asList(dqCheckResultModel))
+        .projectId("a1b2c3d4-e5f6-4890-abcd-ef1234567890")
         .build();
       ContractServer contractServerModel = new ContractServer.Builder()
         .server("prod-postgres-01")
@@ -888,9 +1005,10 @@ public class DphExamples {
         .sla(contractTemplateSlaModel)
         .support(java.util.Arrays.asList(contractTemplateSupportAndCommunicationModel))
         .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-        .contractTest(contractTestModel)
+        .contractTest(java.util.Arrays.asList(dataContractDqTestResultModel))
         .servers(java.util.Arrays.asList(contractServerModel))
         .schema(java.util.Arrays.asList(contractSchemaModel))
+        .dataContractId("2b0bf220-079c-41e4-be56-0242ac120002")
         .build();
 
       Response<ContractTerms> response = dphService.replaceDataProductDraftContractTerms(replaceDataProductDraftContractTermsOptions).execute();
@@ -939,13 +1057,8 @@ public class DphExamples {
         .build();
 
       Response<InputStream> response = dphService.getContractTermsInSpecifiedFormat(getContractTermsInSpecifiedFormatOptions).execute();
-      try (InputStream inputStream = response.getResult();
-           java.io.FileOutputStream outputStream = new java.io.FileOutputStream("result.out")) {
-          byte[] buffer = new byte[8192];
-          int bytesRead;
-          while ((bytesRead = inputStream.read(buffer)) != -1) {
-              outputStream.write(buffer, 0, bytesRead);
-          }
+      try (InputStream inputStream = response.getResult();) {
+          inputStream.transferTo(new java.io.FileOutputStream("result.out"));
       }
       // end-get_contract_terms_in_specified_format
     } catch (ServiceResponseException e) {
@@ -1044,13 +1157,8 @@ public class DphExamples {
         .build();
 
       Response<InputStream> response = dphService.getPublishedDataProductDraftContractTerms(getPublishedDataProductDraftContractTermsOptions).execute();
-      try (InputStream inputStream = response.getResult();
-           java.io.FileOutputStream outputStream = new java.io.FileOutputStream("result.out")) {
-          byte[] buffer = new byte[8192];
-          int bytesRead;
-          while ((bytesRead = inputStream.read(buffer)) != -1) {
-              outputStream.write(buffer, 0, bytesRead);
-          }
+      try (InputStream inputStream = response.getResult();) {
+          inputStream.transferTo(new java.io.FileOutputStream("result.out"));
       }
       // end-get_published_data_product_draft_contract_terms
     } catch (ServiceResponseException e) {
@@ -1067,6 +1175,7 @@ public class DphExamples {
         .state(java.util.Arrays.asList("available"))
         .version("testString")
         .limit(Long.valueOf("10"))
+        .page(Long.valueOf("1"))
         .build();
 
       DataProductReleasesPager pager = new DataProductReleasesPager(dphService, listDataProductReleasesOptions);
@@ -1131,6 +1240,7 @@ public class DphExamples {
       CreateRevokeAccessProcessOptions createRevokeAccessProcessOptions = new CreateRevokeAccessProcessOptions.Builder()
         .dataProductId("testString")
         .releaseId("testString")
+        .ownerIds(java.util.Arrays.asList("IBMid-123456", "IBMid-789012"))
         .build();
 
       Response<RevokeAccessResponse> response = dphService.createRevokeAccessProcess(createRevokeAccessProcessOptions).execute();
@@ -1144,222 +1254,192 @@ public class DphExamples {
     }
 
     try {
-      System.out.println("listDataProductContractTemplate() result:");
-      // begin-list_data_product_contract_template
-      ListDataProductContractTemplateOptions listDataProductContractTemplateOptions = new ListDataProductContractTemplateOptions.Builder()
+      System.out.println("listWorkflowDefinitions() result:");
+      // begin-list_workflow_definitions
+      ListWorkflowDefinitionsOptions listWorkflowDefinitionsOptions = new ListWorkflowDefinitionsOptions.Builder()
+        .limit(Long.valueOf("10"))
         .build();
 
-      Response<DataProductContractTemplateCollection> response = dphService.listDataProductContractTemplate(listDataProductContractTemplateOptions).execute();
-      DataProductContractTemplateCollection dataProductContractTemplateCollection = response.getResult();
+      WorkflowDefinitionsPager pager = new WorkflowDefinitionsPager(dphService, listWorkflowDefinitionsOptions);
+      List<WorkflowDefinition> allResults = new ArrayList<>();
+      while (pager.hasNext()) {
+        List<WorkflowDefinition> nextPage = pager.getNext();
+        allResults.addAll(nextPage);
+      }
 
-      System.out.println(dataProductContractTemplateCollection);
-      // end-list_data_product_contract_template
+      System.out.println(GsonSingleton.getGson().toJson(allResults));
+      // end-list_workflow_definitions
     } catch (ServiceResponseException e) {
         logger.error(String.format("Service returned status code %s: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
 
     try {
-      System.out.println("createContractTemplate() result:");
-      // begin-create_contract_template
-      ContainerReference containerReferenceModel = new ContainerReference.Builder()
-        .id("f531f74a-01c8-4e91-8e29-b018db683c86")
-        .type("catalog")
-        .build();
-      Domain domainModel = new Domain.Builder()
-        .id("4d5e6f70-8901-4345-a789-0abcdef12345")
-        .name("Customer Analytics")
-        .build();
-      ContractAuthoritativeDefinition contractAuthoritativeDefinitionModel = new ContractAuthoritativeDefinition.Builder()
-        .url("https://example.com/data-governance/policies")
-        .type("policy")
-        .build();
-      Overview overviewModel = new Overview.Builder()
-        .apiVersion("v3.1.0")
-        .kind("DataContract")
-        .status("active")
-        .name("Customer Analytics Data Contract")
-        .version("1.0.0")
-        .domain(domainModel)
-        .authoritativeDefinitions(java.util.Arrays.asList(contractAuthoritativeDefinitionModel))
-        .id("2b0bf220-079c-41ee-be56-0242ac120002")
-        .tenant("production")
-        .dataProduct("Customer 360 Analytics")
-        .build();
-      ContractTemplateCustomProperty contractTemplateCustomPropertyModel = new ContractTemplateCustomProperty.Builder()
-        .property("propertykey")
-        .value("propertyvalue")
-        .build();
-      Description descriptionModel = new Description.Builder()
-        .purpose("Provide customer behavioral analytics data for marketing and product teams")
-        .limitations("Data is aggregated at daily level. PII is masked. Maximum retention is 2 years.")
-        .usage("Recommended for trend analysis, segmentation, and predictive modeling. Not suitable for real-time decisioning.")
-        .authoritativeDefinitions(java.util.Arrays.asList(contractAuthoritativeDefinitionModel))
-        .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-        .build();
-      ContractTemplateMember contractTemplateMemberModel = new ContractTemplateMember.Builder()
-        .userId("user ID")
-        .role("owner")
-        .build();
-      ContractTermsTeam contractTermsTeamModel = new ContractTermsTeam.Builder()
-        .id("team-001")
-        .name("Data Governance Team")
-        .description("Team responsible for data governance and quality")
-        .members(java.util.Arrays.asList(contractTemplateMemberModel))
-        .tags(java.util.Arrays.asList("governance", "quality"))
-        .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-        .authoritativeDefinitions(java.util.Arrays.asList(contractAuthoritativeDefinitionModel))
-        .build();
-      Roles rolesModel = new Roles.Builder()
-        .role("IAM Role")
-        .build();
-      Pricing pricingModel = new Pricing.Builder()
-        .amount("100.00")
-        .currency("USD")
-        .unit("megabyte")
-        .build();
-      ContractTemplateSLAProperty contractTemplateSlaPropertyModel = new ContractTemplateSLAProperty.Builder()
-        .property("slaproperty")
-        .value("slavalue")
-        .build();
-      ContractTemplateSLA contractTemplateSlaModel = new ContractTemplateSLA.Builder()
-        .defaultElement("sladefaultelement")
-        .xProperties(java.util.Arrays.asList(contractTemplateSlaPropertyModel))
-        .build();
-      ContractTemplateSupportAndCommunication contractTemplateSupportAndCommunicationModel = new ContractTemplateSupportAndCommunication.Builder()
-        .channel("channel")
-        .url("https://www.example.coms")
-        .build();
-      ContractServer contractServerModel = new ContractServer.Builder()
-        .server("prod-postgres-01")
-        .connectionId("6181f74a-01c8-4e91-8e29-b018db683c45")
-        .type("PostgreSQL")
-        .description("Production PostgreSQL database for customer analytics")
-        .environment("production")
-        .database("analytics")
-        .host("prod-db.example.com")
-        .port("5432")
-        .schema("public")
-        .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-        .build();
-      ContractQualityRule contractQualityRuleModel = new ContractQualityRule.Builder()
-        .type("library")
-        .severity("critical")
-        .rule("not_null")
-        .mustBe("true")
-        .name("Not Null Check")
-        .build();
-      ContractSchemaProperty contractSchemaPropertyModel = new ContractSchemaProperty.Builder()
-        .name("customer_id")
-        .primaryKey(true)
-        .primaryKeyPosition(Long.valueOf("1"))
-        .logicalType("string")
-        .physicalType("VARCHAR(50)")
-        .required(true)
-        .unique(false)
-        .description("Unique customer identifier")
-        .businessName("Customer ID")
-        .tags(java.util.Arrays.asList("identifier", "customer"))
-        .quality(java.util.Arrays.asList(contractQualityRuleModel))
-        .build();
-      ContractSchema contractSchemaModel = new ContractSchema.Builder()
-        .assetId("671f74a1-01c8-4e91-8e29-b018db683c67")
-        .connectionId("6181f74a-01c8-4e91-8e29-b018db683c45")
-        .name("customer_events")
-        .description("Customer interaction events table")
-        .connectionPath("/prod-db.example.com/analytics")
-        .physicalType("application/x-ibm-rel-table")
-        .businessName("Customer Events")
-        .logicalType("object")
-        .physicalName("customer_events_v1")
-        .dataGranularityDescription("Event-level data, one row per customer interaction")
-        .authoritativeDefinitions(java.util.Arrays.asList(contractAuthoritativeDefinitionModel))
-        .tags(java.util.Arrays.asList("customer", "events", "analytics"))
-        .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-        .xProperties(java.util.Arrays.asList(contractSchemaPropertyModel))
-        .quality(java.util.Arrays.asList(contractQualityRuleModel))
-        .build();
-      ContractTerms contractTermsModel = new ContractTerms.Builder()
-        .overview(overviewModel)
-        .description(descriptionModel)
-        .team(contractTermsTeamModel)
-        .roles(java.util.Arrays.asList(rolesModel))
-        .price(pricingModel)
-        .sla(contractTemplateSlaModel)
-        .support(java.util.Arrays.asList(contractTemplateSupportAndCommunicationModel))
-        .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-        .servers(java.util.Arrays.asList(contractServerModel))
-        .schema(java.util.Arrays.asList(contractSchemaModel))
-        .build();
-      CreateContractTemplateOptions createContractTemplateOptions = new CreateContractTemplateOptions.Builder()
-        .container(containerReferenceModel)
-        .name("Sample Data Contract Template")
-        .contractTerms(contractTermsModel)
+      System.out.println("getWorkflowDefinition() result:");
+      // begin-get_workflow_definition
+      GetWorkflowDefinitionOptions getWorkflowDefinitionOptions = new GetWorkflowDefinitionOptions.Builder()
+        .workflowDefinitionId(getWorkflowDefinitionByWorkflowDefinitionIdLink)
         .build();
 
-      Response<DataProductContractTemplate> response = dphService.createContractTemplate(createContractTemplateOptions).execute();
-      DataProductContractTemplate dataProductContractTemplate = response.getResult();
+      Response<WorkflowDefinition> response = dphService.getWorkflowDefinition(getWorkflowDefinitionOptions).execute();
+      WorkflowDefinition workflowDefinition = response.getResult();
 
-      System.out.println(dataProductContractTemplate);
-      // end-create_contract_template
+      System.out.println(workflowDefinition);
+      // end-get_workflow_definition
     } catch (ServiceResponseException e) {
         logger.error(String.format("Service returned status code %s: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
 
     try {
-      System.out.println("getContractTemplate() result:");
-      // begin-get_contract_template
-      GetContractTemplateOptions getContractTemplateOptions = new GetContractTemplateOptions.Builder()
-        .contractTemplateId("testString")
-        .containerId("testString")
-        .build();
-
-      Response<DataProductContractTemplate> response = dphService.getContractTemplate(getContractTemplateOptions).execute();
-      DataProductContractTemplate dataProductContractTemplate = response.getResult();
-
-      System.out.println(dataProductContractTemplate);
-      // end-get_contract_template
-    } catch (ServiceResponseException e) {
-        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
-          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
-    }
-
-    try {
-      System.out.println("updateDataProductContractTemplate() result:");
-      // begin-update_data_product_contract_template
+      System.out.println("updateWorkflowDefinition() result:");
+      // begin-update_workflow_definition
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
         .op("add")
         .path("testString")
         .build();
-      UpdateDataProductContractTemplateOptions updateDataProductContractTemplateOptions = new UpdateDataProductContractTemplateOptions.Builder()
-        .contractTemplateId("testString")
-        .containerId("testString")
-        .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
+      UpdateWorkflowDefinitionOptions updateWorkflowDefinitionOptions = new UpdateWorkflowDefinitionOptions.Builder()
+        .workflowDefinitionId(updateWorkflowDefinitionByIdLink)
+        .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
         .build();
 
-      Response<DataProductContractTemplate> response = dphService.updateDataProductContractTemplate(updateDataProductContractTemplateOptions).execute();
-      DataProductContractTemplate dataProductContractTemplate = response.getResult();
+      Response<WorkflowDefinition> response = dphService.updateWorkflowDefinition(updateWorkflowDefinitionOptions).execute();
+      WorkflowDefinition workflowDefinition = response.getResult();
 
-      System.out.println(dataProductContractTemplate);
-      // end-update_data_product_contract_template
+      System.out.println(workflowDefinition);
+      // end-update_workflow_definition
     } catch (ServiceResponseException e) {
         logger.error(String.format("Service returned status code %s: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
     }
 
     try {
-      System.out.println("validateContractTemplateYaml() result:");
-      // begin-validate_contract_template_yaml
-      ValidateContractTemplateYamlOptions validateContractTemplateYamlOptions = new ValidateContractTemplateYamlOptions.Builder()
-        .text("version: \"1.0.0\"\napiVersion: \"v3.1.0\"\nkind: \"DataContract\"\nid: \"sample-data-contract-001\"\nstatus: \"active\"\nname: \"Sample Data Contract\"\ntenant: \"production\"\ndataProduct: \"Customer Analytics\"\ndescription:\n  purpose: \"Provide sample customer data for analytics and reporting\"\n  usage: \"This data can be used for analytics, trend analysis, and business intelligence\"\n  limitations: \"PII must be masked. Data is aggregated at daily level. Maximum retention is 2 years.\"\ndomain: \"customer-analytics\"\nservers:\n  - server: \"prod-s3-server\"\n    type: \"s3\"\n    environment: \"prod\"\n    description: \"Production S3 bucket for customer data\"\nschema:\n  - name: \"customer_table\"\n    physicalName: \"customer_table\"\n    type: \"table\"\n    description: \"Main customer information table\"\n    properties:\n      - name: \"customer_id\"\n        type: \"integer\"\n        required: true\n        description: \"Unique customer identifier\"\n      - name: \"customer_name\"\n        type: \"string\"\n        required: true\n        description: \"Customer full name\"\n      - name: \"email\"\n        type: \"string\"\n        required: false\n        description: \"Customer email address\"\nteam:\n  - username: \"data-team-lead\"\n    name: \"Data Team Lead\"\n    role: \"owner\"\nroles:\n  - role: \"DataAnalyst\"\n    access: \"read\"\n  - role: \"DataEngineer\"\n    access: \"write\"\n")
+      System.out.println("getWorkflowSettings() result:");
+      // begin-get_workflow_settings
+      GetWorkflowSettingsOptions getWorkflowSettingsOptions = new GetWorkflowSettingsOptions();
+
+      Response<CatalogWorkflowSettings> response = dphService.getWorkflowSettings(getWorkflowSettingsOptions).execute();
+      CatalogWorkflowSettings catalogWorkflowSettings = response.getResult();
+
+      System.out.println(catalogWorkflowSettings);
+      // end-get_workflow_settings
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updateWorkflowSettings() result:");
+      // begin-update_workflow_settings
+      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
+        .op("add")
+        .path("testString")
+        .build();
+      UpdateWorkflowSettingsOptions updateWorkflowSettingsOptions = new UpdateWorkflowSettingsOptions.Builder()
+        .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
         .build();
 
-      Response<ContractValidationResponse> response = dphService.validateContractTemplateYaml(validateContractTemplateYamlOptions).execute();
-      ContractValidationResponse contractValidationResponse = response.getResult();
+      Response<CatalogWorkflowSettings> response = dphService.updateWorkflowSettings(updateWorkflowSettingsOptions).execute();
+      CatalogWorkflowSettings catalogWorkflowSettings = response.getResult();
 
-      System.out.println(contractValidationResponse);
-      // end-validate_contract_template_yaml
+      System.out.println(catalogWorkflowSettings);
+      // end-update_workflow_settings
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getDataProductStatistics() result:");
+      // begin-get_data_product_statistics
+      GetDataProductStatisticsOptions getDataProductStatisticsOptions = new GetDataProductStatisticsOptions.Builder()
+        .containerId("testString")
+        .build();
+
+      Response<DataProductStatisticsModel> response = dphService.getDataProductStatistics(getDataProductStatisticsOptions).execute();
+      DataProductStatisticsModel dataProductStatisticsModel = response.getResult();
+
+      System.out.println(dataProductStatisticsModel);
+      // end-get_data_product_statistics
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getDataSharesOverTimeStatistics() result:");
+      // begin-get_data_shares_over_time_statistics
+      GetDataSharesOverTimeStatisticsOptions getDataSharesOverTimeStatisticsOptions = new GetDataSharesOverTimeStatisticsOptions.Builder()
+        .containerId("testString")
+        .deliveryMethodId("aaff9159-8ba4-4ae5-a9d7-3e59d5903d72")
+        .ownerId("IBMid-6930005O66")
+        .includeSubscriptions(false)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .resolution("hour")
+        .onlyMyWork(false)
+        .build();
+
+      GetDataSharesOverTimeStatisticsPager pager = new GetDataSharesOverTimeStatisticsPager(dphService, getDataSharesOverTimeStatisticsOptions);
+      List<AssetListAggregation> allResults = new ArrayList<>();
+      while (pager.hasNext()) {
+        List<AssetListAggregation> nextPage = pager.getNext();
+        allResults.addAll(nextPage);
+      }
+
+      System.out.println(GsonSingleton.getGson().toJson(allResults));
+      // end-get_data_shares_over_time_statistics
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getSubscriptionList() result:");
+      // begin-get_subscription_list
+      GetSubscriptionListOptions getSubscriptionListOptions = new GetSubscriptionListOptions.Builder()
+        .containerId("testString")
+        .build();
+
+      Response<SubscriptionsListStatisticsModel> response = dphService.getSubscriptionList(getSubscriptionListOptions).execute();
+      SubscriptionsListStatisticsModel subscriptionsListStatisticsModel = response.getResult();
+
+      System.out.println(subscriptionsListStatisticsModel);
+      // end-get_subscription_list
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getSubscriptionStatistics() result:");
+      // begin-get_subscription_statistics
+      GetSubscriptionStatisticsOptions getSubscriptionStatisticsOptions = new GetSubscriptionStatisticsOptions.Builder()
+        .containerId("testString")
+        .build();
+
+      Response<SubscriptionStatisticsModel> response = dphService.getSubscriptionStatistics(getSubscriptionStatisticsOptions).execute();
+      SubscriptionStatisticsModel subscriptionStatisticsModel = response.getResult();
+
+      System.out.println(subscriptionStatisticsModel);
+      // end-get_subscription_statistics
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("getTopDataProductStatistics() result:");
+      // begin-get_top_data_product_statistics
+      GetTopDataProductStatisticsOptions getTopDataProductStatisticsOptions = new GetTopDataProductStatisticsOptions.Builder()
+        .containerId("testString")
+        .build();
+
+      Response<TopDataProductsStatisticsModel> response = dphService.getTopDataProductStatistics(getTopDataProductStatisticsOptions).execute();
+      TopDataProductsStatisticsModel topDataProductsStatisticsModel = response.getResult();
+
+      System.out.println(topDataProductsStatisticsModel);
+      // end-get_top_data_product_statistics
     } catch (ServiceResponseException e) {
         logger.error(String.format("Service returned status code %s: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
@@ -1540,6 +1620,47 @@ public class DphExamples {
     }
 
     try {
+      System.out.println("createSubscription() result:");
+      // begin-create_subscription
+      CreateSubscriptionOptions createSubscriptionOptions = new CreateSubscriptionOptions.Builder()
+        .name("My CSV Data Extract Subscription")
+        .description("Subscribe to data product with CSV extract delivery")
+        .build();
+
+      Response<SubscriptionResponse> response = dphService.createSubscription(createSubscriptionOptions).execute();
+      SubscriptionResponse subscriptionResponse = response.getResult();
+
+      System.out.println(subscriptionResponse);
+      // end-create_subscription
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
+      System.out.println("updateSubscriptionItem() result:");
+      // begin-update_subscription_item
+      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
+        .op("add")
+        .path("testString")
+        .build();
+      UpdateSubscriptionItemOptions updateSubscriptionItemOptions = new UpdateSubscriptionItemOptions.Builder()
+        .subscriptionId("testString")
+        .itemId("testString")
+        .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
+
+      Response<ErrorModelResource> response = dphService.updateSubscriptionItem(updateSubscriptionItemOptions).execute();
+      ErrorModelResource errorModelResource = response.getResult();
+
+      System.out.println(errorModelResource);
+      // end-update_subscription_item
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
       System.out.println("getRevokeAccessProcessState() result:");
       // begin-get_revoke_access_process_state
       GetRevokeAccessProcessStateOptions getRevokeAccessProcessStateOptions = new GetRevokeAccessProcessStateOptions.Builder()
@@ -1649,6 +1770,21 @@ public class DphExamples {
     }
 
     try {
+      // begin-delete_community_member
+      DeleteCommunityMemberOptions deleteCommunityMemberOptions = new DeleteCommunityMemberOptions.Builder()
+        .containerId("testString")
+        .memberId("testString")
+        .build();
+
+      Response<Void> response = dphService.deleteCommunityMember(deleteCommunityMemberOptions).execute();
+      // end-delete_community_member
+      System.out.printf("deleteCommunityMember() response status code: %d%n", response.getStatusCode());
+    } catch (ServiceResponseException e) {
+        logger.error(String.format("Service returned status code %s: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);
+    }
+
+    try {
       // begin-delete_draft_contract_terms_document
       DeleteDraftContractTermsDocumentOptions deleteDraftContractTermsDocumentOptions = new DeleteDraftContractTermsDocumentOptions.Builder()
         .dataProductId(deleteContractDocumentByDataProductIdLink)
@@ -1681,15 +1817,14 @@ public class DphExamples {
     }
 
     try {
-      // begin-delete_data_product_contract_template
-      DeleteDataProductContractTemplateOptions deleteDataProductContractTemplateOptions = new DeleteDataProductContractTemplateOptions.Builder()
-        .contractTemplateId("testString")
-        .containerId("testString")
+      // begin-delete_workflow_definition
+      DeleteWorkflowDefinitionOptions deleteWorkflowDefinitionOptions = new DeleteWorkflowDefinitionOptions.Builder()
+        .workflowDefinitionId(deleteWorkflowDefinitionByIdLink)
         .build();
 
-      Response<Void> response = dphService.deleteDataProductContractTemplate(deleteDataProductContractTemplateOptions).execute();
-      // end-delete_data_product_contract_template
-      System.out.printf("deleteDataProductContractTemplate() response status code: %d%n", response.getStatusCode());
+      Response<Void> response = dphService.deleteWorkflowDefinition(deleteWorkflowDefinitionOptions).execute();
+      // end-delete_workflow_definition
+      System.out.printf("deleteWorkflowDefinition() response status code: %d%n", response.getStatusCode());
     } catch (ServiceResponseException e) {
         logger.error(String.format("Service returned status code %s: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()), e);

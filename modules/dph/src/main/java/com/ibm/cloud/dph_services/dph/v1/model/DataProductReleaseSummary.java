@@ -15,6 +15,7 @@ package com.ibm.cloud.dph_services.dph.v1.model;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.annotations.SerializedName;
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
@@ -50,8 +51,6 @@ public class DataProductReleaseSummary extends GenericModel {
   protected String name;
   protected String description;
   protected List<String> tags;
-  @SerializedName("use_cases")
-  protected List<UseCase> useCases;
   protected List<String> types;
   @SerializedName("contract_terms")
   protected List<ContractTerms> contractTerms;
@@ -68,8 +67,16 @@ public class DataProductReleaseSummary extends GenericModel {
   protected Date lastUpdatedAt;
   @SerializedName("created_date")
   protected Date createdDate;
+  @SerializedName("published_date")
+  protected Date publishedDate;
   @SerializedName("sub_container")
   protected ContainerIdentity subContainer;
+  @SerializedName("member_roles")
+  protected Map<String, Object> memberRoles;
+  @SerializedName("contract_test_status")
+  protected String contractTestStatus;
+  @SerializedName("contract_test_last_run_at")
+  protected Date contractTestLastRunAt;
   @SerializedName("is_restricted")
   protected Boolean isRestricted;
   protected String id;
@@ -113,7 +120,8 @@ public class DataProductReleaseSummary extends GenericModel {
   /**
    * Gets the name.
    *
-   * The name of the data product version. A name can contain letters, numbers, understores, dashes, spaces or periods.
+   * The name of the data product version. A name can contain international characters (letters, numbers, diacritics),
+   * spaces, currency symbols, Unicode punctuation (including en dash and em dash), and common ASCII special characters.
    * Names are mutable and reusable.
    *
    * @return the name
@@ -145,17 +153,6 @@ public class DataProductReleaseSummary extends GenericModel {
   }
 
   /**
-   * Gets the useCases.
-   *
-   * A list of use cases associated with the data product version.
-   *
-   * @return the useCases
-   */
-  public List<UseCase> getUseCases() {
-    return useCases;
-  }
-
-  /**
    * Gets the types.
    *
    * Types of parts on the data product.
@@ -180,9 +177,7 @@ public class DataProductReleaseSummary extends GenericModel {
   /**
    * Gets the domain.
    *
-   * Domain that the data product version belongs to. If this is the first version of a data product, this field is
-   * required. If this is a new version of an existing data product, the domain will default to the domain of the
-   * previous version of the data product.
+   * Domain information.
    *
    * @return the domain
    */
@@ -270,6 +265,17 @@ public class DataProductReleaseSummary extends GenericModel {
   }
 
   /**
+   * Gets the publishedDate.
+   *
+   * The time when this data product version was published.
+   *
+   * @return the publishedDate
+   */
+  public Date getPublishedDate() {
+    return publishedDate;
+  }
+
+  /**
    * Gets the subContainer.
    *
    * The identity schema for a IBM knowledge catalog container (catalog/project/space).
@@ -278,6 +284,39 @@ public class DataProductReleaseSummary extends GenericModel {
    */
   public ContainerIdentity getSubContainer() {
     return subContainer;
+  }
+
+  /**
+   * Gets the memberRoles.
+   *
+   * Collaborators of the data product.
+   *
+   * @return the memberRoles
+   */
+  public Map<String, Object> getMemberRoles() {
+    return memberRoles;
+  }
+
+  /**
+   * Gets the contractTestStatus.
+   *
+   * Status of the last contract test run.
+   *
+   * @return the contractTestStatus
+   */
+  public String getContractTestStatus() {
+    return contractTestStatus;
+  }
+
+  /**
+   * Gets the contractTestLastRunAt.
+   *
+   * Timestamp of when the contract test was last run.
+   *
+   * @return the contractTestLastRunAt
+   */
+  public Date getContractTestLastRunAt() {
+    return contractTestLastRunAt;
   }
 
   /**

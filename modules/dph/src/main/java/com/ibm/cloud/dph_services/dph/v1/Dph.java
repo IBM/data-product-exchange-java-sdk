@@ -12,7 +12,7 @@
  */
 
 /*
- * IBM OpenAPI SDK Code Generator Version: 3.96.0-d6dec9d7-20241008-212902
+ * IBM OpenAPI SDK Code Generator Version: 3.117.3-3e91ab11-20261028-182643
  */
 
 package com.ibm.cloud.dph_services.dph.v1;
@@ -21,11 +21,11 @@ import com.google.gson.JsonObject;
 import com.ibm.cloud.dph_services.common.SdkCommon;
 import com.ibm.cloud.dph_services.dph.v1.model.BucketResponse;
 import com.ibm.cloud.dph_services.dph.v1.model.BucketValidationResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.CatalogWorkflowSettings;
 import com.ibm.cloud.dph_services.dph.v1.model.CompleteDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CompleteDraftUploadFileOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ContractTerms;
 import com.ibm.cloud.dph_services.dph.v1.model.ContractTermsDocument;
-import com.ibm.cloud.dph_services.dph.v1.model.ContractValidationResponse;
-import com.ibm.cloud.dph_services.dph.v1.model.CreateContractTemplateOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDataAssetVisualizationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDataContractTestRunOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDataProductDomainOptions;
@@ -36,28 +36,31 @@ import com.ibm.cloud.dph_services.dph.v1.model.CreateDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateDraftContractTermsDocumentOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateRevokeAccessProcessOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.CreateS3BucketOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateSubscriptionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateWorkflowDefinitionOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DataAssetVisualizationRes;
 import com.ibm.cloud.dph_services.dph.v1.model.DataContractDQTestResult;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProduct;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductCollection;
-import com.ibm.cloud.dph_services.dph.v1.model.DataProductContractTemplate;
-import com.ibm.cloud.dph_services.dph.v1.model.DataProductContractTemplateCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDomain;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDomainCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraft;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductRelease;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleaseCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersion;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersionCollection;
-import com.ibm.cloud.dph_services.dph.v1.model.DeleteDataProductContractTemplateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteCommunityMemberOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDataProductDraftOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDomainOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeleteDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteWorkflowDefinitionOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodConfig;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodRes;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodResCollection;
-import com.ibm.cloud.dph_services.dph.v1.model.GetContractTemplateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ErrorModelResource;
 import com.ibm.cloud.dph_services.dph.v1.model.GetContractTemplatesByDomainOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetContractTermsInSpecifiedFormatOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataContractTestResultsOptions;
@@ -66,6 +69,8 @@ import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductDraftContractTermsO
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductDraftOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductReleaseOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataSharesOverTimeStatisticsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDeliveryConfigurationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetDomainOptions;
@@ -76,16 +81,21 @@ import com.ibm.cloud.dph_services.dph.v1.model.GetReleaseContractTermsDocumentOp
 import com.ibm.cloud.dph_services.dph.v1.model.GetRevokeAccessProcessStateOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetS3BucketValidationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.GetServiceIdCredentialsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetSubscriptionListOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetSubscriptionStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetTopDataProductStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetWorkflowSettingsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.InitializeOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.InitializeResource;
 import com.ibm.cloud.dph_services.dph.v1.model.InitializeSubDomain;
-import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductContractTemplateOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductDomainsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductDraftsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductReleasesOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListDeliveryMethodsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ListRetiredDataProductReleasesLatestOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListWorkflowDefinitionsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ManageApiKeysOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.PublishDataProductDraftOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.ReinitiateDataAssetVisualizationOptions;
@@ -94,7 +104,11 @@ import com.ibm.cloud.dph_services.dph.v1.model.RetireDataProductReleaseOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.RevokeAccessResponse;
 import com.ibm.cloud.dph_services.dph.v1.model.RevokeAccessStateResponse;
 import com.ibm.cloud.dph_services.dph.v1.model.ServiceIdCredentials;
-import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductContractTemplateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.SharesOverTimeStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionsListStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.TopDataProductsStatisticsModel;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDomainOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDraftContractTermsOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDraftOptions;
@@ -102,13 +116,18 @@ import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductReleaseOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDeliveryConfigurationOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDeliveryMethodOptions;
 import com.ibm.cloud.dph_services.dph.v1.model.UpdateDraftContractTermsDocumentOptions;
-import com.ibm.cloud.dph_services.dph.v1.model.ValidateContractTemplateYamlOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateSubscriptionItemOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateWorkflowSettingsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinition;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionCollection;
 import com.ibm.cloud.sdk.core.http.RequestBuilder;
 import com.ibm.cloud.sdk.core.http.ResponseConverter;
 import com.ibm.cloud.sdk.core.http.ServiceCall;
 import com.ibm.cloud.sdk.core.security.Authenticator;
 import com.ibm.cloud.sdk.core.security.ConfigBasedAuthenticatorFactory;
 import com.ibm.cloud.sdk.core.service.BaseService;
+import com.ibm.cloud.sdk.core.util.DateUtils;
 import com.ibm.cloud.sdk.core.util.RequestUtils;
 import com.ibm.cloud.sdk.core.util.ResponseConverterUtils;
 import java.io.InputStream;
@@ -119,7 +138,7 @@ import java.util.Map.Entry;
 /**
  * Data Product Hub API Service.
  *
- * API Version: 1
+ * API Version: 1.0.0
  */
 public class Dph extends BaseService {
 
@@ -166,12 +185,15 @@ public class Dph extends BaseService {
   /**
    * Get resource initialization status.
    *
-   * Use this API to get the status of resource initialization in Data Product Hub.&lt;br/&gt;&lt;br/&gt;If the data
-   * product catalog exists but has never been initialized, the status will be "not_started".&lt;br/&gt;&lt;br/&gt;If
-   * the data product catalog exists and has been or is being initialized, the response will contain the status of the
-   * last or current initialization. If the initialization failed, the "errors" and "trace" fields will contain the
-   * error(s) encountered during the initialization, including the ID to trace the error(s).&lt;br/&gt;&lt;br/&gt;If the
-   * data product catalog doesn't exist, an HTTP 404 response is returned.
+   * Use this API to get the status of resource initialization in Data Product Hub.
+   *
+   * If the data product catalog exists but has never been initialized, the status will be "not_started".
+   *
+   * If the data product catalog exists and has been or is being initialized, the response will contain the status of
+   * the last or current initialization. If the initialization failed, the "errors" and "trace" fields will contain the
+   * error(s) encountered during the initialization, including the ID to trace the error(s).
+   *
+   * If the data product catalog doesn't exist, an HTTP 404 response is returned.
    *
    * @param getInitializeStatusOptions the {@link GetInitializeStatusOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link InitializeResource}
@@ -197,12 +219,15 @@ public class Dph extends BaseService {
   /**
    * Get resource initialization status.
    *
-   * Use this API to get the status of resource initialization in Data Product Hub.&lt;br/&gt;&lt;br/&gt;If the data
-   * product catalog exists but has never been initialized, the status will be "not_started".&lt;br/&gt;&lt;br/&gt;If
-   * the data product catalog exists and has been or is being initialized, the response will contain the status of the
-   * last or current initialization. If the initialization failed, the "errors" and "trace" fields will contain the
-   * error(s) encountered during the initialization, including the ID to trace the error(s).&lt;br/&gt;&lt;br/&gt;If the
-   * data product catalog doesn't exist, an HTTP 404 response is returned.
+   * Use this API to get the status of resource initialization in Data Product Hub.
+   *
+   * If the data product catalog exists but has never been initialized, the status will be "not_started".
+   *
+   * If the data product catalog exists and has been or is being initialized, the response will contain the status of
+   * the last or current initialization. If the initialization failed, the "errors" and "trace" fields will contain the
+   * error(s) encountered during the initialization, including the ID to trace the error(s).
+   *
+   * If the data product catalog doesn't exist, an HTTP 404 response is returned.
    *
    * @return a {@link ServiceCall} with a result of type {@link InitializeResource}
    */
@@ -244,23 +269,28 @@ public class Dph extends BaseService {
   /**
    * Initialize resources.
    *
-   * Use this API to initialize default assets for data product hub. &lt;br/&gt;&lt;br/&gt;You can initialize:
-   * &lt;br/&gt;&lt;ul&gt;&lt;li&gt;`delivery_methods` - Methods through which data product parts can be delivered to
-   * consumers of the data product hub&lt;/li&gt;&lt;li&gt;`domains_multi_industry` - Taxonomy of domains and use cases
-   * applicable to multiple industries&lt;/li&gt;&lt;li&gt;`data_product_samples` - Sample data products used to
-   * illustrate capabilities of the data product hub&lt;/li&gt;&lt;li&gt;`workflows` - Workflows to enable restricted
-   * data products&lt;/li&gt;&lt;li&gt;`project` - A default project for exporting data assets to
+   * Use this API to initialize default assets for data product hub.
+   *
+   * You can initialize:
+   * &lt;ul&gt;&lt;li&gt;`delivery_methods` - Methods through which data product parts can be delivered to consumers of
+   * the data product hub&lt;/li&gt;&lt;li&gt;`domains_multi_industry` - Taxonomy of domains and use cases applicable to
+   * multiple industries&lt;/li&gt;&lt;li&gt;`data_product_samples` - Sample data products used to illustrate
+   * capabilities of the data product hub&lt;/li&gt;&lt;li&gt;`workflows` - Workflows to enable restricted data
+   * products&lt;/li&gt;&lt;li&gt;`project` - A default project for exporting data assets to
    * files&lt;/li&gt;&lt;li&gt;`catalog_configurations` - Catalog configurations for the default data product
    * catalog&lt;/li&gt;&lt;li&gt;`gen_ai_onboarding` - Enable GenAI capabilities for the data product catalog and
-   * onboard the associated project&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;br/&gt;If a resource depends on resources that
-   * are not specified in the request, these dependent resources will be automatically initialized. E.g., initializing
-   * `data_product_samples` will also initialize `domains_multi_industry` and `delivery_methods` even if they are not
-   * specified in the request because it depends on them.&lt;br/&gt;&lt;br/&gt;If initializing the data product hub for
-   * the first time, do not specify a container. The default data product catalog will be created.&lt;br/&gt;For first
-   * time initialization, it is recommended that at least `delivery_methods` and `domains_multi_industry` is included in
-   * the initialize operation.&lt;br/&gt;&lt;br/&gt;If the data product hub has already been initialized, you may call
-   * this API again to initialize new resources, such as new delivery methods. In this case, specify the default data
-   * product catalog container information.
+   * onboard the associated project&lt;/li&gt;&lt;/ul&gt;
+   *
+   * If a resource depends on resources that are not specified in the request, these dependent resources will be
+   * automatically initialized. E.g., initializing `data_product_samples` will also initialize `domains_multi_industry`
+   * and `delivery_methods` even if they are not specified in the request because it depends on them.
+   *
+   * If initializing the data product hub for the first time, do not specify a container. The default data product
+   * catalog will be created. For first time initialization, it is recommended that at least `delivery_methods` and
+   * `domains_multi_industry` is included in the initialize operation.
+   *
+   * If the data product hub has already been initialized, you may call this API again to initialize new resources, such
+   * as new delivery methods. In this case, specify the default data product catalog container information.
    *
    * @param initializeOptions the {@link InitializeOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link InitializeResource}
@@ -290,23 +320,28 @@ public class Dph extends BaseService {
   /**
    * Initialize resources.
    *
-   * Use this API to initialize default assets for data product hub. &lt;br/&gt;&lt;br/&gt;You can initialize:
-   * &lt;br/&gt;&lt;ul&gt;&lt;li&gt;`delivery_methods` - Methods through which data product parts can be delivered to
-   * consumers of the data product hub&lt;/li&gt;&lt;li&gt;`domains_multi_industry` - Taxonomy of domains and use cases
-   * applicable to multiple industries&lt;/li&gt;&lt;li&gt;`data_product_samples` - Sample data products used to
-   * illustrate capabilities of the data product hub&lt;/li&gt;&lt;li&gt;`workflows` - Workflows to enable restricted
-   * data products&lt;/li&gt;&lt;li&gt;`project` - A default project for exporting data assets to
+   * Use this API to initialize default assets for data product hub.
+   *
+   * You can initialize:
+   * &lt;ul&gt;&lt;li&gt;`delivery_methods` - Methods through which data product parts can be delivered to consumers of
+   * the data product hub&lt;/li&gt;&lt;li&gt;`domains_multi_industry` - Taxonomy of domains and use cases applicable to
+   * multiple industries&lt;/li&gt;&lt;li&gt;`data_product_samples` - Sample data products used to illustrate
+   * capabilities of the data product hub&lt;/li&gt;&lt;li&gt;`workflows` - Workflows to enable restricted data
+   * products&lt;/li&gt;&lt;li&gt;`project` - A default project for exporting data assets to
    * files&lt;/li&gt;&lt;li&gt;`catalog_configurations` - Catalog configurations for the default data product
    * catalog&lt;/li&gt;&lt;li&gt;`gen_ai_onboarding` - Enable GenAI capabilities for the data product catalog and
-   * onboard the associated project&lt;/li&gt;&lt;/ul&gt;&lt;br/&gt;&lt;br/&gt;If a resource depends on resources that
-   * are not specified in the request, these dependent resources will be automatically initialized. E.g., initializing
-   * `data_product_samples` will also initialize `domains_multi_industry` and `delivery_methods` even if they are not
-   * specified in the request because it depends on them.&lt;br/&gt;&lt;br/&gt;If initializing the data product hub for
-   * the first time, do not specify a container. The default data product catalog will be created.&lt;br/&gt;For first
-   * time initialization, it is recommended that at least `delivery_methods` and `domains_multi_industry` is included in
-   * the initialize operation.&lt;br/&gt;&lt;br/&gt;If the data product hub has already been initialized, you may call
-   * this API again to initialize new resources, such as new delivery methods. In this case, specify the default data
-   * product catalog container information.
+   * onboard the associated project&lt;/li&gt;&lt;/ul&gt;
+   *
+   * If a resource depends on resources that are not specified in the request, these dependent resources will be
+   * automatically initialized. E.g., initializing `data_product_samples` will also initialize `domains_multi_industry`
+   * and `delivery_methods` even if they are not specified in the request because it depends on them.
+   *
+   * If initializing the data product hub for the first time, do not specify a container. The default data product
+   * catalog will be created. For first time initialization, it is recommended that at least `delivery_methods` and
+   * `domains_multi_industry` is included in the initialize operation.
+   *
+   * If the data product hub has already been initialized, you may call this API again to initialize new resources, such
+   * as new delivery methods. In this case, specify the default data product catalog container information.
    *
    * @return a {@link ServiceCall} with a result of type {@link InitializeResource}
    */
@@ -315,9 +350,9 @@ public class Dph extends BaseService {
   }
 
   /**
-   * list delivery configuration.
+   * List delivery method configurations.
    *
-   * Use this API to list delivery method information in the global configuration.
+   * Use this API to list globally configured delivery method information.
    *
    * @param getDeliveryConfigurationOptions the {@link GetDeliveryConfigurationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DeliveryMethodConfig}
@@ -341,9 +376,9 @@ public class Dph extends BaseService {
   }
 
   /**
-   * list delivery configuration.
+   * List delivery method configurations.
    *
-   * Use this API to list delivery method information in the global configuration.
+   * Use this API to list globally configured delivery method information.
    *
    * @return a {@link ServiceCall} with a result of type {@link DeliveryMethodConfig}
    */
@@ -406,12 +441,42 @@ public class Dph extends BaseService {
   }
 
   /**
+   * Delete a member from the community.
+   *
+   * Delete a member from the community by container ID and member IAM ID.
+   *
+   * @param deleteCommunityMemberOptions the {@link DeleteCommunityMemberOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a void result
+   */
+  public ServiceCall<Void> deleteCommunityMember(DeleteCommunityMemberOptions deleteCommunityMemberOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(deleteCommunityMemberOptions,
+      "deleteCommunityMemberOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("container_id", deleteCommunityMemberOptions.containerId());
+    pathParamsMap.put("member_id", deleteCommunityMemberOptions.memberId());
+    RequestBuilder builder = RequestBuilder.delete(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/community/{container_id}/members/{member_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "deleteCommunityMember");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    if (deleteCommunityMemberOptions.memberType() != null) {
+      builder.query("member_type", String.valueOf(deleteCommunityMemberOptions.memberType()));
+    }
+    ResponseConverter<Void> responseConverter = ResponseConverterUtils.getVoid();
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
    * Create visualization asset and initialize profiling for the provided data assets.
    *
-   * Use this API to create visualization asset and initialize profiling for the provided data
-   * assets&lt;br/&gt;&lt;br/&gt;Provide the below required fields&lt;br/&gt;&lt;br/&gt;Required
-   * fields:&lt;br/&gt;&lt;br/&gt;- catalog_id&lt;br/&gt;- Collection of assetId with it's related asset
-   * id&lt;br/&gt;&lt;br/&gt;.
+   * Use this API to create visualization asset and initialize profiling for the provided data assets
+   *
+   * Provide the below required fields
+   *
+   * Required fields:
+   *
+   * - catalog_id
+   * - Collection of assetId with it's related asset id.
    *
    * @param createDataAssetVisualizationOptions the {@link CreateDataAssetVisualizationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataAssetVisualizationRes}
@@ -438,10 +503,14 @@ public class Dph extends BaseService {
   /**
    * Create visualization asset and initialize profiling for the provided data assets.
    *
-   * Use this API to create visualization asset and initialize profiling for the provided data
-   * assets&lt;br/&gt;&lt;br/&gt;Provide the below required fields&lt;br/&gt;&lt;br/&gt;Required
-   * fields:&lt;br/&gt;&lt;br/&gt;- catalog_id&lt;br/&gt;- Collection of assetId with it's related asset
-   * id&lt;br/&gt;&lt;br/&gt;.
+   * Use this API to create visualization asset and initialize profiling for the provided data assets
+   *
+   * Provide the below required fields
+   *
+   * Required fields:
+   *
+   * - catalog_id
+   * - Collection of assetId with it's related asset id.
    *
    * @return a {@link ServiceCall} with a result of type {@link DataAssetVisualizationRes}
    */
@@ -452,9 +521,11 @@ public class Dph extends BaseService {
   /**
    * Reinitiate visualization for an asset.
    *
-   * Use this API to Reinitiate visualization for an asset which is in below scenarios&lt;br/&gt;&lt;br/&gt;- Previous
-   * bucket got deleted and new bucket is created.&lt;br/&gt;- Data visualization attachment is missing in asset
-   * details.&lt;br/&gt;- Visualization asset reference is missing in related asset details.&lt;br/&gt;&lt;br/&gt;.
+   * Use this API to Reinitiate visualization for an asset which is in below scenarios
+   *
+   * - Previous bucket got deleted and new bucket is created.
+   * - Data visualization attachment is missing in asset details.
+   * - Visualization asset reference is missing in related asset details.
    *
    * @param reinitiateDataAssetVisualizationOptions the {@link ReinitiateDataAssetVisualizationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataAssetVisualizationRes}
@@ -481,9 +552,11 @@ public class Dph extends BaseService {
   /**
    * Reinitiate visualization for an asset.
    *
-   * Use this API to Reinitiate visualization for an asset which is in below scenarios&lt;br/&gt;&lt;br/&gt;- Previous
-   * bucket got deleted and new bucket is created.&lt;br/&gt;- Data visualization attachment is missing in asset
-   * details.&lt;br/&gt;- Visualization asset reference is missing in related asset details.&lt;br/&gt;&lt;br/&gt;.
+   * Use this API to Reinitiate visualization for an asset which is in below scenarios
+   *
+   * - Previous bucket got deleted and new bucket is created.
+   * - Data visualization attachment is missing in asset details.
+   * - Visualization asset reference is missing in related asset details.
    *
    * @return a {@link ServiceCall} with a result of type {@link DataAssetVisualizationRes}
    */
@@ -495,6 +568,9 @@ public class Dph extends BaseService {
    * Retrieve a list of data products.
    *
    * Retrieve a list of data products.
+   *
+   * When any of `name`, `domain`, `published_by`, or `description` is provided, the request performs a full-text search
+   * using the DPH API instead of a standard list. At least one of these parameters must be supplied to activate search.
    *
    * @param listDataProductsOptions the {@link ListDataProductsOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataProductCollection}
@@ -515,6 +591,18 @@ public class Dph extends BaseService {
     if (listDataProductsOptions.start() != null) {
       builder.query("start", String.valueOf(listDataProductsOptions.start()));
     }
+    if (listDataProductsOptions.name() != null) {
+      builder.query("name", String.valueOf(listDataProductsOptions.name()));
+    }
+    if (listDataProductsOptions.domain() != null) {
+      builder.query("domain", String.valueOf(listDataProductsOptions.domain()));
+    }
+    if (listDataProductsOptions.publishedBy() != null) {
+      builder.query("published_by", String.valueOf(listDataProductsOptions.publishedBy()));
+    }
+    if (listDataProductsOptions.description() != null) {
+      builder.query("description", String.valueOf(listDataProductsOptions.description()));
+    }
     ResponseConverter<DataProductCollection> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductCollection>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
@@ -525,6 +613,9 @@ public class Dph extends BaseService {
    *
    * Retrieve a list of data products.
    *
+   * When any of `name`, `domain`, `published_by`, or `description` is provided, the request performs a full-text search
+   * using the DPH API instead of a standard list. At least one of these parameters must be supplied to activate search.
+   *
    * @return a {@link ServiceCall} with a result of type {@link DataProductCollection}
    */
   public ServiceCall<DataProductCollection> listDataProducts() {
@@ -534,10 +625,18 @@ public class Dph extends BaseService {
   /**
    * Create a new data product.
    *
-   * Use this API to create a new data product.&lt;br/&gt;&lt;br/&gt;Provide the initial draft of the data
-   * product.&lt;br/&gt;&lt;br/&gt;Required fields:&lt;br/&gt;&lt;br/&gt;- name&lt;br/&gt;-
-   * container&lt;br/&gt;&lt;br/&gt;If `version` is not specified, the default version **1.0.0** will be
-   * used.&lt;br/&gt;&lt;br/&gt;The `domain` is optional.
+   * Use this API to create a new data product.
+   *
+   * Provide the initial draft of the data product.
+   *
+   * Required fields:
+   *
+   * - name
+   * - container
+   *
+   * If `version` is not specified, the default version **1.0.0** will be used.
+   *
+   * The `domain` is optional.
    *
    * @param createDataProductOptions the {@link CreateDataProductOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataProduct}
@@ -556,6 +655,18 @@ public class Dph extends BaseService {
     }
     if (createDataProductOptions.start() != null) {
       builder.query("start", String.valueOf(createDataProductOptions.start()));
+    }
+    if (createDataProductOptions.name() != null) {
+      builder.query("name", String.valueOf(createDataProductOptions.name()));
+    }
+    if (createDataProductOptions.domain() != null) {
+      builder.query("domain", String.valueOf(createDataProductOptions.domain()));
+    }
+    if (createDataProductOptions.publishedBy() != null) {
+      builder.query("published_by", String.valueOf(createDataProductOptions.publishedBy()));
+    }
+    if (createDataProductOptions.description() != null) {
+      builder.query("description", String.valueOf(createDataProductOptions.description()));
     }
     final JsonObject contentJson = new JsonObject();
     contentJson.add("drafts", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductOptions.drafts()));
@@ -623,6 +734,35 @@ public class Dph extends BaseService {
   }
 
   /**
+   * Complete a file upload to a data product draft.
+   *
+   * Marks a previously initiated file upload as complete for a data product draft identified by draft_id. Pass the
+   * attachment_id returned by upload_draft_file.
+   *
+   * The response contains the updated data product version reflecting the completed upload.
+   *
+   * @param completeDraftUploadFileOptions the {@link CompleteDraftUploadFileOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DataProductVersion}
+   */
+  public ServiceCall<DataProductVersion> completeDraftUploadFile(CompleteDraftUploadFileOptions completeDraftUploadFileOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(completeDraftUploadFileOptions,
+      "completeDraftUploadFileOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("data_product_id", completeDraftUploadFileOptions.dataProductId());
+    pathParamsMap.put("draft_id", completeDraftUploadFileOptions.draftId());
+    pathParamsMap.put("attachment_id", completeDraftUploadFileOptions.attachmentId());
+    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/data_products/{data_product_id}/drafts/{draft_id}/upload_file/{attachment_id}/complete", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "completeDraftUploadFile");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    ResponseConverter<DataProductVersion> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductVersion>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
    * Retrieve a list of data product drafts.
    *
    * Retrieve a list of data product drafts. Use '-' for the `data_product_id` to skip specifying the data product ID
@@ -654,6 +794,9 @@ public class Dph extends BaseService {
     if (listDataProductDraftsOptions.start() != null) {
       builder.query("start", String.valueOf(listDataProductDraftsOptions.start()));
     }
+    if (listDataProductDraftsOptions.page() != null) {
+      builder.query("page", String.valueOf(listDataProductDraftsOptions.page()));
+    }
     ResponseConverter<DataProductDraftCollection> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductDraftCollection>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
@@ -679,12 +822,10 @@ public class Dph extends BaseService {
     }
     builder.header("Accept", "application/json");
     final JsonObject contentJson = new JsonObject();
+    contentJson.addProperty("state", createDataProductDraftOptions.state());
     contentJson.add("asset", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.asset()));
     if (createDataProductDraftOptions.version() != null) {
       contentJson.addProperty("version", createDataProductDraftOptions.version());
-    }
-    if (createDataProductDraftOptions.state() != null) {
-      contentJson.addProperty("state", createDataProductDraftOptions.state());
     }
     if (createDataProductDraftOptions.dataProduct() != null) {
       contentJson.add("data_product", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.dataProduct()));
@@ -697,9 +838,6 @@ public class Dph extends BaseService {
     }
     if (createDataProductDraftOptions.tags() != null) {
       contentJson.add("tags", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.tags()));
-    }
-    if (createDataProductDraftOptions.useCases() != null) {
-      contentJson.add("use_cases", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.useCases()));
     }
     if (createDataProductDraftOptions.types() != null) {
       contentJson.add("types", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.types()));
@@ -731,8 +869,20 @@ public class Dph extends BaseService {
     if (createDataProductDraftOptions.createdDate() != null) {
       contentJson.add("created_date", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.createdDate()));
     }
+    if (createDataProductDraftOptions.publishedDate() != null) {
+      contentJson.add("published_date", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.publishedDate()));
+    }
     if (createDataProductDraftOptions.subContainer() != null) {
       contentJson.add("sub_container", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.subContainer()));
+    }
+    if (createDataProductDraftOptions.memberRoles() != null) {
+      contentJson.add("member_roles", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.memberRoles()));
+    }
+    if (createDataProductDraftOptions.contractTestStatus() != null) {
+      contentJson.addProperty("contract_test_status", createDataProductDraftOptions.contractTestStatus());
+    }
+    if (createDataProductDraftOptions.contractTestLastRunAt() != null) {
+      contentJson.add("contract_test_last_run_at", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDraftOptions.contractTestLastRunAt()));
     }
     if (createDataProductDraftOptions.isRestricted() != null) {
       contentJson.addProperty("is_restricted", createDataProductDraftOptions.isRestricted());
@@ -807,16 +957,23 @@ public class Dph extends BaseService {
     final JsonObject contentJson = new JsonObject();
     contentJson.addProperty("project_id", createDataContractTestRunOptions.projectId());
     contentJson.addProperty("catalog_id", createDataContractTestRunOptions.catalogId());
-    contentJson.addProperty("contract_name", createDataContractTestRunOptions.contractName());
-    contentJson.addProperty("contract_yaml", createDataContractTestRunOptions.contractYaml());
     if (createDataContractTestRunOptions.assetIds() != null) {
       contentJson.add("asset_ids", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataContractTestRunOptions.assetIds()));
     }
     if (createDataContractTestRunOptions.serverMapping() != null) {
       contentJson.add("server_mapping", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataContractTestRunOptions.serverMapping()));
     }
+    if (createDataContractTestRunOptions.contractYaml() != null) {
+      contentJson.addProperty("contract_yaml", createDataContractTestRunOptions.contractYaml());
+    }
     if (createDataContractTestRunOptions.dataContractId() != null) {
       contentJson.addProperty("data_contract_id", createDataContractTestRunOptions.dataContractId());
+    }
+    if (createDataContractTestRunOptions.contractTermsId() != null) {
+      contentJson.addProperty("contract_terms_id", createDataContractTestRunOptions.contractTermsId());
+    }
+    if (createDataContractTestRunOptions.draftId() != null) {
+      contentJson.addProperty("draft_id", createDataContractTestRunOptions.draftId());
     }
     builder.bodyJson(contentJson);
     ResponseConverter<DataContractDQTestResult> responseConverter =
@@ -878,11 +1035,16 @@ public class Dph extends BaseService {
    * Update the data product draft identified by ID.
    *
    * Use this API to update the properties of a data product draft identified by a valid ID. Use '-' for the
-   * `data_product_id` to skip specifying the data product ID explicitly.&lt;br/&gt;&lt;br/&gt;Specify patch operations
-   * using http://jsonpatch.com/ syntax.&lt;br/&gt;&lt;br/&gt;Supported patch operations include:&lt;br/&gt;&lt;br/&gt;-
-   * Update the properties of a data product&lt;br/&gt;&lt;br/&gt;- Add/Remove parts from a data product (up to 20
-   * parts)&lt;br/&gt;&lt;br/&gt;- Add/Remove use cases from a data product&lt;br/&gt;&lt;br/&gt;- Update the data
-   * product state&lt;br/&gt;&lt;br/&gt;.
+   * `data_product_id` to skip specifying the data product ID explicitly.
+   *
+   * Specify patch operations using http://jsonpatch.com/ syntax.
+   *
+   * Supported patch operations include:
+   *
+   * - Update the properties of a data product
+   * - Add/Remove parts from a data product (up to 20 parts)
+   * - Add/Remove use cases from a data product
+   * - Update the data product state.
    *
    * @param updateDataProductDraftOptions the {@link UpdateDataProductDraftOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataProductDraft}
@@ -974,8 +1136,9 @@ public class Dph extends BaseService {
    * Supported patch operations include:
    * - Update the url of document if it does not have an attachment.
    * - Update the type of the document.
-   * &lt;br/&gt;&lt;br/&gt;Contract terms documents can only be updated if the associated data product version is in
-   * DRAFT state. Use '-' for the `data_product_id` to skip specifying the data product ID explicitly.
+   *
+   * Contract terms documents can only be updated if the associated data product version is in DRAFT state. Use '-' for
+   * the `data_product_id` to skip specifying the data product ID explicitly.
    *
    * @param updateDraftContractTermsDocumentOptions the {@link UpdateDraftContractTermsDocumentOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link ContractTermsDocument}
@@ -1032,6 +1195,12 @@ public class Dph extends BaseService {
     if (getDataProductDraftContractTermsOptions.serverId() != null) {
       builder.query("server_id", String.valueOf(getDataProductDraftContractTermsOptions.serverId()));
     }
+    if (getDataProductDraftContractTermsOptions.triggerDqMigration() != null) {
+      builder.query("trigger_dq_migration", String.valueOf(getDataProductDraftContractTermsOptions.triggerDqMigration()));
+    }
+    if (getDataProductDraftContractTermsOptions.autopopulateSchemaInformation() != null) {
+      builder.query("autopopulate_schema_information", String.valueOf(getDataProductDraftContractTermsOptions.autopopulateSchemaInformation()));
+    }
     ResponseConverter<ContractTerms> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<ContractTerms>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
@@ -1059,6 +1228,18 @@ public class Dph extends BaseService {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
+    if (replaceDataProductDraftContractTermsOptions.retainDocuments() != null) {
+      builder.query("retain_documents", String.valueOf(replaceDataProductDraftContractTermsOptions.retainDocuments()));
+    }
+    if (replaceDataProductDraftContractTermsOptions.retainServers() != null) {
+      builder.query("retain_servers", String.valueOf(replaceDataProductDraftContractTermsOptions.retainServers()));
+    }
+    if (replaceDataProductDraftContractTermsOptions.retainSchema() != null) {
+      builder.query("retain_schema", String.valueOf(replaceDataProductDraftContractTermsOptions.retainSchema()));
+    }
+    if (replaceDataProductDraftContractTermsOptions.retainDomain() != null) {
+      builder.query("retain_domain", String.valueOf(replaceDataProductDraftContractTermsOptions.retainDomain()));
+    }
     final JsonObject contentJson = new JsonObject();
     if (replaceDataProductDraftContractTermsOptions.asset() != null) {
       contentJson.add("asset", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(replaceDataProductDraftContractTermsOptions.asset()));
@@ -1105,6 +1286,9 @@ public class Dph extends BaseService {
     if (replaceDataProductDraftContractTermsOptions.schema() != null) {
       contentJson.add("schema", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(replaceDataProductDraftContractTermsOptions.schema()));
     }
+    if (replaceDataProductDraftContractTermsOptions.dataContractId() != null) {
+      contentJson.addProperty("data_contract_id", replaceDataProductDraftContractTermsOptions.dataContractId());
+    }
     builder.bodyJson(contentJson);
     ResponseConverter<ContractTerms> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<ContractTerms>() { }.getType());
@@ -1120,7 +1304,8 @@ public class Dph extends BaseService {
    *
    * Supported patch operations include:
    * - Update the contract terms properties.
-   * &lt;br/&gt;&lt;br/&gt;Contract terms can only be updated if the associated data product version is in DRAFT state.
+   *
+   * Contract terms can only be updated if the associated data product version is in DRAFT state.
    *
    * @param updateDataProductDraftContractTermsOptions the {@link UpdateDataProductDraftContractTermsOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link ContractTerms}
@@ -1260,10 +1445,15 @@ public class Dph extends BaseService {
    * Update the data product release identified by ID.
    *
    * Use this API to update the properties of a data product release identified by a valid ID. Use '-' for the
-   * `data_product_id` to skip specifying the data product ID explicitly.&lt;br/&gt;&lt;br/&gt;Specify patch operations
-   * using http://jsonpatch.com/ syntax.&lt;br/&gt;&lt;br/&gt;Supported patch operations include:&lt;br/&gt;&lt;br/&gt;-
-   * Update the properties of a data product&lt;br/&gt;&lt;br/&gt;- Add/remove parts from a data product (up to 20
-   * parts)&lt;br/&gt;&lt;br/&gt;- Add/remove use cases from a data product&lt;br/&gt;&lt;br/&gt;.
+   * `data_product_id` to skip specifying the data product ID explicitly.
+   *
+   * Specify patch operations using http://jsonpatch.com/ syntax.
+   *
+   * Supported patch operations include:
+   *
+   * - Update the properties of a data product
+   * - Add/remove parts from a data product (up to 20 parts)
+   * - Add/remove use cases from a data product.
    *
    * @param updateDataProductReleaseOptions the {@link UpdateDataProductReleaseOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataProductRelease}
@@ -1289,11 +1479,13 @@ public class Dph extends BaseService {
   /**
    * Get a contract document.
    *
-   * If the document has a completed attachment, the response contains the `url` to download the
-   * attachment.&lt;br/&gt;&lt;br/&gt; If the document does not have an attachment, the response contains the `url`
-   * which was submitted at document creation.&lt;br/&gt;&lt;br/&gt; If the document has an incomplete attachment, an
-   * error is returned to prompt the user to upload the document file to complete the attachment. Use '-' for the
-   * `data_product_id` to skip specifying the data product ID explicitly.
+   * If the document has a completed attachment, the response contains the `url` to download the attachment.
+   *
+   * If the document does not have an attachment, the response contains the `url` which was submitted at document
+   * creation.
+   *
+   * If the document has an incomplete attachment, an error is returned to prompt the user to upload the document file
+   * to complete the attachment. Use '-' for the `data_product_id` to skip specifying the data product ID explicitly.
    *
    * @param getReleaseContractTermsDocumentOptions the {@link GetReleaseContractTermsDocumentOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link ContractTermsDocument}
@@ -1381,6 +1573,9 @@ public class Dph extends BaseService {
     }
     if (listDataProductReleasesOptions.start() != null) {
       builder.query("start", String.valueOf(listDataProductReleasesOptions.start()));
+    }
+    if (listDataProductReleasesOptions.page() != null) {
+      builder.query("page", String.valueOf(listDataProductReleasesOptions.page()));
     }
     ResponseConverter<DataProductReleaseCollection> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductReleaseCollection>() { }.getType());
@@ -1474,218 +1669,423 @@ public class Dph extends BaseService {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
-    if (createRevokeAccessProcessOptions.contentType() != null) {
-      builder.header("Content-Type", createRevokeAccessProcessOptions.contentType());
+    final JsonObject contentJson = new JsonObject();
+    if (createRevokeAccessProcessOptions.ownerIds() != null) {
+      contentJson.add("owner_ids", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createRevokeAccessProcessOptions.ownerIds()));
     }
-    builder.bodyContent(createRevokeAccessProcessOptions.contentType(), null,
-      null, createRevokeAccessProcessOptions.body());
+    if (createRevokeAccessProcessOptions.expandAccessGroups() != null) {
+      contentJson.addProperty("expand_access_groups", createRevokeAccessProcessOptions.expandAccessGroups());
+    }
+    if (createRevokeAccessProcessOptions.reason() != null) {
+      contentJson.addProperty("reason", createRevokeAccessProcessOptions.reason());
+    }
+    builder.bodyJson(contentJson);
     ResponseConverter<RevokeAccessResponse> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<RevokeAccessResponse>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
   /**
-   * Retrieve a list of data product contract templates.
+   * Get a list of workflow definitions.
    *
-   * Retrieve a list of data product contract templates.
+   * Get a list of workflow definitions.
    *
-   * @param listDataProductContractTemplateOptions the {@link ListDataProductContractTemplateOptions} containing the options for the call
-   * @return a {@link ServiceCall} with a result of type {@link DataProductContractTemplateCollection}
+   * @param listWorkflowDefinitionsOptions the {@link ListWorkflowDefinitionsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link WorkflowDefinitionCollection}
    */
-  public ServiceCall<DataProductContractTemplateCollection> listDataProductContractTemplate(ListDataProductContractTemplateOptions listDataProductContractTemplateOptions) {
-    if (listDataProductContractTemplateOptions == null) {
-      listDataProductContractTemplateOptions = new ListDataProductContractTemplateOptions.Builder().build();
+  public ServiceCall<WorkflowDefinitionCollection> listWorkflowDefinitions(ListWorkflowDefinitionsOptions listWorkflowDefinitionsOptions) {
+    if (listWorkflowDefinitionsOptions == null) {
+      listWorkflowDefinitionsOptions = new ListWorkflowDefinitionsOptions.Builder().build();
     }
-    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/contract_templates"));
-    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "listDataProductContractTemplate");
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_definitions"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "listWorkflowDefinitions");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
-    if (listDataProductContractTemplateOptions.containerId() != null) {
-      builder.query("container.id", String.valueOf(listDataProductContractTemplateOptions.containerId()));
+    if (listWorkflowDefinitionsOptions.limit() != null) {
+      builder.query("limit", String.valueOf(listWorkflowDefinitionsOptions.limit()));
     }
-    if (listDataProductContractTemplateOptions.contractTemplateName() != null) {
-      builder.query("contract_template.name", String.valueOf(listDataProductContractTemplateOptions.contractTemplateName()));
+    if (listWorkflowDefinitionsOptions.start() != null) {
+      builder.query("start", String.valueOf(listWorkflowDefinitionsOptions.start()));
     }
-    if (listDataProductContractTemplateOptions.contractTemplateStatus() != null) {
-      builder.query("contract_template.status", String.valueOf(listDataProductContractTemplateOptions.contractTemplateStatus()));
-    }
-    if (listDataProductContractTemplateOptions.domainIds() != null) {
-      builder.query("domain.ids", String.valueOf(listDataProductContractTemplateOptions.domainIds()));
-    }
-    ResponseConverter<DataProductContractTemplateCollection> responseConverter =
-      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductContractTemplateCollection>() { }.getType());
+    ResponseConverter<WorkflowDefinitionCollection> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<WorkflowDefinitionCollection>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
   /**
-   * Retrieve a list of data product contract templates.
+   * Get a list of workflow definitions.
    *
-   * Retrieve a list of data product contract templates.
+   * Get a list of workflow definitions.
    *
-   * @return a {@link ServiceCall} with a result of type {@link DataProductContractTemplateCollection}
+   * @return a {@link ServiceCall} with a result of type {@link WorkflowDefinitionCollection}
    */
-  public ServiceCall<DataProductContractTemplateCollection> listDataProductContractTemplate() {
-    return listDataProductContractTemplate(null);
+  public ServiceCall<WorkflowDefinitionCollection> listWorkflowDefinitions() {
+    return listWorkflowDefinitions(null);
   }
 
   /**
-   * Create new data product contract template.
+   * Create a new custom workflow definition.
    *
-   * Create new data product contract template.
+   * Use this API to create a new custom workflow definition.
    *
-   * @param createContractTemplateOptions the {@link CreateContractTemplateOptions} containing the options for the call
-   * @return a {@link ServiceCall} with a result of type {@link DataProductContractTemplate}
+   * Provide the required field of the new custom workflow definition.
+   *
+   * `Required` fields:
+   * - name
+   * - workflow configuration id
+   *
+   * `Optional` field:
+   * - description.
+   *
+   * @param createWorkflowDefinitionOptions the {@link CreateWorkflowDefinitionOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link WorkflowDefinition}
    */
-  public ServiceCall<DataProductContractTemplate> createContractTemplate(CreateContractTemplateOptions createContractTemplateOptions) {
-    com.ibm.cloud.sdk.core.util.Validator.notNull(createContractTemplateOptions,
-      "createContractTemplateOptions cannot be null");
-    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/contract_templates"));
-    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "createContractTemplate");
+  public ServiceCall<WorkflowDefinition> createWorkflowDefinition(CreateWorkflowDefinitionOptions createWorkflowDefinitionOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(createWorkflowDefinitionOptions,
+      "createWorkflowDefinitionOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_definitions"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "createWorkflowDefinition");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
-    if (createContractTemplateOptions.containerId() != null) {
-      builder.query("container.id", String.valueOf(createContractTemplateOptions.containerId()));
+    if (createWorkflowDefinitionOptions.limit() != null) {
+      builder.query("limit", String.valueOf(createWorkflowDefinitionOptions.limit()));
     }
-    if (createContractTemplateOptions.contractTemplateName() != null) {
-      builder.query("contract_template.name", String.valueOf(createContractTemplateOptions.contractTemplateName()));
-    }
-    if (createContractTemplateOptions.contractTemplateStatus() != null) {
-      builder.query("contract_template.status", String.valueOf(createContractTemplateOptions.contractTemplateStatus()));
-    }
-    if (createContractTemplateOptions.domainIds() != null) {
-      builder.query("domain.ids", String.valueOf(createContractTemplateOptions.domainIds()));
+    if (createWorkflowDefinitionOptions.start() != null) {
+      builder.query("start", String.valueOf(createWorkflowDefinitionOptions.start()));
     }
     final JsonObject contentJson = new JsonObject();
-    contentJson.add("container", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createContractTemplateOptions.container()));
-    if (createContractTemplateOptions.id() != null) {
-      contentJson.addProperty("id", createContractTemplateOptions.id());
-    }
-    if (createContractTemplateOptions.creatorId() != null) {
-      contentJson.addProperty("creator_id", createContractTemplateOptions.creatorId());
-    }
-    if (createContractTemplateOptions.createdAt() != null) {
-      contentJson.add("created_at", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createContractTemplateOptions.createdAt()));
-    }
-    if (createContractTemplateOptions.name() != null) {
-      contentJson.addProperty("name", createContractTemplateOptions.name());
-    }
-    if (createContractTemplateOptions.error() != null) {
-      contentJson.add("error", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createContractTemplateOptions.error()));
-    }
-    if (createContractTemplateOptions.contractTerms() != null) {
-      contentJson.add("contract_terms", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createContractTemplateOptions.contractTerms()));
+    contentJson.addProperty("name", createWorkflowDefinitionOptions.name());
+    contentJson.add("workflow_configuration", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createWorkflowDefinitionOptions.workflowConfiguration()));
+    if (createWorkflowDefinitionOptions.description() != null) {
+      contentJson.addProperty("description", createWorkflowDefinitionOptions.description());
     }
     builder.bodyJson(contentJson);
-    ResponseConverter<DataProductContractTemplate> responseConverter =
-      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductContractTemplate>() { }.getType());
+    ResponseConverter<WorkflowDefinition> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<WorkflowDefinition>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
   /**
-   * Retrieve a data product contract template identified by id.
+   * Get a workflow definition identified by its id.
    *
-   * Retrieve a data product contract template identified by id.
+   * Get a workflow definition identified by its id.
    *
-   * @param getContractTemplateOptions the {@link GetContractTemplateOptions} containing the options for the call
-   * @return a {@link ServiceCall} with a result of type {@link DataProductContractTemplate}
+   * @param getWorkflowDefinitionOptions the {@link GetWorkflowDefinitionOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link WorkflowDefinition}
    */
-  public ServiceCall<DataProductContractTemplate> getContractTemplate(GetContractTemplateOptions getContractTemplateOptions) {
-    com.ibm.cloud.sdk.core.util.Validator.notNull(getContractTemplateOptions,
-      "getContractTemplateOptions cannot be null");
+  public ServiceCall<WorkflowDefinition> getWorkflowDefinition(GetWorkflowDefinitionOptions getWorkflowDefinitionOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getWorkflowDefinitionOptions,
+      "getWorkflowDefinitionOptions cannot be null");
     Map<String, String> pathParamsMap = new HashMap<String, String>();
-    pathParamsMap.put("contract_template_id", getContractTemplateOptions.contractTemplateId());
-    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/contract_templates/{contract_template_id}", pathParamsMap));
-    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getContractTemplate");
+    pathParamsMap.put("workflow_definition_id", getWorkflowDefinitionOptions.workflowDefinitionId());
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_definitions/{workflow_definition_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getWorkflowDefinition");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
-    builder.query("container.id", String.valueOf(getContractTemplateOptions.containerId()));
-    ResponseConverter<DataProductContractTemplate> responseConverter =
-      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductContractTemplate>() { }.getType());
+    ResponseConverter<WorkflowDefinition> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<WorkflowDefinition>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
   /**
-   * Delete a data product contract template identified by id.
+   * Delete a workflow definition identified by its id.
    *
-   * Delete a data product contract template identified by id.
+   * Delete a workflow definition identified by its id. `Cannot` delete System-provided workflow definitions.
    *
-   * @param deleteDataProductContractTemplateOptions the {@link DeleteDataProductContractTemplateOptions} containing the options for the call
+   * @param deleteWorkflowDefinitionOptions the {@link DeleteWorkflowDefinitionOptions} containing the options for the call
    * @return a {@link ServiceCall} with a void result
    */
-  public ServiceCall<Void> deleteDataProductContractTemplate(DeleteDataProductContractTemplateOptions deleteDataProductContractTemplateOptions) {
-    com.ibm.cloud.sdk.core.util.Validator.notNull(deleteDataProductContractTemplateOptions,
-      "deleteDataProductContractTemplateOptions cannot be null");
+  public ServiceCall<Void> deleteWorkflowDefinition(DeleteWorkflowDefinitionOptions deleteWorkflowDefinitionOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(deleteWorkflowDefinitionOptions,
+      "deleteWorkflowDefinitionOptions cannot be null");
     Map<String, String> pathParamsMap = new HashMap<String, String>();
-    pathParamsMap.put("contract_template_id", deleteDataProductContractTemplateOptions.contractTemplateId());
-    RequestBuilder builder = RequestBuilder.delete(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/contract_templates/{contract_template_id}", pathParamsMap));
-    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "deleteDataProductContractTemplate");
+    pathParamsMap.put("workflow_definition_id", deleteWorkflowDefinitionOptions.workflowDefinitionId());
+    RequestBuilder builder = RequestBuilder.delete(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_definitions/{workflow_definition_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "deleteWorkflowDefinition");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
-    builder.query("container.id", String.valueOf(deleteDataProductContractTemplateOptions.containerId()));
     ResponseConverter<Void> responseConverter = ResponseConverterUtils.getVoid();
     return createServiceCall(builder.build(), responseConverter);
   }
 
   /**
-   * Update the data product contract template identified by ID.
+   * Update the workflow definition identified by ID.
    *
-   * Use this API to update the properties of a data product contract template identified by a valid
-   * ID.&lt;br/&gt;&lt;br/&gt;Specify patch operations using http://jsonpatch.com/
-   * syntax.&lt;br/&gt;&lt;br/&gt;Supported patch operations include:&lt;br/&gt;&lt;br/&gt;- Update the name of a data
-   * product contract template&lt;br/&gt;&lt;br/&gt;- Update the contract terms of data product contract
-   * template&lt;br/&gt;&lt;br/&gt;.
+   * Use this API to update the properties of a workflow definition identified by a valid ID.
    *
-   * @param updateDataProductContractTemplateOptions the {@link UpdateDataProductContractTemplateOptions} containing the options for the call
-   * @return a {@link ServiceCall} with a result of type {@link DataProductContractTemplate}
+   * Specify patch operations using http://jsonpatch.com/ syntax.
+   *
+   * Supported patch operations include:
+   *
+   * - Update the name of a workflow definition (`UNALLOWED` for System-provided workflow definitions)
+   * - Update the description of a workflow definition
+   * - Update the workflow configuration id of a workflow definition(`UNALLOWED` for System-provided workflow
+   * definitions &amp; `CANNOT` use System-provided workflow_configuration_id).
+   *
+   * @param updateWorkflowDefinitionOptions the {@link UpdateWorkflowDefinitionOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link WorkflowDefinition}
    */
-  public ServiceCall<DataProductContractTemplate> updateDataProductContractTemplate(UpdateDataProductContractTemplateOptions updateDataProductContractTemplateOptions) {
-    com.ibm.cloud.sdk.core.util.Validator.notNull(updateDataProductContractTemplateOptions,
-      "updateDataProductContractTemplateOptions cannot be null");
+  public ServiceCall<WorkflowDefinition> updateWorkflowDefinition(UpdateWorkflowDefinitionOptions updateWorkflowDefinitionOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateWorkflowDefinitionOptions,
+      "updateWorkflowDefinitionOptions cannot be null");
     Map<String, String> pathParamsMap = new HashMap<String, String>();
-    pathParamsMap.put("contract_template_id", updateDataProductContractTemplateOptions.contractTemplateId());
-    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/contract_templates/{contract_template_id}", pathParamsMap));
-    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "updateDataProductContractTemplate");
+    pathParamsMap.put("workflow_definition_id", updateWorkflowDefinitionOptions.workflowDefinitionId());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_definitions/{workflow_definition_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "updateWorkflowDefinition");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
-    builder.query("container.id", String.valueOf(updateDataProductContractTemplateOptions.containerId()));
-    builder.bodyContent(com.ibm.cloud.sdk.core.util.GsonSingleton.getGsonWithoutPrettyPrinting().toJson(updateDataProductContractTemplateOptions.jsonPatchInstructions()), "application/json-patch+json");
-    ResponseConverter<DataProductContractTemplate> responseConverter =
-      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductContractTemplate>() { }.getType());
+    builder.bodyContent(com.ibm.cloud.sdk.core.util.GsonSingleton.getGsonWithoutPrettyPrinting().toJson(updateWorkflowDefinitionOptions.jsonPatchOperation()), "application/json-patch+json");
+    ResponseConverter<WorkflowDefinition> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<WorkflowDefinition>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
   /**
-   * Validate YAML against ODCS v3.1.0 standard.
+   * Get catalog workflow settings.
    *
-   * Validates a YAML file against the Open Data Contract Standard (ODCS) v3.1.0 JSON schema. This endpoint checks for
-   * mandatory fields, data types, and mappings as required by the ODCS v3.1.0 standard. The endpoint always returns
-   * HTTP 200 with validation results in the response body. Check the 'valid' field in the response to determine if
-   * validation passed or failed.
+   * Get the workflow settings for the catalog of the logged in user.
    *
-   * @param validateContractTemplateYamlOptions the {@link ValidateContractTemplateYamlOptions} containing the options for the call
-   * @return a {@link ServiceCall} with a result of type {@link ContractValidationResponse}
+   * @param getWorkflowSettingsOptions the {@link GetWorkflowSettingsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link CatalogWorkflowSettings}
    */
-  public ServiceCall<ContractValidationResponse> validateContractTemplateYaml(ValidateContractTemplateYamlOptions validateContractTemplateYamlOptions) {
-    com.ibm.cloud.sdk.core.util.Validator.notNull(validateContractTemplateYamlOptions,
-      "validateContractTemplateYamlOptions cannot be null");
-    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/contract_templates/actions/validate"));
-    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "validateContractTemplateYaml");
+  public ServiceCall<CatalogWorkflowSettings> getWorkflowSettings(GetWorkflowSettingsOptions getWorkflowSettingsOptions) {
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_settings"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getWorkflowSettings");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
       builder.header(header.getKey(), header.getValue());
     }
     builder.header("Accept", "application/json");
-    builder.bodyContent(validateContractTemplateYamlOptions.body(), "text/plain");
-    ResponseConverter<ContractValidationResponse> responseConverter =
-      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<ContractValidationResponse>() { }.getType());
+    ResponseConverter<CatalogWorkflowSettings> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<CatalogWorkflowSettings>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get catalog workflow settings.
+   *
+   * Get the workflow settings for the catalog of the logged in user.
+   *
+   * @return a {@link ServiceCall} with a result of type {@link CatalogWorkflowSettings}
+   */
+  public ServiceCall<CatalogWorkflowSettings> getWorkflowSettings() {
+    return getWorkflowSettings(null);
+  }
+
+  /**
+   * Get catalog workflow settings.
+   *
+   * Get the workflow settings for the catalog of the logged in user.
+   *
+   * @param updateWorkflowSettingsOptions the {@link UpdateWorkflowSettingsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link CatalogWorkflowSettings}
+   */
+  public ServiceCall<CatalogWorkflowSettings> updateWorkflowSettings(UpdateWorkflowSettingsOptions updateWorkflowSettingsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateWorkflowSettingsOptions,
+      "updateWorkflowSettingsOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workflow_settings"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "updateWorkflowSettings");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.bodyContent(com.ibm.cloud.sdk.core.util.GsonSingleton.getGsonWithoutPrettyPrinting().toJson(updateWorkflowSettingsOptions.jsonPatchOperation()), "application/json-patch+json");
+    ResponseConverter<CatalogWorkflowSettings> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<CatalogWorkflowSettings>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get data product count statistics.
+   *
+   * Retrieve aggregated counts of data products grouped by state (e.g., draft, available, retired) for a specified
+   * catalog and date range.
+   *
+   * @param getDataProductStatisticsOptions the {@link GetDataProductStatisticsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link DataProductStatisticsModel}
+   */
+  public ServiceCall<DataProductStatisticsModel> getDataProductStatistics(GetDataProductStatisticsOptions getDataProductStatisticsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getDataProductStatisticsOptions,
+      "getDataProductStatisticsOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workstats/data_products"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getDataProductStatistics");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("container.id", String.valueOf(getDataProductStatisticsOptions.containerId()));
+    if (getDataProductStatisticsOptions.dateFrom() != null) {
+      builder.query("date_from", DateUtils.formatAsDate(getDataProductStatisticsOptions.dateFrom()));
+    }
+    if (getDataProductStatisticsOptions.dateTo() != null) {
+      builder.query("date_to", DateUtils.formatAsDate(getDataProductStatisticsOptions.dateTo()));
+    }
+    if (getDataProductStatisticsOptions.onlyMyWork() != null) {
+      builder.query("only_my_work", String.valueOf(getDataProductStatisticsOptions.onlyMyWork()));
+    }
+    ResponseConverter<DataProductStatisticsModel> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<DataProductStatisticsModel>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get data sharing activity over time.
+   *
+   * Retrieve time-series statistics showing how data products have been shared over time.
+   *
+   * @param getDataSharesOverTimeStatisticsOptions the {@link GetDataSharesOverTimeStatisticsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SharesOverTimeStatisticsModel}
+   */
+  public ServiceCall<SharesOverTimeStatisticsModel> getDataSharesOverTimeStatistics(GetDataSharesOverTimeStatisticsOptions getDataSharesOverTimeStatisticsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getDataSharesOverTimeStatisticsOptions,
+      "getDataSharesOverTimeStatisticsOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workstats/shares_over_time"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getDataSharesOverTimeStatistics");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("container.id", String.valueOf(getDataSharesOverTimeStatisticsOptions.containerId()));
+    if (getDataSharesOverTimeStatisticsOptions.deliveryMethodId() != null) {
+      builder.query("delivery_method_id", String.valueOf(getDataSharesOverTimeStatisticsOptions.deliveryMethodId()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.ownerId() != null) {
+      builder.query("owner_id", String.valueOf(getDataSharesOverTimeStatisticsOptions.ownerId()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.includeSubscriptions() != null) {
+      builder.query("include_subscriptions", String.valueOf(getDataSharesOverTimeStatisticsOptions.includeSubscriptions()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.dateFrom() != null) {
+      builder.query("date_from", DateUtils.formatAsDate(getDataSharesOverTimeStatisticsOptions.dateFrom()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.dateTo() != null) {
+      builder.query("date_to", DateUtils.formatAsDate(getDataSharesOverTimeStatisticsOptions.dateTo()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.resolution() != null) {
+      builder.query("resolution", String.valueOf(getDataSharesOverTimeStatisticsOptions.resolution()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.onlyMyWork() != null) {
+      builder.query("only_my_work", String.valueOf(getDataSharesOverTimeStatisticsOptions.onlyMyWork()));
+    }
+    if (getDataSharesOverTimeStatisticsOptions.start() != null) {
+      builder.query("start", String.valueOf(getDataSharesOverTimeStatisticsOptions.start()));
+    }
+    ResponseConverter<SharesOverTimeStatisticsModel> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SharesOverTimeStatisticsModel>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get detailed list of subscriptions.
+   *
+   * Retrieve a detailed list of all subscriptions with their properties, grouped by delivery status.
+   *
+   * @param getSubscriptionListOptions the {@link GetSubscriptionListOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SubscriptionsListStatisticsModel}
+   */
+  public ServiceCall<SubscriptionsListStatisticsModel> getSubscriptionList(GetSubscriptionListOptions getSubscriptionListOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getSubscriptionListOptions,
+      "getSubscriptionListOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workstats/list_subscriptions"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getSubscriptionList");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("container.id", String.valueOf(getSubscriptionListOptions.containerId()));
+    if (getSubscriptionListOptions.dateFrom() != null) {
+      builder.query("date_from", DateUtils.formatAsDate(getSubscriptionListOptions.dateFrom()));
+    }
+    if (getSubscriptionListOptions.dateTo() != null) {
+      builder.query("date_to", DateUtils.formatAsDate(getSubscriptionListOptions.dateTo()));
+    }
+    if (getSubscriptionListOptions.onlyMyWork() != null) {
+      builder.query("only_my_work", String.valueOf(getSubscriptionListOptions.onlyMyWork()));
+    }
+    if (getSubscriptionListOptions.includeItemProperties() != null) {
+      builder.query("include_item_properties", String.valueOf(getSubscriptionListOptions.includeItemProperties()));
+    }
+    ResponseConverter<SubscriptionsListStatisticsModel> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SubscriptionsListStatisticsModel>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get subscription count statistics.
+   *
+   * Retrieve aggregated counts of subscriptions grouped by delivery status (e.g., delivered, failed, pending) for a
+   * specified catalog and date range.
+   *
+   * @param getSubscriptionStatisticsOptions the {@link GetSubscriptionStatisticsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SubscriptionStatisticsModel}
+   */
+  public ServiceCall<SubscriptionStatisticsModel> getSubscriptionStatistics(GetSubscriptionStatisticsOptions getSubscriptionStatisticsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getSubscriptionStatisticsOptions,
+      "getSubscriptionStatisticsOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workstats/subscriptions"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getSubscriptionStatistics");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("container.id", String.valueOf(getSubscriptionStatisticsOptions.containerId()));
+    if (getSubscriptionStatisticsOptions.dateFrom() != null) {
+      builder.query("date_from", DateUtils.formatAsDate(getSubscriptionStatisticsOptions.dateFrom()));
+    }
+    if (getSubscriptionStatisticsOptions.dateTo() != null) {
+      builder.query("date_to", DateUtils.formatAsDate(getSubscriptionStatisticsOptions.dateTo()));
+    }
+    if (getSubscriptionStatisticsOptions.onlyMyWork() != null) {
+      builder.query("only_my_work", String.valueOf(getSubscriptionStatisticsOptions.onlyMyWork()));
+    }
+    ResponseConverter<SubscriptionStatisticsModel> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SubscriptionStatisticsModel>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Get top data products by subscription count.
+   *
+   * Retrieve the top 10 data products ranked by number of subscriptions.
+   *
+   * @param getTopDataProductStatisticsOptions the {@link GetTopDataProductStatisticsOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link TopDataProductsStatisticsModel}
+   */
+  public ServiceCall<TopDataProductsStatisticsModel> getTopDataProductStatistics(GetTopDataProductStatisticsOptions getTopDataProductStatisticsOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(getTopDataProductStatisticsOptions,
+      "getTopDataProductStatisticsOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/workstats/top_data_products"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "getTopDataProductStatistics");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.query("container.id", String.valueOf(getTopDataProductStatisticsOptions.containerId()));
+    if (getTopDataProductStatisticsOptions.dateFrom() != null) {
+      builder.query("date_from", DateUtils.formatAsDate(getTopDataProductStatisticsOptions.dateFrom()));
+    }
+    if (getTopDataProductStatisticsOptions.dateTo() != null) {
+      builder.query("date_to", DateUtils.formatAsDate(getTopDataProductStatisticsOptions.dateTo()));
+    }
+    if (getTopDataProductStatisticsOptions.resolution() != null) {
+      builder.query("resolution", String.valueOf(getTopDataProductStatisticsOptions.resolution()));
+    }
+    if (getTopDataProductStatisticsOptions.onlyMyWork() != null) {
+      builder.query("only_my_work", String.valueOf(getTopDataProductStatisticsOptions.onlyMyWork()));
+    }
+    if (getTopDataProductStatisticsOptions.sort() != null) {
+      builder.query("sort", String.valueOf(getTopDataProductStatisticsOptions.sort()));
+    }
+    ResponseConverter<TopDataProductsStatisticsModel> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<TopDataProductsStatisticsModel>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 
@@ -1768,6 +2168,12 @@ public class Dph extends BaseService {
     }
     if (createDataProductDomainOptions.createdBy() != null) {
       contentJson.addProperty("created_by", createDataProductDomainOptions.createdBy());
+    }
+    if (createDataProductDomainOptions.lastUpdatedAt() != null) {
+      contentJson.add("last_updated_at", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDomainOptions.lastUpdatedAt()));
+    }
+    if (createDataProductDomainOptions.lastUpdatedBy() != null) {
+      contentJson.addProperty("last_updated_by", createDataProductDomainOptions.lastUpdatedBy());
     }
     if (createDataProductDomainOptions.memberRoles() != null) {
       contentJson.add("member_roles", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createDataProductDomainOptions.memberRoles()));
@@ -1872,11 +2278,20 @@ public class Dph extends BaseService {
   /**
    * Update the data product domain identified by ID.
    *
-   * Use this API to update the properties of a data product domain identified by a valid
-   * ID.&lt;br/&gt;&lt;br/&gt;Specify patch operations using http://jsonpatch.com/
-   * syntax.&lt;br/&gt;&lt;br/&gt;Supported patch operations include:&lt;br/&gt;&lt;br/&gt;- Update the name of a data
-   * product domain&lt;br/&gt;&lt;br/&gt;- Update the description of a data product domain&lt;br/&gt;&lt;br/&gt;- Update
-   * the rov of a data product domain&lt;br/&gt;&lt;br/&gt;.
+   * Use this API to update the properties of a data product domain identified by a valid ID.
+   *
+   * Specify patch operations using http://jsonpatch.com/ syntax.
+   *
+   * Supported patch operations include:
+   *
+   * - Update the name of a data product domain
+   * - Update the description of a data product domain
+   * - Update the rov of a data product domain
+   * - Provide a reason for the access revocation when removing members from a domain (`/revoke_reason`, max 5000
+   * characters).
+   *   The reason is only accepted together with a `remove` operation on `/rov` for a domain linked to a subcontainer,
+   * and is
+   *   recorded on the subscriptions that are revoked for the removed members.
    *
    * @param updateDataProductDomainOptions the {@link UpdateDataProductDomainOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link DataProductDomain}
@@ -1993,6 +2408,85 @@ public class Dph extends BaseService {
     builder.header("Accept", "application/json");
     ResponseConverter<BucketValidationResponse> responseConverter =
       ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<BucketValidationResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Create a subscription to a data product.
+   *
+   * Use this API to subscribe to a data product.
+   *
+   * @param createSubscriptionOptions the {@link CreateSubscriptionOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link SubscriptionResponse}
+   */
+  public ServiceCall<SubscriptionResponse> createSubscription(CreateSubscriptionOptions createSubscriptionOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(createSubscriptionOptions,
+      "createSubscriptionOptions cannot be null");
+    RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/subscriptions"));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "createSubscription");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    final JsonObject contentJson = new JsonObject();
+    if (createSubscriptionOptions.name() != null) {
+      contentJson.addProperty("name", createSubscriptionOptions.name());
+    }
+    if (createSubscriptionOptions.description() != null) {
+      contentJson.addProperty("description", createSubscriptionOptions.description());
+    }
+    if (createSubscriptionOptions.dataProductVersionId() != null) {
+      contentJson.addProperty("data_product_version_id", createSubscriptionOptions.dataProductVersionId());
+    }
+    if (createSubscriptionOptions.businessJustification() != null) {
+      contentJson.addProperty("business_justification", createSubscriptionOptions.businessJustification());
+    }
+    if (createSubscriptionOptions.itemProperties() != null) {
+      contentJson.add("item_properties", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(createSubscriptionOptions.itemProperties()));
+    }
+    if (createSubscriptionOptions.state() != null) {
+      contentJson.addProperty("state", createSubscriptionOptions.state());
+    }
+    builder.bodyJson(contentJson);
+    ResponseConverter<SubscriptionResponse> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<SubscriptionResponse>() { }.getType());
+    return createServiceCall(builder.build(), responseConverter);
+  }
+
+  /**
+   * Create a subscription to a data product.
+   *
+   * Use this API to subscribe to a data product.
+   *
+   * @return a {@link ServiceCall} with a result of type {@link SubscriptionResponse}
+   */
+  public ServiceCall<SubscriptionResponse> createSubscription() {
+    return createSubscription(null);
+  }
+
+  /**
+   * Update subscription item status.
+   *
+   * Use this API to update the status of a subscription item for external delivery methods.
+   *
+   * @param updateSubscriptionItemOptions the {@link UpdateSubscriptionItemOptions} containing the options for the call
+   * @return a {@link ServiceCall} with a result of type {@link ErrorModelResource}
+   */
+  public ServiceCall<ErrorModelResource> updateSubscriptionItem(UpdateSubscriptionItemOptions updateSubscriptionItemOptions) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(updateSubscriptionItemOptions,
+      "updateSubscriptionItemOptions cannot be null");
+    Map<String, String> pathParamsMap = new HashMap<String, String>();
+    pathParamsMap.put("subscription_id", updateSubscriptionItemOptions.subscriptionId());
+    pathParamsMap.put("item_id", updateSubscriptionItemOptions.itemId());
+    RequestBuilder builder = RequestBuilder.patch(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/data_product_exchange/v1/subscriptions/{subscription_id}/items/{item_id}", pathParamsMap));
+    Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("dph", "v1", "updateSubscriptionItem");
+    for (Entry<String, String> header : sdkHeaders.entrySet()) {
+      builder.header(header.getKey(), header.getValue());
+    }
+    builder.header("Accept", "application/json");
+    builder.bodyContent(com.ibm.cloud.sdk.core.util.GsonSingleton.getGsonWithoutPrettyPrinting().toJson(updateSubscriptionItemOptions.jsonPatchOperation()), "application/json-patch+json");
+    ResponseConverter<ErrorModelResource> responseConverter =
+      ResponseConverterUtils.getValue(new com.google.gson.reflect.TypeToken<ErrorModelResource>() { }.getType());
     return createServiceCall(builder.build(), responseConverter);
   }
 

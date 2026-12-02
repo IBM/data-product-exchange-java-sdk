@@ -1,5 +1,5 @@
 /*
- * (C) Copyright IBM Corp. 2025.
+ * (C) Copyright IBM Corp. 2026.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -13,9 +13,231 @@
 
 package com.ibm.cloud.dph_services.dph.v1;
 
-import java.util.Date;
-
-import com.ibm.cloud.dph_services.dph.v1.model.*;
+import com.ibm.cloud.dph_services.dph.v1.model.Asset;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetListAccessControl;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetListAggregation;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetListAggregationGroup;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetListAggregationGroupValue;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetPartReference;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetPrototype;
+import com.ibm.cloud.dph_services.dph.v1.model.AssetReference;
+import com.ibm.cloud.dph_services.dph.v1.model.BucketResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.BucketValidationResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.CatalogWorkflowSettings;
+import com.ibm.cloud.dph_services.dph.v1.model.ColumnInput;
+import com.ibm.cloud.dph_services.dph.v1.model.CompleteDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CompleteDraftUploadFileOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ContainerIdentity;
+import com.ibm.cloud.dph_services.dph.v1.model.ContainerReference;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractAsset;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractAuthoritativeDefinition;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractLogicalTypeOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractQualityRule;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractSchema;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractSchemaProperty;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractSchemaRelationship;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractServer;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTemplateCustomProperty;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTemplateMember;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTemplateSLA;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTemplateSLAProperty;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTemplateSupportAndCommunication;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTerms;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTermsDocument;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTermsDocumentAttachment;
+import com.ibm.cloud.dph_services.dph.v1.model.ContractTermsTeam;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDataAssetVisualizationOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDataContractTestRunOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDataProductDomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDataProductDraftOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDataProductOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDataProductSubdomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDeliveryMethodOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateRevokeAccessProcessOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateS3BucketOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateSubscriptionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.CreateWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DQAssetSchemaValidation;
+import com.ibm.cloud.dph_services.dph.v1.model.DQCheckResult;
+import com.ibm.cloud.dph_services.dph.v1.model.DQCheckResultDetails;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumn;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumnPrimaryKey;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumnRequired;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumnSchemaValidation;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumnType;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumnUnique;
+import com.ibm.cloud.dph_services.dph.v1.model.DQColumnsSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DQConnection;
+import com.ibm.cloud.dph_services.dph.v1.model.DQContract;
+import com.ibm.cloud.dph_services.dph.v1.model.DQDataAsset;
+import com.ibm.cloud.dph_services.dph.v1.model.DQDataset;
+import com.ibm.cloud.dph_services.dph.v1.model.DQJob;
+import com.ibm.cloud.dph_services.dph.v1.model.DQJobRun;
+import com.ibm.cloud.dph_services.dph.v1.model.DQLogEntry;
+import com.ibm.cloud.dph_services.dph.v1.model.DQPhysicalType;
+import com.ibm.cloud.dph_services.dph.v1.model.DQQualityCheck;
+import com.ibm.cloud.dph_services.dph.v1.model.DQQualitySummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DQRule;
+import com.ibm.cloud.dph_services.dph.v1.model.DQSchemaSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DQSchemaValidationResult;
+import com.ibm.cloud.dph_services.dph.v1.model.DQServerMapping;
+import com.ibm.cloud.dph_services.dph.v1.model.DQSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DataAssetRelationship;
+import com.ibm.cloud.dph_services.dph.v1.model.DataAssetVisualizationRes;
+import com.ibm.cloud.dph_services.dph.v1.model.DataContractDQTestResult;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductCustomWorkflowDefinition;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDomain;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDomainCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraft;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftDataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftPrototype;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftSummaryDataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftVersionRelease;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftsPager;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductIdentity;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductOrderAccessRequest;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductPart;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductRelease;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleaseCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleaseDataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleaseSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleaseSummaryDataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductReleasesPager;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductRequestForm;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductStatisticsCounts;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersion;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersionCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersionDataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersionSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductVersionSummaryDataProduct;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductWorkflows;
+import com.ibm.cloud.dph_services.dph.v1.model.DataProductsPager;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteCommunityMemberOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteDataProductDraftOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteDeliveryMethodOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteDomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeleteWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethod;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodConfig;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodConfigItem;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodPropertiesModel;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodReference;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodRes;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodResCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.Description;
+import com.ibm.cloud.dph_services.dph.v1.model.Domain;
+import com.ibm.cloud.dph_services.dph.v1.model.DomainRequestNewProductSettings;
+import com.ibm.cloud.dph_services.dph.v1.model.DomainWorkflowSettings;
+import com.ibm.cloud.dph_services.dph.v1.model.EngineDetailsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.ErrorExtraResource;
+import com.ibm.cloud.dph_services.dph.v1.model.ErrorMessage;
+import com.ibm.cloud.dph_services.dph.v1.model.ErrorModelResource;
+import com.ibm.cloud.dph_services.dph.v1.model.FieldValidation;
+import com.ibm.cloud.dph_services.dph.v1.model.FirstPage;
+import com.ibm.cloud.dph_services.dph.v1.model.FormField;
+import com.ibm.cloud.dph_services.dph.v1.model.FormSection;
+import com.ibm.cloud.dph_services.dph.v1.model.GetContractTemplatesByDomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetContractTermsInSpecifiedFormatOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataContractTestResultsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductByDomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductDraftContractTermsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductDraftOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductReleaseOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataProductStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataSharesOverTimeStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDataSharesOverTimeStatisticsPager;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDeliveryConfigurationOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDeliveryMethodOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetInitializeStatusOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetPublishedDataProductDraftContractTermsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetReleaseContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetRevokeAccessProcessStateOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetS3BucketValidationOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetServiceIdCredentialsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetSubscriptionListOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetSubscriptionStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetTopDataProductStatisticsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.GetWorkflowSettingsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.InitializeOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.InitializeResource;
+import com.ibm.cloud.dph_services.dph.v1.model.InitializeSubDomain;
+import com.ibm.cloud.dph_services.dph.v1.model.InitializedOption;
+import com.ibm.cloud.dph_services.dph.v1.model.JsonPatchOperation;
+import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductDomainsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductDraftsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductReleasesOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListDataProductsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListDeliveryMethodsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListRetiredDataProductReleasesLatestOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ListWorkflowDefinitionsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ManageApiKeysOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.MemberRolesSchema;
+import com.ibm.cloud.dph_services.dph.v1.model.NextPage;
+import com.ibm.cloud.dph_services.dph.v1.model.Overview;
+import com.ibm.cloud.dph_services.dph.v1.model.PeriodBucketDetails;
+import com.ibm.cloud.dph_services.dph.v1.model.Pricing;
+import com.ibm.cloud.dph_services.dph.v1.model.ProducerInputModel;
+import com.ibm.cloud.dph_services.dph.v1.model.PropertiesSchema;
+import com.ibm.cloud.dph_services.dph.v1.model.ProvidedCatalogWorkflows;
+import com.ibm.cloud.dph_services.dph.v1.model.ProvidedWorkflowResource;
+import com.ibm.cloud.dph_services.dph.v1.model.PublishDataProductDraftOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.QueryValue;
+import com.ibm.cloud.dph_services.dph.v1.model.ReinitiateDataAssetVisualizationOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.ReplaceDataProductDraftContractTermsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.RetireDataProductReleaseOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.RetiredDataProductReleasesLatestPager;
+import com.ibm.cloud.dph_services.dph.v1.model.RevokeAccessResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.RevokeAccessStateResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.Roles;
+import com.ibm.cloud.dph_services.dph.v1.model.SearchAssetPaginationInfo;
+import com.ibm.cloud.dph_services.dph.v1.model.ServerMapping;
+import com.ibm.cloud.dph_services.dph.v1.model.ServiceIdCredentials;
+import com.ibm.cloud.dph_services.dph.v1.model.SettingsForSingleWorkflow;
+import com.ibm.cloud.dph_services.dph.v1.model.SharesOverTimeStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.Subscription;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionConnection;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionItemProperties;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionItemPropertiesConsumerInput;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionListAssetListItem;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionListAssetListItemAsset;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionListModal;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionListModalItem;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionResponse;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionStatisticsCounts;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.SubscriptionsListStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.TopDataProductsResponseModel;
+import com.ibm.cloud.dph_services.dph.v1.model.TopDataProductsStatisticsModel;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDomainOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDraftContractTermsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductDraftOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDataProductReleaseOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDeliveryConfigurationOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDeliveryMethodOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateDraftContractTermsDocumentOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateSubscriptionItemOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateWorkflowDefinitionOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.UpdateWorkflowSettingsOptions;
+import com.ibm.cloud.dph_services.dph.v1.model.Visualization;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinition;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionCollection;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionConfigurationIdentity;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionReference;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionWorkflowConfiguration;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowDefinitionsPager;
+import com.ibm.cloud.dph_services.dph.v1.model.WorkflowTypeReference;
 import com.ibm.cloud.dph_services.dph.v1.utils.TestUtilities;
 import com.ibm.cloud.dph_services.test.SdkIntegrationTestBase;
 import com.ibm.cloud.sdk.core.http.Response;
@@ -28,7 +250,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -59,6 +280,7 @@ public class DphIT extends SdkIntegrationTestBase {
   String deleteContractDocumentByDataProductIdLink = null;
   String deleteContractTermsDocumentByDocumentIdLink = null;
   String deleteDraftOfDataProductByDataProductIdLink = null;
+  String deleteWorkflowDefinitionByIdLink = null;
   String getADraftByContractTermsIdLink = null;
   String getADraftContractDocumentByDraftIdLink = null;
   String getADraftOfDataProductByDataProductIdLink = null;
@@ -75,6 +297,7 @@ public class DphIT extends SdkIntegrationTestBase {
   String getReleaseContractDocumentByDataProductIdLink = null;
   String getReleaseContractDocumentByDocumentIdLink = null;
   String getStatusByCatalogIdLink = null;
+  String getWorkflowDefinitionByWorkflowDefinitionIdLink = null;
   String publishADraftByDraftIdLink = null;
   String publishADraftOfDataProductByDataProductIdLink = null;
   String retireAReleaseContractTermsByReleaseIdLink = null;
@@ -87,9 +310,19 @@ public class DphIT extends SdkIntegrationTestBase {
   String updateContractTermsDocumentByDocumentIdLink = null;
   String updateDraftOfDataProductByDataProductIdLink = null;
   String updateReleaseOfDataProductByDataProductIdLink = null;
+  String updateWorkflowDefinitionByIdLink = null;
   String uploadContractTermsDocByDataProductIdLink = null;
-  String createContractTemplateId = null;
-  String createDataProductDomainId = null;
+  String dataAssetIdLink = null;
+  String firstDraftIdLink = null;
+  String firstReleaseIdLink = null;
+  String attachmentIdLink = null;
+  String dataContractIdLink = null;
+  String testRunIdLink = null;
+  String domainIdLink = null;
+  String subdomainIdLink = null;
+  String bucketNameLink = null;
+  String subscriptionIdLink = null;
+  String deliveryMethodIdLink = null;
 
   /**
    * This method provides our config filename to the base class.
@@ -121,11 +354,38 @@ public class DphIT extends SdkIntegrationTestBase {
     System.out.println("Setup complete.");
   }
 
+  /**
+   * Finds a part (public asset + delivery methods) on an already published release in the catalog,
+   * so a draft can be published without hardcoding asset or delivery method ids.
+   */
+  private DataProductPart findPublishedPart() throws Exception {
+    DataProductReleaseCollection releases = service.listDataProductReleases(
+        new ListDataProductReleasesOptions.Builder()
+          .dataProductId("-")
+          .assetContainerId(getStatusByCatalogIdLink)
+          .limit(Long.valueOf("50"))
+          .build())
+      .execute().getResult();
+    for (DataProductReleaseSummary summary : releases.getReleases()) {
+      DataProductRelease release = service.getDataProductRelease(
+          new GetDataProductReleaseOptions.Builder()
+            .dataProductId(summary.getDataProduct().getId())
+            .releaseId(summary.getId())
+            .build())
+        .execute().getResult();
+      if (release.getPartsOut() != null && !release.getPartsOut().isEmpty()) {
+        return release.getPartsOut().get(0);
+      }
+    }
+    fail("No published data product with parts found in the catalog to reuse.");
+    return null;
+  }
+
   @Test
   public void testInitialize() throws Exception {
     try {
       ContainerReference containerReferenceModel = new ContainerReference.Builder()
-        .id("ef065526-1aba-4a8d-b998-e47cd34f98fd")
+        .id("34a01ae5-9b01-47c5-9e63-6d906c50c374")
         .type("catalog")
         .build();
 
@@ -153,6 +413,287 @@ public class DphIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testInitialize" })
+  public void testCreateDataProduct() throws Exception {
+    try {
+      ContainerIdentity containerIdentityModel = new ContainerIdentity.Builder()
+        .id("34a01ae5-9b01-47c5-9e63-6d906c50c374")
+        .build();
+
+      AssetPrototype assetPrototypeModel = new AssetPrototype.Builder()
+        .container(containerIdentityModel)
+        .build();
+
+      // Use an existing domain from the catalog (created by initialize) instead of a hardcoded id.
+      DataProductDomain existingDomain = service.listDataProductDomains(
+          new ListDataProductDomainsOptions.Builder().containerId(getStatusByCatalogIdLink).build())
+        .execute().getResult().getDomains().get(0);
+
+      Domain domainModel = new Domain.Builder()
+        .id(existingDomain.id())
+        .name(existingDomain.name())
+        .build();
+
+      DataProductDraftPrototype dataProductDraftPrototypeModel = new DataProductDraftPrototype.Builder()
+        .state("draft")
+        .name("Integration Test Data Product " + System.currentTimeMillis())
+        .asset(assetPrototypeModel)
+        .domain(domainModel)
+        .build();
+
+      CreateDataProductOptions createDataProductOptions = new CreateDataProductOptions.Builder()
+        .drafts(java.util.Arrays.asList(dataProductDraftPrototypeModel))
+        .build();
+
+      // Invoke operation
+      Response<DataProduct> response = service.createDataProduct(createDataProductOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      DataProduct dataProductResult = response.getResult();
+      assertNotNull(dataProductResult);
+
+      createNewDraftByDataProductIdLink = dataProductResult.getId();
+      getContractDocumentByDataProductIdLink = dataProductResult.getId();
+      retireAReleasesOfDataProductByDataProductIdLink = dataProductResult.getId();
+      getDataProductByDataProductIdLink = dataProductResult.getId();
+      updateDraftOfDataProductByDataProductIdLink = dataProductResult.getId();
+      updateContractDocumentByDataProductIdLink = dataProductResult.getId();
+      deleteDraftOfDataProductByDataProductIdLink = dataProductResult.getId();
+      getAReleaseOfDataProductByDataProductIdLink = dataProductResult.getId();
+      completeDraftContractTermsByDataProductIdLink = dataProductResult.getId();
+      deleteContractDocumentByDataProductIdLink = dataProductResult.getId();
+      getListOfDataProductDraftsByDataProductIdLink = dataProductResult.getId();
+      getADraftOfDataProductByDataProductIdLink = dataProductResult.getId();
+      getReleaseContractDocumentByDataProductIdLink = dataProductResult.getId();
+      publishADraftOfDataProductByDataProductIdLink = dataProductResult.getId();
+      getListOfReleasesOfDataProductByDataProductIdLink = dataProductResult.getId();
+      updateReleaseOfDataProductByDataProductIdLink = dataProductResult.getId();
+      uploadContractTermsDocByDataProductIdLink = dataProductResult.getId();
+      dataAssetIdLink = dataProductResult.getDrafts().get(0).getAsset().id();
+      firstDraftIdLink = dataProductResult.getDrafts().get(0).getId();
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCreateDataProduct" })
+  public void testCreateDataProductDraft() throws Exception {
+    try {
+      // A new draft can only be created once the data product has a published release,
+      // and publishing requires a terms and conditions document on the first draft.
+      DataProductDraft firstDraft = service.getDataProductDraft(
+          new GetDataProductDraftOptions.Builder()
+            .dataProductId(createNewDraftByDataProductIdLink)
+            .draftId(firstDraftIdLink)
+            .build())
+        .execute().getResult();
+      service.createDraftContractTermsDocument(
+          new CreateDraftContractTermsDocumentOptions.Builder()
+            .dataProductId(createNewDraftByDataProductIdLink)
+            .draftId(firstDraftIdLink)
+            .contractTermsId(firstDraft.getContractTerms().get(0).id())
+            .type("terms_and_conditions")
+            .name("Terms and conditions document")
+            .url("https://www.example.com/terms")
+            .build())
+        .execute();
+      service.updateDataProductDraft(
+          new UpdateDataProductDraftOptions.Builder()
+            .dataProductId(createNewDraftByDataProductIdLink)
+            .draftId(firstDraftIdLink)
+            .jsonPatchInstructions(java.util.Arrays.asList(
+              new JsonPatchOperation.Builder()
+                .op("add")
+                .path("/parts_out")
+                .value(java.util.Arrays.asList(findPublishedPart()))
+                .build()))
+            .build())
+        .execute();
+
+      DataProductRelease firstRelease = service.publishDataProductDraft(
+          new PublishDataProductDraftOptions.Builder()
+            .dataProductId(createNewDraftByDataProductIdLink)
+            .draftId(firstDraftIdLink)
+            .build())
+        .execute().getResult();
+      firstReleaseIdLink = firstRelease.getId();
+
+      ContainerIdentity containerIdentityModel = new ContainerIdentity.Builder()
+        .id("34a01ae5-9b01-47c5-9e63-6d906c50c374")
+        .build();
+
+      AssetPrototype assetPrototypeModel = new AssetPrototype.Builder()
+        .container(containerIdentityModel)
+        .build();
+
+      DataProductDraftVersionRelease dataProductDraftVersionReleaseModel = new DataProductDraftVersionRelease.Builder()
+        .id(firstReleaseIdLink)
+        .build();
+
+      DataProductIdentity dataProductIdentityModel = new DataProductIdentity.Builder()
+        .id(createNewDraftByDataProductIdLink)
+        .release(dataProductDraftVersionReleaseModel)
+        .build();
+
+      CreateDataProductDraftOptions createDataProductDraftOptions = new CreateDataProductDraftOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .state("draft")
+        .asset(assetPrototypeModel)
+        .version("1.2.0")
+        .dataProduct(dataProductIdentityModel)
+        .name("Integration Test Data Product Draft")
+        .build();
+
+      // Invoke operation
+      Response<DataProductDraft> response = service.createDataProductDraft(createDataProductDraftOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      DataProductDraft dataProductDraftResult = response.getResult();
+      assertNotNull(dataProductDraftResult);
+
+      getADraftContractDocumentByDraftIdLink = dataProductDraftResult.getId();
+      updateADraftByContractTermsIdLink = dataProductDraftResult.getContractTerms().get(0).id();
+      createAContractTermsDocByContractTermsIdLink = dataProductDraftResult.getContractTerms().get(0).id();
+      updateContractDocumentByDraftIdLink = dataProductDraftResult.getId();
+      getAReleaseContractTermsByContractTermsIdLink = dataProductDraftResult.getContractTerms().get(0).id();
+      completeADraftByContractTermsIdLink = dataProductDraftResult.getContractTerms().get(0).id();
+      getDraftByDraftIdLink = dataProductDraftResult.getId();
+      dataContractIdLink = dataProductDraftResult.getContractTerms().get(0).dataContractId();
+      publishADraftByDraftIdLink = dataProductDraftResult.getId();
+      updateADraftByDraftIdLink = dataProductDraftResult.getId();
+      createAContractTermsDocByDraftIdLink = dataProductDraftResult.getId();
+      deleteAContractDocumentByDraftIdLink = dataProductDraftResult.getId();
+      deleteADraftByContractTermsIdLink = dataProductDraftResult.getContractTerms().get(0).id();
+      deleteADraftByDraftIdLink = dataProductDraftResult.getId();
+      completeADraftByDraftIdLink = dataProductDraftResult.getId();
+      getADraftByContractTermsIdLink = dataProductDraftResult.getContractTerms().get(0).id();
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCreateDataProductDraft" })
+  public void testCreateDraftContractTermsDocument() throws Exception {
+    try {
+      CreateDraftContractTermsDocumentOptions createDraftContractTermsDocumentOptions = new CreateDraftContractTermsDocumentOptions.Builder()
+        .dataProductId(uploadContractTermsDocByDataProductIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .contractTermsId(createAContractTermsDocByContractTermsIdLink)
+        .type("terms_and_conditions")
+        .name("Terms and conditions document")
+        .url("https://www.example.com/terms")
+        .build();
+
+      // Invoke operation
+      Response<ContractTermsDocument> response = service.createDraftContractTermsDocument(createDraftContractTermsDocumentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      ContractTermsDocument contractTermsDocumentResult = response.getResult();
+      assertNotNull(contractTermsDocumentResult);
+
+      getReleaseContractDocumentByDocumentIdLink = contractTermsDocumentResult.id();
+      attachmentIdLink = contractTermsDocumentResult.attachment() != null ? contractTermsDocumentResult.attachment().id() : null;
+      deleteContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
+      getContractTermsDocumentByIdDocumentIdLink = contractTermsDocumentResult.id();
+      updateContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
+      completeContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCreateDraftContractTermsDocument" })
+  public void testPublishDataProductDraft() throws Exception {
+    try {
+      // Only one version of a data product can be available, so retire the first release before publishing the new draft.
+      service.retireDataProductRelease(
+          new RetireDataProductReleaseOptions.Builder()
+            .dataProductId(publishADraftOfDataProductByDataProductIdLink)
+            .releaseId(firstReleaseIdLink)
+            .revokeAccess(false)
+            .build())
+        .execute();
+
+      PublishDataProductDraftOptions publishDataProductDraftOptions = new PublishDataProductDraftOptions.Builder()
+        .dataProductId(publishADraftOfDataProductByDataProductIdLink)
+        .draftId(publishADraftByDraftIdLink)
+        .build();
+
+      // Invoke operation
+      Response<DataProductRelease> response = service.publishDataProductDraft(publishDataProductDraftOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProductRelease dataProductReleaseResult = response.getResult();
+      assertNotNull(dataProductReleaseResult);
+
+      updateAReleaseByReleaseIdLink = dataProductReleaseResult.getId();
+      getAReleaseContractTermsByReleaseIdLink = dataProductReleaseResult.getId();
+      retireAReleaseContractTermsByReleaseIdLink = dataProductReleaseResult.getId();
+      getAReleaseByReleaseIdLink = dataProductReleaseResult.getId();
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testPublishDataProductDraft" })
+  public void testCreateWorkflowDefinition() throws Exception {
+    try {
+      // Reuse the configuration of an existing workflow definition. Some configurations are inactive,
+      // so try each distinct one until the service accepts it.
+      java.util.Set<String> triedConfigurationIds = new java.util.HashSet<>();
+      Response<WorkflowDefinition> response = null;
+      ServiceResponseException lastError = null;
+      for (WorkflowDefinition existing : service.listWorkflowDefinitions(new ListWorkflowDefinitionsOptions.Builder().build())
+          .execute().getResult().getWorkflowDefinitions()) {
+        String configurationId = existing.getWorkflowConfiguration().getId();
+        if (!triedConfigurationIds.add(configurationId)) {
+          continue;
+        }
+        try {
+          response = service.createWorkflowDefinition(new CreateWorkflowDefinitionOptions.Builder()
+              .name("Financial Approval Flow " + System.currentTimeMillis())
+              .workflowConfiguration(new WorkflowDefinitionConfigurationIdentity.Builder().id(configurationId).build())
+              .description("The description of this custom workflow")
+              .build())
+            .execute();
+          break;
+        } catch (ServiceResponseException e) {
+          lastError = e;
+        }
+      }
+      if (response == null) {
+        throw lastError;
+      }
+
+      // Invoke operation
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 201);
+
+      WorkflowDefinition workflowDefinitionResult = response.getResult();
+      assertNotNull(workflowDefinitionResult);
+
+      getWorkflowDefinitionByWorkflowDefinitionIdLink = workflowDefinitionResult.getId();
+      updateWorkflowDefinitionByIdLink = workflowDefinitionResult.getId();
+      deleteWorkflowDefinitionByIdLink = workflowDefinitionResult.getId();
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCreateWorkflowDefinition" })
   public void testGetInitializeStatus() throws Exception {
     try {
       GetInitializeStatusOptions getInitializeStatusOptions = new GetInitializeStatusOptions.Builder()
@@ -195,6 +736,58 @@ public class DphIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testGetServiceIdCredentials" })
+  public void testGetDeliveryConfiguration() throws Exception {
+    try {
+      GetDeliveryConfigurationOptions getDeliveryConfigurationOptions = new GetDeliveryConfigurationOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .build();
+
+      // Invoke operation
+      Response<DeliveryMethodConfig> response = service.getDeliveryConfiguration(getDeliveryConfigurationOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DeliveryMethodConfig deliveryMethodConfigResult = response.getResult();
+      assertNotNull(deliveryMethodConfigResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDeliveryConfiguration" })
+  public void testUpdateDeliveryConfiguration() throws Exception {
+    try {
+      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
+        .op("add")
+        .path("testString")
+        .from("testString")
+        .value("testString")
+        .build();
+
+      UpdateDeliveryConfigurationOptions updateDeliveryConfigurationOptions = new UpdateDeliveryConfigurationOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
+
+      // Invoke operation
+      Response<DeliveryMethodConfig> response = service.updateDeliveryConfiguration(updateDeliveryConfigurationOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DeliveryMethodConfig deliveryMethodConfigResult = response.getResult();
+      assertNotNull(deliveryMethodConfigResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testUpdateDeliveryConfiguration" })
   public void testManageApiKeys() throws Exception {
     try {
       ManageApiKeysOptions manageApiKeysOptions = new ManageApiKeysOptions();
@@ -211,110 +804,48 @@ public class DphIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testManageApiKeys" })
-  public void testCreateDataProduct() throws Exception {
+  public void testCreateDataAssetVisualization() throws Exception {
     try {
+      Visualization visualizationModel = new Visualization.Builder()
+        .id("testString")
+        .name("testString")
+        .build();
 
       ContainerReference containerReferenceModel = new ContainerReference.Builder()
-              .id(createDataProductByCatalogIdLink)
-              .type("catalog")
-              .build();
+        .id(getStatusByCatalogIdLink)
+        .type("catalog")
+        .build();
 
-      ContainerIdentity containerIdentityModel = new ContainerIdentity.Builder()
-              .id(createDataProductByCatalogIdLink)
-              .build();
+      AssetReference assetReferenceModel = new AssetReference.Builder()
+        .id(dataAssetIdLink)
+        .name("testString")
+        .container(containerReferenceModel)
+        .build();
 
-      AssetPrototype assetPrototypeModel = new AssetPrototype.Builder()
-              .container(containerIdentityModel)
-              .build();
+      ErrorMessage errorMessageModel = new ErrorMessage.Builder()
+        .code("testString")
+        .message("testString")
+        .build();
 
-      AssetPartReference assetPartReferenceModel = new AssetPartReference.Builder()
-              .id("5fc42c45-303b-4da1-9355-46c32e84c7c1")
-              .container(containerReferenceModel)
-              .type("data_asset")
-              .build();
+      DataAssetRelationship dataAssetRelationshipModel = new DataAssetRelationship.Builder()
+        .visualization(visualizationModel)
+        .asset(assetReferenceModel)
+        .relatedAsset(assetReferenceModel)
+        .error(errorMessageModel)
+        .build();
 
-      DeliveryMethod deliveryMethodModel = new DeliveryMethod.Builder()
-              .id("1fdcb2d8-fe28-4467-b9cd-9655af8a8f0c")
-              .container(containerReferenceModel)
-              .build();
-
-      DataProductPart dataProductPartModel = new DataProductPart.Builder()
-              .asset(assetPartReferenceModel)
-              .deliveryMethods(java.util.Arrays.asList(deliveryMethodModel))
-              .build();
-
-      Domain domainModel = new Domain.Builder()
-              .id("35b3ca59-98ee-4eb0-adb2-a1858ea5f5d7")
-              .name("Accounting and Finance")
-              .container(containerReferenceModel)
-              .build();
-
-      DataProductDraftPrototype dataProductVersionPrototypeModel = new DataProductDraftPrototype.Builder()
-              .version("1.0.0")
-              .state("draft")
-              .name("New DP created from IntegrationTest - JAVA SDK.")
-              .description("This is a description of My Data Product.")
-              .types(java.util.Arrays.asList("data"))
-              .asset(assetPrototypeModel)
-              .domain(domainModel)
-              .partsOut(java.util.Arrays.asList(dataProductPartModel))
-              .build();
-
-      CreateDataProductOptions createDataProductOptions = new CreateDataProductOptions.Builder()
-              .drafts(java.util.Arrays.asList(dataProductVersionPrototypeModel))
-              .build();
+      CreateDataAssetVisualizationOptions createDataAssetVisualizationOptions = new CreateDataAssetVisualizationOptions.Builder()
+        .assets(java.util.Arrays.asList(dataAssetRelationshipModel))
+        .build();
 
       // Invoke operation
-      Response<DataProduct> response = service.createDataProduct(createDataProductOptions).execute();
+      Response<DataAssetVisualizationRes> response = service.createDataAssetVisualization(createDataAssetVisualizationOptions).execute();
       // Validate response
       assertNotNull(response);
       assertEquals(response.getStatusCode(), 201);
 
-      DataProduct dataProductResult = response.getResult();
-
-      assertNotNull(dataProductResult);
-      createNewDraftByDataProductIdLink = dataProductResult.getId();
-      getContractDocumentByDataProductIdLink = dataProductResult.getId();
-      retireAReleasesOfDataProductByDataProductIdLink = dataProductResult.getId();
-      getDataProductByDataProductIdLink = dataProductResult.getId();
-      updateDraftOfDataProductByDataProductIdLink = dataProductResult.getId();
-      updateContractDocumentByDataProductIdLink = dataProductResult.getId();
-      deleteDraftOfDataProductByDataProductIdLink = dataProductResult.getId();
-      getAReleaseOfDataProductByDataProductIdLink = dataProductResult.getId();
-      completeDraftContractTermsByDataProductIdLink = dataProductResult.getId();
-      deleteContractDocumentByDataProductIdLink = dataProductResult.getId();
-      getListOfDataProductDraftsByDataProductIdLink = dataProductResult.getId();
-      getADraftOfDataProductByDataProductIdLink = dataProductResult.getId();
-      getReleaseContractDocumentByDataProductIdLink = dataProductResult.getId();
-      publishADraftOfDataProductByDataProductIdLink = dataProductResult.getId();
-      getListOfReleasesOfDataProductByDataProductIdLink = dataProductResult.getId();
-      updateReleaseOfDataProductByDataProductIdLink = dataProductResult.getId();
-      uploadContractTermsDocByDataProductIdLink = dataProductResult.getId();
-      createAContractTermsDocByContractTermsIdLink = dataProductResult.getDrafts().get(0).getContractTerms().get(0).id();
-      getAReleaseContractTermsByContractTermsIdLink = dataProductResult.getDrafts().get(0).getContractTerms().get(0).id();
-      createAContractTermsDocByDraftIdLink = dataProductResult.getDrafts().get(0).getId();
-      getDraftByDraftIdLink = dataProductResult.getDrafts().get(0).getId();
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-  
-  @Test(dependsOnMethods = { "testCreateDataProduct" })
-  public void testGetDataProduct() throws Exception {
-    try {
-      GetDataProductOptions getDataProductOptions = new GetDataProductOptions.Builder()
-        .dataProductId("f384fcbe-cb21-490a-aadd-a9a021851781")
-        .build();
-
-      // Invoke operation
-      Response<DataProduct> response = service.getDataProduct(getDataProductOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProduct dataProductResult = response.getResult();
-      assertNotNull(dataProductResult);
+      DataAssetVisualizationRes dataAssetVisualizationResResult = response.getResult();
+      assertNotNull(dataAssetVisualizationResResult);
 
     } catch (ServiceResponseException e) {
         fail(String.format("Service returned status code %d: %s%nError details: %s",
@@ -322,7 +853,57 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @Test(dependsOnMethods = { "testGetDataProduct" })
+  @Test(dependsOnMethods = { "testCreateDataAssetVisualization" })
+  public void testReinitiateDataAssetVisualization() throws Exception {
+    try {
+      Visualization visualizationModel = new Visualization.Builder()
+        .id("testString")
+        .name("testString")
+        .build();
+
+      ContainerReference containerReferenceModel = new ContainerReference.Builder()
+        .id(getStatusByCatalogIdLink)
+        .type("catalog")
+        .build();
+
+      AssetReference assetReferenceModel = new AssetReference.Builder()
+        .id(dataAssetIdLink)
+        .name("testString")
+        .container(containerReferenceModel)
+        .build();
+
+      ErrorMessage errorMessageModel = new ErrorMessage.Builder()
+        .code("testString")
+        .message("testString")
+        .build();
+
+      DataAssetRelationship dataAssetRelationshipModel = new DataAssetRelationship.Builder()
+        .visualization(visualizationModel)
+        .asset(assetReferenceModel)
+        .relatedAsset(assetReferenceModel)
+        .error(errorMessageModel)
+        .build();
+
+      ReinitiateDataAssetVisualizationOptions reinitiateDataAssetVisualizationOptions = new ReinitiateDataAssetVisualizationOptions.Builder()
+        .assets(java.util.Arrays.asList(dataAssetRelationshipModel))
+        .build();
+
+      // Invoke operation
+      Response<DataAssetVisualizationRes> response = service.reinitiateDataAssetVisualization(reinitiateDataAssetVisualizationOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataAssetVisualizationRes dataAssetVisualizationResResult = response.getResult();
+      assertNotNull(dataAssetVisualizationResResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testReinitiateDataAssetVisualization" })
   public void testListDataProducts() throws Exception {
     try {
       ListDataProductsOptions listDataProductsOptions = new ListDataProductsOptions.Builder()
@@ -375,13 +956,180 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @Test(dependsOnMethods = { "testListDataProductsWithPager" })
+  @Test(dependsOnMethods = { "testListDataProducts" })
+  public void testGetDataProduct() throws Exception {
+    try {
+      GetDataProductOptions getDataProductOptions = new GetDataProductOptions.Builder()
+        .dataProductId(getDataProductByDataProductIdLink)
+        .build();
+
+      // Invoke operation
+      Response<DataProduct> response = service.getDataProduct(getDataProductOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProduct dataProductResult = response.getResult();
+      assertNotNull(dataProductResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDataProduct" })
+  public void testCompleteDraftContractTermsDocument() throws Exception {
+    try {
+      CompleteDraftContractTermsDocumentOptions completeDraftContractTermsDocumentOptions = new CompleteDraftContractTermsDocumentOptions.Builder()
+        .dataProductId(completeDraftContractTermsByDataProductIdLink)
+        .draftId(completeADraftByDraftIdLink)
+        .contractTermsId(completeADraftByContractTermsIdLink)
+        .documentId(completeContractTermsDocumentByDocumentIdLink)
+        .build();
+
+      // Invoke operation
+      Response<ContractTermsDocument> response = service.completeDraftContractTermsDocument(completeDraftContractTermsDocumentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      ContractTermsDocument contractTermsDocumentResult = response.getResult();
+      assertNotNull(contractTermsDocumentResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCompleteDraftContractTermsDocument" })
+  public void testCompleteDraftUploadFile() throws Exception {
+    try {
+      CompleteDraftUploadFileOptions completeDraftUploadFileOptions = new CompleteDraftUploadFileOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .attachmentId(attachmentIdLink)
+        .build();
+
+      // Invoke operation
+      Response<DataProductVersion> response = service.completeDraftUploadFile(completeDraftUploadFileOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProductVersion dataProductVersionResult = response.getResult();
+      assertNotNull(dataProductVersionResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCompleteDraftUploadFile" })
+  public void testListDataProductDrafts() throws Exception {
+    try {
+      ListDataProductDraftsOptions listDataProductDraftsOptions = new ListDataProductDraftsOptions.Builder()
+        .dataProductId(getListOfDataProductDraftsByDataProductIdLink)
+        .assetContainerId(getStatusByCatalogIdLink)
+        .limit(Long.valueOf("10"))
+        .page(Long.valueOf("1"))
+        .build();
+
+      // Invoke operation
+      Response<DataProductDraftCollection> response = service.listDataProductDrafts(listDataProductDraftsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProductDraftCollection dataProductDraftCollectionResult = response.getResult();
+      assertNotNull(dataProductDraftCollectionResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testListDataProductDrafts" })
+  public void testListDataProductDraftsWithPager() throws Exception {
+    try {
+      ListDataProductDraftsOptions options = new ListDataProductDraftsOptions.Builder()
+        .dataProductId(getListOfDataProductDraftsByDataProductIdLink)
+        .assetContainerId(getStatusByCatalogIdLink)
+        .limit(Long.valueOf("10"))
+        .page(Long.valueOf("1"))
+        .build();
+
+      // Test getNext().
+      List<DataProductDraftSummary> allResults = new ArrayList<>();
+      DataProductDraftsPager pager = new DataProductDraftsPager(service, options);
+      while (pager.hasNext()) {
+        List<DataProductDraftSummary> nextPage = pager.getNext();
+        assertNotNull(nextPage);
+        allResults.addAll(nextPage);
+      }
+      assertFalse(allResults.isEmpty());
+
+      // Test getAll();
+      pager = new DataProductDraftsPager(service, options);
+      List<DataProductDraftSummary> allItems = pager.getAll();
+      assertNotNull(allItems);
+      assertFalse(allItems.isEmpty());
+
+      assertEquals(allItems.size(), allResults.size());
+      System.out.println(String.format("Retrieved a total of %d item(s) with pagination.", allResults.size()));
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testListDataProductDrafts" })
+  public void testCreateDataContractTestRun() throws Exception {
+    try {
+      ServerMapping serverMappingModel = new ServerMapping.Builder()
+        .serverName("Server name from contract")
+        .connectionId("2b0bf220-079c-41ee-be56-0242ac120002")
+        .build();
+
+      CreateDataContractTestRunOptions createDataContractTestRunOptions = new CreateDataContractTestRunOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .projectId("f29c42eb-7100-4b7a-8257-c196dbcca1cd")
+        .catalogId(getStatusByCatalogIdLink)
+        .assetIds(java.util.Arrays.asList(dataAssetIdLink))
+        .serverMapping(java.util.Arrays.asList(serverMappingModel))
+        .contractYaml("version: 1.0")
+        .dataContractId(dataContractIdLink)
+        .contractTermsId(createAContractTermsDocByContractTermsIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .build();
+
+      // Invoke operation
+      Response<DataContractDQTestResult> response = service.createDataContractTestRun(createDataContractTestRunOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 202);
+
+      DataContractDQTestResult dataContractDqTestResultResult = response.getResult();
+      assertNotNull(dataContractDqTestResultResult);
+
+      testRunIdLink = dataContractDqTestResultResult.id();
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCreateDataContractTestRun" })
   public void testGetDataProductDraft() throws Exception {
     try {
       GetDataProductDraftOptions getDataProductDraftOptions = new GetDataProductDraftOptions.Builder()
-              .dataProductId("-")
-              .draftId(getDraftByDraftIdLink)
-              .build();
+        .dataProductId(getADraftOfDataProductByDataProductIdLink)
+        .draftId(getDraftByDraftIdLink)
+        .build();
 
       // Invoke operation
       Response<DataProductDraft> response = service.getDataProductDraft(getDataProductDraftOptions).execute();
@@ -393,8 +1141,8 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(dataProductDraftResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -402,16 +1150,16 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testUpdateDataProductDraft() throws Exception {
     try {
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-              .op("replace")
-              .path("/description")
-              .value("Updated the description by Java SDK.")
-              .build();
+        .op("replace")
+        .path("/description")
+        .value("Updated by integration test")
+        .build();
 
       UpdateDataProductDraftOptions updateDataProductDraftOptions = new UpdateDataProductDraftOptions.Builder()
-              .dataProductId("-")
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
-              .build();
+        .dataProductId(updateDraftOfDataProductByDataProductIdLink)
+        .draftId(updateADraftByDraftIdLink)
+        .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
 
       // Invoke operation
       Response<DataProductDraft> response = service.updateDataProductDraft(updateDataProductDraftOptions).execute();
@@ -423,52 +1171,20 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(dataProductDraftResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
   @Test(dependsOnMethods = { "testUpdateDataProductDraft" })
-  public void testCreateDraftContractTermsDocument() throws Exception {
-    try {
-      CreateDraftContractTermsDocumentOptions createDraftContractTermsDocumentOptions = new CreateDraftContractTermsDocumentOptions.Builder()
-              .dataProductId(uploadContractTermsDocByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .type("terms_and_conditions")
-              .name("Terms and conditions document")
-              .url("https://www.ibm.com/contract_document")
-              .build();
-
-      // Invoke operation
-      Response<ContractTermsDocument> response = service.createDraftContractTermsDocument(createDraftContractTermsDocumentOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 201);
-
-      ContractTermsDocument contractTermsDocumentResult = response.getResult();
-      assertNotNull(contractTermsDocumentResult);
-
-      getReleaseContractDocumentByDocumentIdLink = contractTermsDocumentResult.id();
-      deleteContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
-      getContractTermsDocumentByIdDocumentIdLink = contractTermsDocumentResult.id();
-      updateContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
-      completeContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testCreateDraftContractTermsDocument" })
   public void testGetDraftContractTermsDocument() throws Exception {
     try {
       GetDraftContractTermsDocumentOptions getDraftContractTermsDocumentOptions = new GetDraftContractTermsDocumentOptions.Builder()
-              .dataProductId(getContractDocumentByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .documentId(getContractTermsDocumentByIdDocumentIdLink)
-              .build();
+        .dataProductId(getContractDocumentByDataProductIdLink)
+        .draftId(getADraftContractDocumentByDraftIdLink)
+        .contractTermsId(getADraftByContractTermsIdLink)
+        .documentId(getContractTermsDocumentByIdDocumentIdLink)
+        .build();
 
       // Invoke operation
       Response<ContractTermsDocument> response = service.getDraftContractTermsDocument(getDraftContractTermsDocumentOptions).execute();
@@ -480,8 +1196,8 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(contractTermsDocumentResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -489,18 +1205,18 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testUpdateDraftContractTermsDocument() throws Exception {
     try {
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-              .op("add")
-              .path("/name")
-              .value("updated Terms and Conditions")
-              .build();
+        .op("replace")
+        .path("/name")
+        .value("Updated document name")
+        .build();
 
       UpdateDraftContractTermsDocumentOptions updateDraftContractTermsDocumentOptions = new UpdateDraftContractTermsDocumentOptions.Builder()
-              .dataProductId(getContractDocumentByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .documentId(getContractTermsDocumentByIdDocumentIdLink)
-              .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
-              .build();
+        .dataProductId(updateContractDocumentByDataProductIdLink)
+        .draftId(updateContractDocumentByDraftIdLink)
+        .contractTermsId(updateADraftByContractTermsIdLink)
+        .documentId(updateContractTermsDocumentByDocumentIdLink)
+        .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
 
       // Invoke operation
       Response<ContractTermsDocument> response = service.updateDraftContractTermsDocument(updateDraftContractTermsDocumentOptions).execute();
@@ -512,8 +1228,8 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(contractTermsDocumentResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -521,13 +1237,15 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testGetDataProductDraftContractTerms() throws Exception {
     try {
       GetDataProductDraftContractTermsOptions getDataProductDraftContractTermsOptions = new GetDataProductDraftContractTermsOptions.Builder()
-              .dataProductId(getContractDocumentByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .accept("application/json")
-              .includeContractDocuments(true)
-              .autopopulateServerInformation(false)
-              .build();
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .contractTermsId(getADraftByContractTermsIdLink)
+        .accept("application/json")
+        .includeContractDocuments(true)
+        .autopopulateServerInformation(false)
+        .triggerDqMigration(false)
+        .autopopulateSchemaInformation(true)
+        .build();
 
       // Invoke operation
       Response<ContractTerms> response = service.getDataProductDraftContractTerms(getDataProductDraftContractTermsOptions).execute();
@@ -539,231 +1257,28 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(contractTermsResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
   @Test(dependsOnMethods = { "testGetDataProductDraftContractTerms" })
-  public void testGetContractTermsInSpecifiedFormat() throws Exception {
-    try {
-      GetContractTermsInSpecifiedFormatOptions getContractTermsInSpecifiedFormatOptions = new GetContractTermsInSpecifiedFormatOptions.Builder()
-              .dataProductId(getContractDocumentByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .format("odcs")
-              .formatVersion("3")
-              .accept("application/odcs+yaml")
-              .build();
-
-      // Invoke operation
-      Response<InputStream> response = service.getContractTermsInSpecifiedFormat(getContractTermsInSpecifiedFormatOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      try (InputStream inputStreamResult = response.getResult();) {
-        assertNotNull(inputStreamResult);
-      }
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testGetContractTermsInSpecifiedFormat" })
-  public void testPublishDataProductDraft() throws Exception {
-    try {
-      PublishDataProductDraftOptions publishDataProductDraftOptions = new PublishDataProductDraftOptions.Builder()
-              .dataProductId(publishADraftOfDataProductByDataProductIdLink)
-              .draftId(getDraftByDraftIdLink)
-              .build();
-
-      // Invoke operation
-      Response<DataProductRelease> response = service.publishDataProductDraft(publishDataProductDraftOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductRelease dataProductReleaseResult = response.getResult();
-      assertNotNull(dataProductReleaseResult);
-
-      updateAReleaseByReleaseIdLink = dataProductReleaseResult.getId();
-      getAReleaseContractTermsByReleaseIdLink = dataProductReleaseResult.getId();
-      retireAReleaseContractTermsByReleaseIdLink = dataProductReleaseResult.getId();
-      getAReleaseByReleaseIdLink = dataProductReleaseResult.getId();
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testPublishDataProductDraft" })
-  public void testGetDataProductRelease() throws Exception {
-    try {
-      GetDataProductReleaseOptions getDataProductReleaseOptions = new GetDataProductReleaseOptions.Builder()
-              .dataProductId(getAReleaseOfDataProductByDataProductIdLink)
-              .releaseId(getAReleaseByReleaseIdLink)
-              .checkCallerApproval(false)
-              .build();
-
-      // Invoke operation
-      Response<DataProductRelease> response = service.getDataProductRelease(getDataProductReleaseOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductRelease dataProductReleaseResult = response.getResult();
-      assertNotNull(dataProductReleaseResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testGetDataProductRelease" })
-  public void testUpdateDataProductRelease() throws Exception {
-    try {
-      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-              .op("replace")
-              .path("/description")
-              .value("New description for my data product")
-              .build();
-
-      UpdateDataProductReleaseOptions updateDataProductReleaseOptions = new UpdateDataProductReleaseOptions.Builder()
-              .dataProductId(updateReleaseOfDataProductByDataProductIdLink)
-              .releaseId(getAReleaseByReleaseIdLink)
-              .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
-              .build();
-
-      // Invoke operation
-      Response<DataProductRelease> response = service.updateDataProductRelease(updateDataProductReleaseOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductRelease dataProductReleaseResult = response.getResult();
-      assertNotNull(dataProductReleaseResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testUpdateDataProductRelease" })
-  public void testGetReleaseContractTermsDocument() throws Exception {
-    try {
-      GetReleaseContractTermsDocumentOptions getReleaseContractTermsDocumentOptions = new GetReleaseContractTermsDocumentOptions.Builder()
-              .dataProductId(getReleaseContractDocumentByDataProductIdLink)
-              .releaseId(getAReleaseContractTermsByReleaseIdLink)
-              .contractTermsId(getAReleaseContractTermsByContractTermsIdLink)
-              .documentId(getReleaseContractDocumentByDocumentIdLink)
-              .build();
-
-      // Invoke operation
-      Response<ContractTermsDocument> response = service.getReleaseContractTermsDocument(getReleaseContractTermsDocumentOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      ContractTermsDocument contractTermsDocumentResult = response.getResult();
-      assertNotNull(contractTermsDocumentResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testGetReleaseContractTermsDocument" })
   public void testReplaceDataProductDraftContractTerms() throws Exception {
     try {
-
-      ContractTermsDocumentAttachment contractTermsDocumentAttachmentModel = new ContractTermsDocumentAttachment.Builder()
-              .id(getContractTermsDocumentByIdDocumentIdLink)
-              .build();
-
-      ContractTermsDocument contractTermsDocumentModel = new ContractTermsDocument.Builder()
-              .url("https://ibm.com/document")
-              .type("terms_and_conditions")
-              .name("Terms and Conditions")
-              .id(getReleaseContractDocumentByDocumentIdLink)
-              .attachment(contractTermsDocumentAttachmentModel)
-              .build();
-
-      Domain domainModel = new Domain.Builder()
-              .id("35b3ca59-98ee-4eb0-adb2-a1858ea5f5d7")
-              .name("Accounting and Finance")
-              .build();
-
       Overview overviewModel = new Overview.Builder()
-              .id("sample-contract-id-12345")
-              .apiVersion("v3.0.1")
-              .kind("DataContract")
-              .name("Sample Data Contract")
-              .version("v0.0")
-              .domain(domainModel)
-              .build();
-
-      ContractAuthoritativeDefinition authoritativeDefinitionModel = new ContractAuthoritativeDefinition.Builder()
-              .type("privacy-statement")
-              .url("https://www.moreinfo.example.coms")
-              .build();
-
-      Description descriptionModel = new Description.Builder()
-              .purpose("Intended purpose for the provided data.")
-              .limitations("Technical, compliance, and legal limitations for data use.")
-              .usage("Recommended usage of the data.")
-              .authoritativeDefinitions(java.util.Arrays.asList(authoritativeDefinitionModel))
-              .build();
-
-      Roles rolesModel = new Roles.Builder()
-              .role("IAM Role")
-              .build();
-
-      Pricing pricingModel = new Pricing.Builder()
-              .amount("100.0")
-              .currency("USD")
-              .unit("megabyte")
-              .build();
-
-      ContractTemplateSLAProperty contractTemplateSlaPropertyModel = new ContractTemplateSLAProperty.Builder()
-              .property("slaproperty")
-              .value("slavalue")
-              .build();
-
-      ContractTemplateSLA contractTemplateSlaModel = new ContractTemplateSLA.Builder()
-              .defaultElement("sladefaultelement")
-              .xProperties(java.util.Arrays.asList(contractTemplateSlaPropertyModel))
-              .build();
-
-      ContractTemplateSupportAndCommunication contractTemplateSupportAndCommunicationModel = new ContractTemplateSupportAndCommunication.Builder()
-              .channel("channel")
-              .url("https://www.example.coms")
-              .build();
-
-      ContractTemplateCustomProperty contractTemplateCustomPropertyModel = new ContractTemplateCustomProperty.Builder()
-              .property("The name of the property.")
-              .value("The value of the property.")
-              .build();
+        .apiVersion("v3.1.0")
+        .kind("DataContract")
+        .status("proposed")
+        .name("Sample Data Contract")
+        .version("0.0.0")
+        .build();
 
       ReplaceDataProductDraftContractTermsOptions replaceDataProductDraftContractTermsOptions = new ReplaceDataProductDraftContractTermsOptions.Builder()
-              .dataProductId(getContractDocumentByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .documents(java.util.Arrays.asList(contractTermsDocumentModel))
-              .errorMsg("testString")
-              .overview(overviewModel)
-              .description(descriptionModel)
-              .roles(java.util.Arrays.asList(rolesModel))
-              .price(pricingModel)
-              .sla(contractTemplateSlaModel)
-              .support(java.util.Arrays.asList(contractTemplateSupportAndCommunicationModel))
-              .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-              .build();
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .contractTermsId(getADraftByContractTermsIdLink)
+        .overview(overviewModel)
+        .build();
 
       // Invoke operation
       Response<ContractTerms> response = service.replaceDataProductDraftContractTerms(replaceDataProductDraftContractTermsOptions).execute();
@@ -775,39 +1290,26 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(contractTermsResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
   @Test(dependsOnMethods = { "testReplaceDataProductDraftContractTerms" })
   public void testUpdateDataProductDraftContractTerms() throws Exception {
     try {
-
-      Domain domainModel = new Domain.Builder()
-              .id("35b3ca59-98ee-4eb0-adb2-a1858ea5f5d7")
-              .name("Accounting and Finance")
-              .build();
-
-      Overview overviewModel = new Overview.Builder()
-              .id("sample-contract-id-12345")
-              .name("Sample Data Contract")
-              .version("v0.0")
-              .domain(domainModel)
-              .build();
-
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-              .op("replace")
-              .path("/overview")
-              .value(overviewModel)
-              .build();
+        .op("replace")
+        .path("/overview/name")
+        .value("Updated contract name")
+        .build();
 
       UpdateDataProductDraftContractTermsOptions updateDataProductDraftContractTermsOptions = new UpdateDataProductDraftContractTermsOptions.Builder()
-              .dataProductId(getContractDocumentByDataProductIdLink)
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
-              .build();
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .contractTermsId(getADraftByContractTermsIdLink)
+        .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
 
       // Invoke operation
       Response<ContractTerms> response = service.updateDataProductDraftContractTerms(updateDataProductDraftContractTermsOptions).execute();
@@ -819,20 +1321,180 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(contractTermsResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
   @Test(dependsOnMethods = { "testUpdateDataProductDraftContractTerms" })
+  public void testGetContractTermsInSpecifiedFormat() throws Exception {
+    try {
+      GetContractTermsInSpecifiedFormatOptions getContractTermsInSpecifiedFormatOptions = new GetContractTermsInSpecifiedFormatOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .draftId(createAContractTermsDocByDraftIdLink)
+        .contractTermsId(getADraftByContractTermsIdLink)
+        .format("odcs")
+        .formatVersion("v3.1.0")
+        .accept("application/odcs+yaml")
+        .build();
+
+      // Invoke operation
+      Response<InputStream> response = service.getContractTermsInSpecifiedFormat(getContractTermsInSpecifiedFormatOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      try (InputStream inputStreamResult = response.getResult();) {
+          assertNotNull(inputStreamResult);
+      }
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetContractTermsInSpecifiedFormat" })
+  public void testGetDataContractTestResults() throws Exception {
+    try {
+      GetDataContractTestResultsOptions getDataContractTestResultsOptions = new GetDataContractTestResultsOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .dataContractId(dataContractIdLink)
+        .testRunId(testRunIdLink)
+        .projectId("testString")
+        .build();
+
+      // Invoke operation
+      Response<DataContractDQTestResult> response = service.getDataContractTestResults(getDataContractTestResultsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataContractDQTestResult dataContractDqTestResultResult = response.getResult();
+      assertNotNull(dataContractDqTestResultResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDataContractTestResults" })
+  public void testGetDataProductRelease() throws Exception {
+    try {
+      GetDataProductReleaseOptions getDataProductReleaseOptions = new GetDataProductReleaseOptions.Builder()
+        .dataProductId(getAReleaseOfDataProductByDataProductIdLink)
+        .releaseId(getAReleaseByReleaseIdLink)
+        .checkCallerApproval(false)
+        .build();
+
+      // Invoke operation
+      Response<DataProductRelease> response = service.getDataProductRelease(getDataProductReleaseOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProductRelease dataProductReleaseResult = response.getResult();
+      assertNotNull(dataProductReleaseResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDataProductRelease" })
+  public void testUpdateDataProductRelease() throws Exception {
+    try {
+      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
+        .op("replace")
+        .path("/description")
+        .value("Updated by integration test")
+        .build();
+
+      UpdateDataProductReleaseOptions updateDataProductReleaseOptions = new UpdateDataProductReleaseOptions.Builder()
+        .dataProductId(updateReleaseOfDataProductByDataProductIdLink)
+        .releaseId(updateAReleaseByReleaseIdLink)
+        .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
+
+      // Invoke operation
+      Response<DataProductRelease> response = service.updateDataProductRelease(updateDataProductReleaseOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProductRelease dataProductReleaseResult = response.getResult();
+      assertNotNull(dataProductReleaseResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testUpdateDataProductRelease" })
+  public void testGetReleaseContractTermsDocument() throws Exception {
+    try {
+      GetReleaseContractTermsDocumentOptions getReleaseContractTermsDocumentOptions = new GetReleaseContractTermsDocumentOptions.Builder()
+        .dataProductId(getReleaseContractDocumentByDataProductIdLink)
+        .releaseId(getAReleaseContractTermsByReleaseIdLink)
+        .contractTermsId(getAReleaseContractTermsByContractTermsIdLink)
+        .documentId(getReleaseContractDocumentByDocumentIdLink)
+        .build();
+
+      // Invoke operation
+      Response<ContractTermsDocument> response = service.getReleaseContractTermsDocument(getReleaseContractTermsDocumentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      ContractTermsDocument contractTermsDocumentResult = response.getResult();
+      assertNotNull(contractTermsDocumentResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetReleaseContractTermsDocument" })
+  public void testGetPublishedDataProductDraftContractTerms() throws Exception {
+    try {
+      GetPublishedDataProductDraftContractTermsOptions getPublishedDataProductDraftContractTermsOptions = new GetPublishedDataProductDraftContractTermsOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .releaseId(getAReleaseByReleaseIdLink)
+        .contractTermsId(getAReleaseContractTermsByContractTermsIdLink)
+        .accept("application/odcs+yaml")
+        .includeContractDocuments(true)
+        .build();
+
+      // Invoke operation
+      Response<InputStream> response = service.getPublishedDataProductDraftContractTerms(getPublishedDataProductDraftContractTermsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      try (InputStream inputStreamResult = response.getResult();) {
+          assertNotNull(inputStreamResult);
+      }
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetPublishedDataProductDraftContractTerms" })
   public void testListDataProductReleases() throws Exception {
     try {
       ListDataProductReleasesOptions listDataProductReleasesOptions = new ListDataProductReleasesOptions.Builder()
-              .dataProductId(getListOfReleasesOfDataProductByDataProductIdLink)
-              .assetContainerId(createDataProductByCatalogIdLink)
-              .state(java.util.Arrays.asList("available"))
-              .limit(Long.valueOf("10"))
-              .build();
+        .dataProductId(getListOfReleasesOfDataProductByDataProductIdLink)
+        .assetContainerId(getStatusByCatalogIdLink)
+        .state(java.util.Arrays.asList("available"))
+        .limit(Long.valueOf("10"))
+        .page(Long.valueOf("1"))
+        .build();
 
       // Invoke operation
       Response<DataProductReleaseCollection> response = service.listDataProductReleases(listDataProductReleasesOptions).execute();
@@ -844,8 +1506,8 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(dataProductReleaseCollectionResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -853,11 +1515,12 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testListDataProductReleasesWithPager() throws Exception {
     try {
       ListDataProductReleasesOptions options = new ListDataProductReleasesOptions.Builder()
-              .dataProductId(getListOfReleasesOfDataProductByDataProductIdLink)
-              .assetContainerId(createDataProductByCatalogIdLink)
-              .state(java.util.Arrays.asList("available"))
-              .limit(Long.valueOf("10"))
-              .build();
+        .dataProductId(getListOfReleasesOfDataProductByDataProductIdLink)
+        .assetContainerId(getStatusByCatalogIdLink)
+        .state(java.util.Arrays.asList("available"))
+        .limit(Long.valueOf("10"))
+        .page(Long.valueOf("1"))
+        .build();
 
       // Test getNext().
       List<DataProductReleaseSummary> allResults = new ArrayList<>();
@@ -878,41 +1541,17 @@ public class DphIT extends SdkIntegrationTestBase {
       assertEquals(allItems.size(), allResults.size());
       System.out.println(String.format("Retrieved a total of %d item(s) with pagination.", allResults.size()));
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @Test(dependsOnMethods = { "testListDataProductReleasesWithPager" })
-  public void testRetireDataProductRelease() throws Exception {
-    try {
-      RetireDataProductReleaseOptions retireDataProductReleaseOptions = new RetireDataProductReleaseOptions.Builder()
-              .dataProductId(retireAReleasesOfDataProductByDataProductIdLink)
-              .releaseId(retireAReleaseContractTermsByReleaseIdLink)
-              .revokeAccess(false)
-              .build();
-
-      // Invoke operation
-      Response<DataProductRelease> response = service.retireDataProductRelease(retireDataProductReleaseOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductRelease dataProductReleaseResult = response.getResult();
-      assertNotNull(dataProductReleaseResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testRetireDataProductRelease" })
+  @Test(dependsOnMethods = { "testListDataProductReleases" })
   public void testListRetiredDataProductReleasesLatest() throws Exception {
     try {
       ListRetiredDataProductReleasesLatestOptions listRetiredDataProductReleasesLatestOptions = new ListRetiredDataProductReleasesLatestOptions.Builder()
-        .dataProductId(getListOfReleasesOfDataProductByDataProductIdLink)
-        .assetContainerId(createDataProductByCatalogIdLink)
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .assetContainerId(getStatusByCatalogIdLink)
         .limit(Long.valueOf("10"))
         .page(Long.valueOf("1"))
         .build();
@@ -936,8 +1575,8 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testListRetiredDataProductReleasesLatestWithPager() throws Exception {
     try {
       ListRetiredDataProductReleasesLatestOptions options = new ListRetiredDataProductReleasesLatestOptions.Builder()
-        .dataProductId(getListOfReleasesOfDataProductByDataProductIdLink)
-        .assetContainerId(createDataProductByCatalogIdLink)
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .assetContainerId(getStatusByCatalogIdLink)
         .limit(Long.valueOf("10"))
         .page(Long.valueOf("1"))
         .build();
@@ -966,290 +1605,23 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @Test(dependsOnMethods = { "testListRetiredDataProductReleasesLatestWithPager" })
-  public void testCreateDataAssetVisualization() throws Exception {
+  @Test(dependsOnMethods = { "testListRetiredDataProductReleasesLatest" })
+  public void testRetireDataProductRelease() throws Exception {
     try {
-      Visualization visualizationModel = new Visualization.Builder()
-              .id("testString")
-              .name("testString")
-              .build();
-
-      ContainerReference containerReferenceModel = new ContainerReference.Builder()
-              .id("2be8f727-c5d2-4cb0-9216-f9888f428048")
-              .type("catalog")
-              .build();
-
-      AssetReference assetReferenceModel = new AssetReference.Builder()
-              .id("caeee3f3-756e-47d5-846d-da4600809e22")
-              .name("testString")
-              .container(containerReferenceModel)
-              .build();
-
-      ErrorMessage errorMessageModel = new ErrorMessage.Builder()
-              .code("testString")
-              .message("testString")
-              .build();
-
-      DataAssetRelationship dataAssetRelationshipModel = new DataAssetRelationship.Builder()
-              .visualization(visualizationModel)
-              .asset(assetReferenceModel)
-              .relatedAsset(assetReferenceModel)
-              .error(errorMessageModel)
-              .build();
-
-      CreateDataAssetVisualizationOptions createDataAssetVisualizationOptions = new CreateDataAssetVisualizationOptions.Builder()
-              .assets(java.util.Arrays.asList(dataAssetRelationshipModel))
-              .build();
-
-      // Invoke operation
-      Response<DataAssetVisualizationRes> response = service.createDataAssetVisualization(createDataAssetVisualizationOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 201);
-
-      DataAssetVisualizationRes dataAssetVisualizationResResult = response.getResult();
-      assertNotNull(dataAssetVisualizationResResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testCreateDataAssetVisualization" })
-  public void testReinitiateDataAssetVisualization() throws Exception {
-    try {
-      Visualization visualizationModel = new Visualization.Builder()
-              .id("testString")
-              .name("testString")
-              .build();
-
-      ContainerReference containerReferenceModel = new ContainerReference.Builder()
-              .id("2be8f727-c5d2-4cb0-9216-f9888f428048")
-              .type("catalog")
-              .build();
-
-      AssetReference assetReferenceModel = new AssetReference.Builder()
-              .id("caeee3f3-756e-47d5-846d-da4600809e22")
-              .name("testString")
-              .container(containerReferenceModel)
-              .build();
-
-      ErrorMessage errorMessageModel = new ErrorMessage.Builder()
-              .code("testString")
-              .message("testString")
-              .build();
-
-      DataAssetRelationship dataAssetRelationshipModel = new DataAssetRelationship.Builder()
-              .visualization(visualizationModel)
-              .asset(assetReferenceModel)
-              .relatedAsset(assetReferenceModel)
-              .error(errorMessageModel)
-              .build();
-
-      ReinitiateDataAssetVisualizationOptions reinitiateDataAssetVisualizationOptions = new ReinitiateDataAssetVisualizationOptions.Builder()
-              .assets(java.util.Arrays.asList(dataAssetRelationshipModel))
-              .build();
-
-      // Invoke operation
-      Response<DataAssetVisualizationRes> response = service.reinitiateDataAssetVisualization(reinitiateDataAssetVisualizationOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataAssetVisualizationRes dataAssetVisualizationResResult = response.getResult();
-      assertNotNull(dataAssetVisualizationResResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testReinitiateDataAssetVisualization" })
-  public void testCreateContractTemplate() throws Exception {
-    try {
-      ContainerReference containerReferenceModel = new ContainerReference.Builder()
-              .id(getStatusByCatalogIdLink)
-              .type("catalog")
-              .build();
-
-      Domain domainModel = new Domain.Builder()
-              .id("35b3ca59-98ee-4eb0-adb2-a1858ea5f5d7")
-              .name("Accounting and Finance")
-              .container(containerReferenceModel)
-              .build();
-
-      Overview overviewModel = new Overview.Builder()
-              .id("sample-contract-id-12345")
-              .apiVersion("v3.0.1")
-              .kind("DataContract")
-              .name("Sample Data Contract")
-              .version("0.0.0")
-              .domain(domainModel)
-              .build();
-
-      ContractAuthoritativeDefinition authoritativeDefinitionModel = new ContractAuthoritativeDefinition.Builder()
-              .type("privacy-statement")
-              .url("https://www.moreinfo.example.coms")
-              .build();
-
-      Description descriptionModel = new Description.Builder()
-              .purpose("Intended purpose for the provided data.")
-              .limitations("Technical, compliance, and legal limitations for data use.")
-              .usage("Recommended usage of the data.")
-              .authoritativeDefinitions(java.util.Arrays.asList(authoritativeDefinitionModel))
-              .build();
-
-      Roles rolesModel = new Roles.Builder()
-              .role("IAM Role")
-              .build();
-
-      Pricing pricingModel = new Pricing.Builder()
-              .amount("100.00")
-              .currency("USD")
-              .unit("megabyte")
-              .build();
-
-      ContractTemplateSLAProperty contractTemplateSlaPropertyModel = new ContractTemplateSLAProperty.Builder()
-              .property("slaproperty")
-              .value("slavalue")
-              .build();
-
-      ContractTemplateSLA contractTemplateSlaModel = new ContractTemplateSLA.Builder()
-              .defaultElement("sladefaultelement")
-              .xProperties(java.util.Arrays.asList(contractTemplateSlaPropertyModel))
-              .build();
-
-      ContractTemplateSupportAndCommunication contractTemplateSupportAndCommunicationModel = new ContractTemplateSupportAndCommunication.Builder()
-              .channel("channel")
-              .url("https://www.example.coms")
-              .build();
-
-      ContractTemplateCustomProperty contractTemplateCustomPropertyModel = new ContractTemplateCustomProperty.Builder()
-              .property("propertykey")
-              .value("propertyvalue")
-              .build();
-
-      ContractTest contractTestModel = new ContractTest.Builder()
-              .status("pass")
-              .lastTestedTime(new Date())
-              .message("testString")
-              .build();
-
-      ContractSchemaProperty contractSchemaPropertyModel = new ContractSchemaProperty.Builder()
-              .name("testString")
-              .logicalType("testString")
-              .physicalType("testString")
-              .build();
-
-      ContractTerms contractTermsModel = new ContractTerms.Builder()
-              .overview(overviewModel)
-              .description(descriptionModel)
-              .roles(java.util.Arrays.asList(rolesModel))
-              .price(pricingModel)
-              .sla(contractTemplateSlaModel)
-              .support(java.util.Arrays.asList(contractTemplateSupportAndCommunicationModel))
-              .customProperties(java.util.Arrays.asList(contractTemplateCustomPropertyModel))
-              .contractTest(contractTestModel)
-              .build();
-
-      CreateContractTemplateOptions createContractTemplateOptions = new CreateContractTemplateOptions.Builder()
-              .container(containerReferenceModel)
-              .name("Sample Data Contract Template")
-              .contractTerms(contractTermsModel)
-              .containerId(getStatusByCatalogIdLink)
-              .contractTemplateName("testString")
-              .build();
-
-      // Invoke operation
-      Response<DataProductContractTemplate> response = service.createContractTemplate(createContractTemplateOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 201);
-
-      DataProductContractTemplate dataProductContractTemplateResult = response.getResult();
-      createContractTemplateId = response.getResult().id();
-      assertNotNull(dataProductContractTemplateResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testCreateContractTemplate" })
-  public void testGetContractTemplate() throws Exception {
-    try {
-      GetContractTemplateOptions getContractTemplateOptions = new GetContractTemplateOptions.Builder()
-              .contractTemplateId(createContractTemplateId)
-              .containerId(getStatusByCatalogIdLink)
-              .build();
-
-      // Invoke operation
-      Response<DataProductContractTemplate> response = service.getContractTemplate(getContractTemplateOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductContractTemplate dataProductContractTemplateResult = response.getResult();
-      assertNotNull(dataProductContractTemplateResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testGetContractTemplate" })
-  public void testUpdateDataProductContractTemplate() throws Exception {
-    try {
-      Description descriptionModel = new Description.Builder()
-              .purpose("Updated purpose for the contract template")
-              .build();
-
-      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-              .op("replace")
-              .path("/description")
-              .value(descriptionModel)
-              .build();
-
-      UpdateDataProductContractTemplateOptions updateDataProductContractTemplateOptions = new UpdateDataProductContractTemplateOptions.Builder()
-              .contractTemplateId(createContractTemplateId)
-              .containerId(getStatusByCatalogIdLink)
-              .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
-              .build();
-
-      // Invoke operation
-      Response<DataProductContractTemplate> response = service.updateDataProductContractTemplate(updateDataProductContractTemplateOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductContractTemplate dataProductContractTemplateResult = response.getResult();
-      assertNotNull(dataProductContractTemplateResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testUpdateDataProductContractTemplate" })
-  public void testValidateContractTemplateYaml() throws Exception {
-    try {
-      ValidateContractTemplateYamlOptions validateContractTemplateYamlOptions = new ValidateContractTemplateYamlOptions.Builder()
-        .text("version: \"1.0.0\"\napiVersion: \"v3.1.0\"\nkind: \"DataContract\"\nid: \"sample-data-contract-001\"\nstatus: \"active\"\nname: \"Sample Data Contract\"\ntenant: \"production\"\ndataProduct: \"Customer Analytics\"\ndescription:\n  purpose: \"Provide sample customer data for analytics and reporting\"\n  usage: \"This data can be used for analytics, trend analysis, and business intelligence\"\n  limitations: \"PII must be masked. Data is aggregated at daily level. Maximum retention is 2 years.\"\ndomain: \"customer-analytics\"\nservers:\n  - server: \"prod-s3-server\"\n    type: \"s3\"\n    environment: \"prod\"\n    description: \"Production S3 bucket for customer data\"\nschema:\n  - name: \"customer_table\"\n    physicalName: \"customer_table\"\n    type: \"table\"\n    description: \"Main customer information table\"\n    properties:\n      - name: \"customer_id\"\n        type: \"integer\"\n        required: true\n        description: \"Unique customer identifier\"\n      - name: \"customer_name\"\n        type: \"string\"\n        required: true\n        description: \"Customer full name\"\n      - name: \"email\"\n        type: \"string\"\n        required: false\n        description: \"Customer email address\"\nteam:\n  - username: \"data-team-lead\"\n    name: \"Data Team Lead\"\n    role: \"owner\"\nroles:\n  - role: \"DataAnalyst\"\n    access: \"read\"\n  - role: \"DataEngineer\"\n    access: \"write\"\n")
+      RetireDataProductReleaseOptions retireDataProductReleaseOptions = new RetireDataProductReleaseOptions.Builder()
+        .dataProductId(retireAReleasesOfDataProductByDataProductIdLink)
+        .releaseId(retireAReleaseContractTermsByReleaseIdLink)
+        .revokeAccess(false)
         .build();
 
       // Invoke operation
-      Response<ContractValidationResponse> response = service.validateContractTemplateYaml(validateContractTemplateYamlOptions).execute();
+      Response<DataProductRelease> response = service.retireDataProductRelease(retireDataProductReleaseOptions).execute();
       // Validate response
       assertNotNull(response);
       assertEquals(response.getStatusCode(), 200);
 
-      ContractValidationResponse contractValidationResponseResult = response.getResult();
-      assertNotNull(contractValidationResponseResult);
+      DataProductRelease dataProductReleaseResult = response.getResult();
+      assertNotNull(dataProductReleaseResult);
 
     } catch (ServiceResponseException e) {
         fail(String.format("Service returned status code %d: %s%nError details: %s",
@@ -1257,138 +1629,76 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @Test(dependsOnMethods = { "testUpdateDataProductContractTemplate" })
-  public void testListDataProductContractTemplate() throws Exception {
+  @Test(dependsOnMethods = { "testRetireDataProductRelease" })
+  public void testCreateRevokeAccessProcess() throws Exception {
     try {
-      ListDataProductContractTemplateOptions listDataProductContractTemplateOptions = new ListDataProductContractTemplateOptions.Builder()
-              .containerId(getStatusByCatalogIdLink)
-              .contractTemplateName("testString")
-              .build();
+      CreateRevokeAccessProcessOptions createRevokeAccessProcessOptions = new CreateRevokeAccessProcessOptions.Builder()
+        .dataProductId(createNewDraftByDataProductIdLink)
+        .releaseId(getAReleaseByReleaseIdLink)
+        .ownerIds(java.util.Arrays.asList("IBMid-123456", "IBMid-789012"))
+        .expandAccessGroups(true)
+        .reason("testString")
+        .build();
 
       // Invoke operation
-      Response<DataProductContractTemplateCollection> response = service.listDataProductContractTemplate(listDataProductContractTemplateOptions).execute();
+      Response<RevokeAccessResponse> response = service.createRevokeAccessProcess(createRevokeAccessProcessOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 202);
+
+      RevokeAccessResponse revokeAccessResponseResult = response.getResult();
+      assertNotNull(revokeAccessResponseResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testCreateRevokeAccessProcess" })
+  public void testListWorkflowDefinitions() throws Exception {
+    try {
+      ListWorkflowDefinitionsOptions listWorkflowDefinitionsOptions = new ListWorkflowDefinitionsOptions.Builder()
+        .limit(Long.valueOf("10"))
+        .build();
+
+      // Invoke operation
+      Response<WorkflowDefinitionCollection> response = service.listWorkflowDefinitions(listWorkflowDefinitionsOptions).execute();
       // Validate response
       assertNotNull(response);
       assertEquals(response.getStatusCode(), 200);
 
-      DataProductContractTemplateCollection dataProductContractTemplateCollectionResult = response.getResult();
-      assertNotNull(dataProductContractTemplateCollectionResult);
+      WorkflowDefinitionCollection workflowDefinitionCollectionResult = response.getResult();
+      assertNotNull(workflowDefinitionCollectionResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @Test(dependsOnMethods = { "testListDataProductContractTemplate" })
-  public void testDeleteDataProductContractTemplate() throws Exception {
+  @Test(dependsOnMethods = { "testListWorkflowDefinitions" })
+  public void testListWorkflowDefinitionsWithPager() throws Exception {
     try {
-      DeleteDataProductContractTemplateOptions deleteDataProductContractTemplateOptions = new DeleteDataProductContractTemplateOptions.Builder()
-              .contractTemplateId(createContractTemplateId)
-              .containerId(getStatusByCatalogIdLink)
-              .build();
-
-      // Invoke operation
-      Response<Void> response = service.deleteDataProductContractTemplate(deleteDataProductContractTemplateOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 204);
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testDeleteDataProductContractTemplate" })
-  public void testCreateDataProductDraftForDeleteOp() throws Exception {
-    try {
-      ContainerIdentity containerIdentityModel = new ContainerIdentity.Builder()
-              .id(createDataProductByCatalogIdLink)
-              .build();
-
-      AssetPrototype assetPrototypeModel = new AssetPrototype.Builder()
-              .container(containerIdentityModel)
-              .build();
-
-      DataProductDraftPrototype dataProductVersionPrototypeModel = new DataProductDraftPrototype.Builder()
-              .version("1.0.0")
-              .name("New Delete Draft DP created from IntegrationTest")
-              .description("This is a description of My Data Product which will get deleted.")
-              .types(java.util.Arrays.asList("data"))
-              .asset(assetPrototypeModel)
-              .build();
-
-      CreateDataProductOptions createDataProductOptions = new CreateDataProductOptions.Builder()
-              .drafts(java.util.Arrays.asList(dataProductVersionPrototypeModel))
-              .build();
-
-      // Invoke operation
-      Response<DataProduct> response = service.createDataProduct(createDataProductOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 201);
-
-      DataProduct dataProductResult = response.getResult();
-
-      assertNotNull(dataProductResult);
-      deleteAContractDocumentByDraftIdLink = dataProductResult.getDrafts().get(0).getId();
-      deleteADraftByContractTermsIdLink = dataProductResult.getDrafts().get(0).getContractTerms().get(0).id();
-      createAContractTermsDocByContractTermsIdLink = dataProductResult.getDrafts().get(0).getContractTerms().get(0).id();
-      deleteADraftByDraftIdLink = dataProductResult.getDrafts().get(0).getId();
-      createAContractTermsDocByDraftIdLink = dataProductResult.getDrafts().get(0).getId();
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testCreateDataProductDraftForDeleteOp" })
-  public void testListDataProductDrafts() throws Exception {
-    try {
-      ListDataProductDraftsOptions listDataProductDraftsOptions = new ListDataProductDraftsOptions.Builder()
-              .dataProductId(getListOfDataProductDraftsByDataProductIdLink)
-              .assetContainerId(createDataProductByCatalogIdLink)
-              .limit(Long.valueOf("10"))
-              .build();
-
-      // Invoke operation
-      Response<DataProductDraftCollection> response = service.listDataProductDrafts(listDataProductDraftsOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductDraftCollection dataProductDraftCollectionResult = response.getResult();
-      assertNotNull(dataProductDraftCollectionResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-  
-  @Test(dependsOnMethods = { "testListDataProductDrafts" })
-  public void testListDataProductDraftsWithPager() throws Exception {
-    try {
-      ListDataProductDraftsOptions options = new ListDataProductDraftsOptions.Builder()
-        .dataProductId(getListOfDataProductDraftsByDataProductIdLink)
-        .assetContainerId(createDataProductByCatalogIdLink)
+      ListWorkflowDefinitionsOptions options = new ListWorkflowDefinitionsOptions.Builder()
         .limit(Long.valueOf("10"))
         .build();
 
       // Test getNext().
-      List<DataProductDraftSummary> allResults = new ArrayList<>();
-      DataProductDraftsPager pager = new DataProductDraftsPager(service, options);
+      List<WorkflowDefinition> allResults = new ArrayList<>();
+      WorkflowDefinitionsPager pager = new WorkflowDefinitionsPager(service, options);
       while (pager.hasNext()) {
-        List<DataProductDraftSummary> nextPage = pager.getNext();
+        List<WorkflowDefinition> nextPage = pager.getNext();
         assertNotNull(nextPage);
         allResults.addAll(nextPage);
       }
+      assertFalse(allResults.isEmpty());
 
       // Test getAll();
-      pager = new DataProductDraftsPager(service, options);
-      List<DataProductDraftSummary> allItems = pager.getAll();
+      pager = new WorkflowDefinitionsPager(service, options);
+      List<WorkflowDefinition> allItems = pager.getAll();
       assertNotNull(allItems);
+      assertFalse(allItems.isEmpty());
 
       assertEquals(allItems.size(), allResults.size());
       System.out.println(String.format("Retrieved a total of %d item(s) with pagination.", allResults.size()));
@@ -1398,81 +1708,278 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @Test(dependsOnMethods = { "testListDataProductDrafts" })
-  public void testDeleteDataProductDraft() throws Exception {
+  @Test(dependsOnMethods = { "testListWorkflowDefinitions" })
+  public void testGetWorkflowDefinition() throws Exception {
     try {
-      DeleteDataProductDraftOptions deleteDataProductDraftOptions = new DeleteDataProductDraftOptions.Builder()
-              .dataProductId("-")
-              .draftId(deleteADraftByDraftIdLink)
-              .build();
+      GetWorkflowDefinitionOptions getWorkflowDefinitionOptions = new GetWorkflowDefinitionOptions.Builder()
+        .workflowDefinitionId(getWorkflowDefinitionByWorkflowDefinitionIdLink)
+        .build();
 
       // Invoke operation
-      Response<Void> response = service.deleteDataProductDraft(deleteDataProductDraftOptions).execute();
+      Response<WorkflowDefinition> response = service.getWorkflowDefinition(getWorkflowDefinitionOptions).execute();
       // Validate response
       assertNotNull(response);
-      assertEquals(response.getStatusCode(), 204);
+      assertEquals(response.getStatusCode(), 200);
+
+      WorkflowDefinition workflowDefinitionResult = response.getResult();
+      assertNotNull(workflowDefinitionResult);
+
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @Test(dependsOnMethods = { "testCreateDataProductDraftForDeleteOp" })
-  public void testCreateDraftContractTermsDocumentForDeleteOp() throws Exception {
+  @Test(dependsOnMethods = { "testGetWorkflowDefinition" })
+  public void testUpdateWorkflowDefinition() throws Exception {
     try {
+      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
+        .op("replace")
+        .path("/description")
+        .value("Updated by integration test")
+        .build();
 
-      CreateDraftContractTermsDocumentOptions createDraftContractTermsDocumentOptions = new CreateDraftContractTermsDocumentOptions.Builder()
-              .dataProductId("-")
-              .draftId(createAContractTermsDocByDraftIdLink)
-              .contractTermsId(createAContractTermsDocByContractTermsIdLink)
-              .type("terms_and_conditions")
-              .name("Terms And Contions")
-              .url("https://data.un.org/Host.aspx?Content=UNdataUse")
-              .build();
+      UpdateWorkflowDefinitionOptions updateWorkflowDefinitionOptions = new UpdateWorkflowDefinitionOptions.Builder()
+        .workflowDefinitionId(updateWorkflowDefinitionByIdLink)
+        .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
 
       // Invoke operation
-      Response<ContractTermsDocument> response = service.createDraftContractTermsDocument(createDraftContractTermsDocumentOptions).execute();
+      Response<WorkflowDefinition> response = service.updateWorkflowDefinition(updateWorkflowDefinitionOptions).execute();
       // Validate response
       assertNotNull(response);
-      assertEquals(response.getStatusCode(), 201);
+      assertEquals(response.getStatusCode(), 200);
 
-      ContractTermsDocument contractTermsDocumentResult = response.getResult();
+      WorkflowDefinition workflowDefinitionResult = response.getResult();
+      assertNotNull(workflowDefinitionResult);
 
-      assertNotNull(contractTermsDocumentResult);
-      deleteContractTermsDocumentByDocumentIdLink = contractTermsDocumentResult.id();
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @Test(dependsOnMethods = { "testCreateDraftContractTermsDocumentForDeleteOp" })
-  public void testDeleteDraftContractTermsDocument() throws Exception {
+  @Test(dependsOnMethods = { "testUpdateWorkflowDefinition" })
+  public void testGetWorkflowSettings() throws Exception {
     try {
-      DeleteDraftContractTermsDocumentOptions deleteDraftContractTermsDocumentOptions = new DeleteDraftContractTermsDocumentOptions.Builder()
-              .dataProductId("-")
-              .draftId(deleteAContractDocumentByDraftIdLink)
-              .contractTermsId(deleteADraftByContractTermsIdLink)
-              .documentId(deleteContractTermsDocumentByDocumentIdLink)
-              .build();
+      GetWorkflowSettingsOptions getWorkflowSettingsOptions = new GetWorkflowSettingsOptions();
 
       // Invoke operation
-      Response<Void> response = service.deleteDraftContractTermsDocument(deleteDraftContractTermsDocumentOptions).execute();
+      Response<CatalogWorkflowSettings> response = service.getWorkflowSettings(getWorkflowSettingsOptions).execute();
       // Validate response
       assertNotNull(response);
-      assertEquals(response.getStatusCode(), 204);
+      assertEquals(response.getStatusCode(), 200);
+
+      CatalogWorkflowSettings catalogWorkflowSettingsResult = response.getResult();
+      assertNotNull(catalogWorkflowSettingsResult);
+
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @Test(dependsOnMethods = { "testDeleteDraftContractTermsDocument" })
+  @Test(dependsOnMethods = { "testGetWorkflowSettings" })
+  public void testUpdateWorkflowSettings() throws Exception {
+    try {
+      JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
+        .op("add")
+        .path("testString")
+        .from("testString")
+        .value("testString")
+        .build();
+
+      UpdateWorkflowSettingsOptions updateWorkflowSettingsOptions = new UpdateWorkflowSettingsOptions.Builder()
+        .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
+
+      // Invoke operation
+      Response<CatalogWorkflowSettings> response = service.updateWorkflowSettings(updateWorkflowSettingsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      CatalogWorkflowSettings catalogWorkflowSettingsResult = response.getResult();
+      assertNotNull(catalogWorkflowSettingsResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testUpdateWorkflowSettings" })
+  public void testGetDataProductStatistics() throws Exception {
+    try {
+      GetDataProductStatisticsOptions getDataProductStatisticsOptions = new GetDataProductStatisticsOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .onlyMyWork(false)
+        .build();
+
+      // Invoke operation
+      Response<DataProductStatisticsModel> response = service.getDataProductStatistics(getDataProductStatisticsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      DataProductStatisticsModel dataProductStatisticsModelResult = response.getResult();
+      assertNotNull(dataProductStatisticsModelResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDataProductStatistics" })
+  public void testGetDataSharesOverTimeStatistics() throws Exception {
+    try {
+      GetDataSharesOverTimeStatisticsOptions getDataSharesOverTimeStatisticsOptions = new GetDataSharesOverTimeStatisticsOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .includeSubscriptions(false)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .resolution("hour")
+        .onlyMyWork(false)
+        .build();
+
+      // Invoke operation
+      Response<SharesOverTimeStatisticsModel> response = service.getDataSharesOverTimeStatistics(getDataSharesOverTimeStatisticsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      SharesOverTimeStatisticsModel sharesOverTimeStatisticsModelResult = response.getResult();
+      assertNotNull(sharesOverTimeStatisticsModelResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDataSharesOverTimeStatistics" })
+  public void testGetDataSharesOverTimeStatisticsWithPager() throws Exception {
+    try {
+      GetDataSharesOverTimeStatisticsOptions options = new GetDataSharesOverTimeStatisticsOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .includeSubscriptions(false)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .resolution("hour")
+        .onlyMyWork(false)
+        .build();
+
+      // Test getNext().
+      List<AssetListAggregation> allResults = new ArrayList<>();
+      GetDataSharesOverTimeStatisticsPager pager = new GetDataSharesOverTimeStatisticsPager(service, options);
+      while (pager.hasNext()) {
+        List<AssetListAggregation> nextPage = pager.getNext();
+        assertNotNull(nextPage);
+        allResults.addAll(nextPage);
+      }
+      assertFalse(allResults.isEmpty());
+
+      // Test getAll();
+      pager = new GetDataSharesOverTimeStatisticsPager(service, options);
+      List<AssetListAggregation> allItems = pager.getAll();
+      assertNotNull(allItems);
+      assertFalse(allItems.isEmpty());
+
+      assertEquals(allItems.size(), allResults.size());
+      System.out.println(String.format("Retrieved a total of %d item(s) with pagination.", allResults.size()));
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetDataSharesOverTimeStatistics" })
+  public void testGetSubscriptionList() throws Exception {
+    try {
+      GetSubscriptionListOptions getSubscriptionListOptions = new GetSubscriptionListOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .onlyMyWork(false)
+        .includeItemProperties(false)
+        .build();
+
+      // Invoke operation
+      Response<SubscriptionsListStatisticsModel> response = service.getSubscriptionList(getSubscriptionListOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      SubscriptionsListStatisticsModel subscriptionsListStatisticsModelResult = response.getResult();
+      assertNotNull(subscriptionsListStatisticsModelResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetSubscriptionList" })
+  public void testGetSubscriptionStatistics() throws Exception {
+    try {
+      GetSubscriptionStatisticsOptions getSubscriptionStatisticsOptions = new GetSubscriptionStatisticsOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .onlyMyWork(false)
+        .build();
+
+      // Invoke operation
+      Response<SubscriptionStatisticsModel> response = service.getSubscriptionStatistics(getSubscriptionStatisticsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      SubscriptionStatisticsModel subscriptionStatisticsModelResult = response.getResult();
+      assertNotNull(subscriptionStatisticsModelResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetSubscriptionStatistics" })
+  public void testGetTopDataProductStatistics() throws Exception {
+    try {
+      GetTopDataProductStatisticsOptions getTopDataProductStatisticsOptions = new GetTopDataProductStatisticsOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .dateFrom(DateUtils.parseAsDate("2019-01-01"))
+        .dateTo(DateUtils.parseAsDate("2019-01-01"))
+        .resolution("hour")
+        .onlyMyWork(false)
+        .build();
+
+      // Invoke operation
+      Response<TopDataProductsStatisticsModel> response = service.getTopDataProductStatistics(getTopDataProductStatisticsOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      TopDataProductsStatisticsModel topDataProductsStatisticsModelResult = response.getResult();
+      assertNotNull(topDataProductsStatisticsModelResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetTopDataProductStatistics" })
   public void testListDataProductDomains() throws Exception {
     try {
       ListDataProductDomainsOptions listDataProductDomainsOptions = new ListDataProductDomainsOptions.Builder()
-              .containerId(getStatusByCatalogIdLink)
-              .build();
+        .containerId(getStatusByCatalogIdLink)
+        .includeSubdomains(true)
+        .build();
 
       // Invoke operation
       Response<DataProductDomainCollection> response = service.listDataProductDomains(listDataProductDomainsOptions).execute();
@@ -1484,8 +1991,8 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(dataProductDomainCollectionResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -1493,22 +2000,15 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testCreateDataProductDomain() throws Exception {
     try {
       ContainerReference containerReferenceModel = new ContainerReference.Builder()
-              .id(getStatusByCatalogIdLink)
-              .type("catalog")
-              .build();
-
-      InitializeSubDomain initializeSubDomainModel = new InitializeSubDomain.Builder()
-              .name("Sub domain 1")
-              .id("testString")
-              .description("New sub domain 1")
-              .build();
+        .id(getStatusByCatalogIdLink)
+        .type("catalog")
+        .build();
 
       CreateDataProductDomainOptions createDataProductDomainOptions = new CreateDataProductDomainOptions.Builder()
-              .container(containerReferenceModel)
-              .name("Test domain - java sdk")
-              .description("The sample description for new domain using java sdk")
-              .subDomains(java.util.Arrays.asList(initializeSubDomainModel))
-              .build();
+        .container(containerReferenceModel)
+        .name("Test domain " + System.currentTimeMillis())
+        .description("The sample description for new domain")
+        .build();
 
       // Invoke operation
       Response<DataProductDomain> response = service.createDataProductDomain(createDataProductDomainOptions).execute();
@@ -1517,12 +2017,13 @@ public class DphIT extends SdkIntegrationTestBase {
       assertEquals(response.getStatusCode(), 201);
 
       DataProductDomain dataProductDomainResult = response.getResult();
-      createDataProductDomainId = response.getResult().id();
       assertNotNull(dataProductDomainResult);
 
+      domainIdLink = dataProductDomainResult.id();
+
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -1530,11 +2031,11 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testCreateDataProductSubdomain() throws Exception {
     try {
       CreateDataProductSubdomainOptions createDataProductSubdomainOptions = new CreateDataProductSubdomainOptions.Builder()
-              .domainId(createDataProductDomainId)
-              .containerId(getStatusByCatalogIdLink)
-              .name("Sub domain 2")
-              .description("New sub domain 2")
-              .build();
+        .domainId(domainIdLink)
+        .containerId(getStatusByCatalogIdLink)
+        .name("Sub domain 1")
+        .description("New sub domain 1")
+        .build();
 
       // Invoke operation
       Response<InitializeSubDomain> response = service.createDataProductSubdomain(createDataProductSubdomainOptions).execute();
@@ -1545,9 +2046,11 @@ public class DphIT extends SdkIntegrationTestBase {
       InitializeSubDomain initializeSubDomainResult = response.getResult();
       assertNotNull(initializeSubDomainResult);
 
+      subdomainIdLink = initializeSubDomainResult.id();
+
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -1555,8 +2058,8 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testGetDomain() throws Exception {
     try {
       GetDomainOptions getDomainOptions = new GetDomainOptions.Builder()
-              .domainId(createDataProductDomainId)
-              .build();
+        .domainId(domainIdLink)
+        .build();
 
       // Invoke operation
       Response<DataProductDomain> response = service.getDomain(getDomainOptions).execute();
@@ -1568,8 +2071,8 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(dataProductDomainResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
@@ -1577,16 +2080,16 @@ public class DphIT extends SdkIntegrationTestBase {
   public void testUpdateDataProductDomain() throws Exception {
     try {
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-              .op("replace")
-              .path("/name")
-              .value("updated domain name")
-              .build();
+        .op("replace")
+        .path("/description")
+        .value("Updated by integration test")
+        .build();
 
       UpdateDataProductDomainOptions updateDataProductDomainOptions = new UpdateDataProductDomainOptions.Builder()
-              .domainId(createDataProductDomainId)
-              .containerId(getStatusByCatalogIdLink)
-              .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
-              .build();
+        .domainId(domainIdLink)
+        .containerId(getStatusByCatalogIdLink)
+        .jsonPatchInstructions(java.util.Arrays.asList(jsonPatchOperationModel))
+        .build();
 
       // Invoke operation
       Response<DataProductDomain> response = service.updateDataProductDomain(updateDataProductDomainOptions).execute();
@@ -1598,39 +2101,16 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(dataProductDomainResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
   @Test(dependsOnMethods = { "testUpdateDataProductDomain" })
-  public void testGetDataProductByDomain() throws Exception {
-    try {
-      GetDataProductByDomainOptions getDataProductByDomainOptions = new GetDataProductByDomainOptions.Builder()
-              .domainId(createDataProductDomainId)
-              .containerId(getStatusByCatalogIdLink)
-              .build();
-
-      // Invoke operation
-      Response<DataProductVersionCollection> response = service.getDataProductByDomain(getDataProductByDomainOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 200);
-
-      DataProductVersionCollection dataProductVersionCollectionResult = response.getResult();
-      assertNotNull(dataProductVersionCollectionResult);
-
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @Test(dependsOnMethods = { "testGetDataProductByDomain" })
   public void testGetContractTemplatesByDomain() throws Exception {
     try {
       GetContractTemplatesByDomainOptions getContractTemplatesByDomainOptions = new GetContractTemplatesByDomainOptions.Builder()
-        .domainId(createDataProductDomainId)
+        .domainId(domainIdLink)
         .containerId(getStatusByCatalogIdLink)
         .build();
 
@@ -1650,55 +2130,34 @@ public class DphIT extends SdkIntegrationTestBase {
   }
 
   @Test(dependsOnMethods = { "testGetContractTemplatesByDomain" })
-  public void testDeleteDomain() throws Exception {
+  public void testGetDataProductByDomain() throws Exception {
     try {
-      DeleteDomainOptions deleteDomainOptions = new DeleteDomainOptions.Builder()
-              .domainId(createDataProductDomainId)
-              .build();
+      GetDataProductByDomainOptions getDataProductByDomainOptions = new GetDataProductByDomainOptions.Builder()
+        .domainId(domainIdLink)
+        .containerId(getStatusByCatalogIdLink)
+        .build();
 
       // Invoke operation
-      Response<Void> response = service.deleteDomain(deleteDomainOptions).execute();
-      // Validate response
-      assertNotNull(response);
-      assertEquals(response.getStatusCode(), 204);
-    } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
-    }
-  }
-
-  @org.testng.annotations.Ignore
-  @Test(dependsOnMethods = { "testGetS3BucketValidation" })
-  public void testGetRevokeAccessProcessState() throws Exception {
-    try {
-      GetRevokeAccessProcessStateOptions getRevokeAccessProcessStateOptions = new GetRevokeAccessProcessStateOptions.Builder()
-              .releaseId("testString")
-              .limit(Long.valueOf("200"))
-              .start("testString")
-              .build();
-
-      // Invoke operation
-      Response<RevokeAccessStateResponse> response = service.getRevokeAccessProcessState(getRevokeAccessProcessStateOptions).execute();
+      Response<DataProductVersionCollection> response = service.getDataProductByDomain(getDataProductByDomainOptions).execute();
       // Validate response
       assertNotNull(response);
       assertEquals(response.getStatusCode(), 200);
 
-      RevokeAccessStateResponse revokeAccessStateResponseResult = response.getResult();
-      assertNotNull(revokeAccessStateResponseResult);
+      DataProductVersionCollection dataProductVersionCollectionResult = response.getResult();
+      assertNotNull(dataProductVersionCollectionResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @org.testng.annotations.Ignore
-  @Test(dependsOnMethods = { "testGetRevokeAccessProcessState" })
+  @Test(dependsOnMethods = { "testGetDataProductByDomain" })
   public void testCreateS3Bucket() throws Exception {
     try {
       CreateS3BucketOptions createS3BucketOptions = new CreateS3BucketOptions.Builder()
-              .isShared(true)
-              .build();
+        .isShared(true)
+        .build();
 
       // Invoke operation
       Response<BucketResponse> response = service.createS3Bucket(createS3BucketOptions).execute();
@@ -1709,19 +2168,20 @@ public class DphIT extends SdkIntegrationTestBase {
       BucketResponse bucketResponseResult = response.getResult();
       assertNotNull(bucketResponseResult);
 
+      bucketNameLink = bucketResponseResult.getBucketName();
+
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @org.testng.annotations.Ignore
   @Test(dependsOnMethods = { "testCreateS3Bucket" })
   public void testGetS3BucketValidation() throws Exception {
     try {
       GetS3BucketValidationOptions getS3BucketValidationOptions = new GetS3BucketValidationOptions.Builder()
-              .bucketName("testBucket")
-              .build();
+        .bucketName(bucketNameLink)
+        .build();
 
       // Invoke operation
       Response<BucketValidationResponse> response = service.getS3BucketValidation(getS3BucketValidationOptions).execute();
@@ -1733,26 +2193,95 @@ public class DphIT extends SdkIntegrationTestBase {
       assertNotNull(bucketValidationResponseResult);
 
     } catch (ServiceResponseException e) {
-      fail(String.format("Service returned status code %d: %s%nError details: %s",
-              e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @Test(dependsOnMethods = { "testDeleteDomain" })
-  public void testGetDeliveryConfiguration() throws Exception {
+  @Test(dependsOnMethods = { "testGetS3BucketValidation" })
+  public void testCreateSubscription() throws Exception {
     try {
-      GetDeliveryConfigurationOptions getDeliveryConfigurationOptions = new GetDeliveryConfigurationOptions.Builder()
-        .containerId(getStatusByCatalogIdLink)
+      // Look up an existing delivery method instead of hardcoding its id.
+      String existingDeliveryMethodId = service.listDeliveryMethods(
+          new ListDeliveryMethodsOptions.Builder().catalogId(getStatusByCatalogIdLink).build())
+        .execute().getResult().getDeliveryMethods().get(0).getId();
+
+      DeliveryMethodReference deliveryMethodReferenceModel = new DeliveryMethodReference.Builder()
+        .id(existingDeliveryMethodId)
+        .resourceKey("delivery_method_resource_key")
+        .build();
+
+      QueryValue queryValueModel = new QueryValue.Builder()
+        .name("testString")
+        .type("testString")
+        .value("testString")
+        .build();
+
+      ContainerReference containerReferenceModel = new ContainerReference.Builder()
+        .id(getStatusByCatalogIdLink)
+        .type("catalog")
+        .build();
+
+      SubscriptionConnection subscriptionConnectionModel = new SubscriptionConnection.Builder()
+        .id("2b0bf220-079c-41ee-be56-0242ac120002")
+        .name("testString")
+        .container(containerReferenceModel)
+        .connectionProperties(java.util.Collections.singletonMap("anyKey", "anyValue"))
+        .build();
+
+      EngineDetailsModel engineDetailsModelModel = new EngineDetailsModel.Builder()
+        .displayName("Iceberg Engine")
+        .engineId("presto767")
+        .enginePort("34567")
+        .engineHost("a109e0f6-2dfc-4954-a0ff-343d70f7da7b.someId.lakehouse.appdomain.cloud")
+        .engineType("spark")
+        .associatedCatalogs(java.util.Arrays.asList("testString"))
+        .build();
+
+      ColumnInput columnInputModel = new ColumnInput.Builder()
+        .name("testString")
+        .type("testString")
+        .build();
+
+      SubscriptionItemPropertiesConsumerInput subscriptionItemPropertiesConsumerInputModel = new SubscriptionItemPropertiesConsumerInput.Builder()
+        .queryValues(java.util.Arrays.asList(queryValueModel))
+        .format("avro")
+        .catalog("testString")
+        .schema("testString")
+        .table("testString")
+        .targetConnection(subscriptionConnectionModel)
+        .sourceConnection(subscriptionConnectionModel)
+        .engines(java.util.Arrays.asList(engineDetailsModelModel))
+        .columnsInput(java.util.Arrays.asList(columnInputModel))
+        .dynamicProperties(java.util.Collections.singletonMap("anyKey", "anyValue"))
+        .build();
+
+      SubscriptionItemProperties subscriptionItemPropertiesModel = new SubscriptionItemProperties.Builder()
+        .dataProductPartId("testString")
+        .deliveryMethod(deliveryMethodReferenceModel)
+        .consumerInput(subscriptionItemPropertiesConsumerInputModel)
+        .autoMarkDelivered("testString")
+        .build();
+
+      CreateSubscriptionOptions createSubscriptionOptions = new CreateSubscriptionOptions.Builder()
+        .name("My CSV Data Extract Subscription")
+        .description("Subscribe to data product with CSV extract delivery")
+        .dataProductVersionId(getAReleaseByReleaseIdLink)
+        .businessJustification("testString")
+        .itemProperties(java.util.Arrays.asList(subscriptionItemPropertiesModel))
+        .state("submitted")
         .build();
 
       // Invoke operation
-      Response<DeliveryMethodConfig> response = service.getDeliveryConfiguration(getDeliveryConfigurationOptions).execute();
+      Response<SubscriptionResponse> response = service.createSubscription(createSubscriptionOptions).execute();
       // Validate response
       assertNotNull(response);
       assertEquals(response.getStatusCode(), 200);
 
-      DeliveryMethodConfig deliveryMethodConfigResult = response.getResult();
-      assertNotNull(deliveryMethodConfigResult);
+      SubscriptionResponse subscriptionResponseResult = response.getResult();
+      assertNotNull(subscriptionResponseResult);
+
+      subscriptionIdLink = subscriptionResponseResult.getId();
 
     } catch (ServiceResponseException e) {
         fail(String.format("Service returned status code %d: %s%nError details: %s",
@@ -1760,9 +2289,8 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @org.testng.annotations.Ignore
-  @Test(dependsOnMethods = { "testGetDeliveryConfiguration" })
-  public void testUpdateDeliveryConfiguration() throws Exception {
+  @Test(dependsOnMethods = { "testCreateSubscription" })
+  public void testUpdateSubscriptionItem() throws Exception {
     try {
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
         .op("add")
@@ -1771,19 +2299,20 @@ public class DphIT extends SdkIntegrationTestBase {
         .value("testString")
         .build();
 
-      UpdateDeliveryConfigurationOptions updateDeliveryConfigurationOptions = new UpdateDeliveryConfigurationOptions.Builder()
-        .containerId("testString")
+      UpdateSubscriptionItemOptions updateSubscriptionItemOptions = new UpdateSubscriptionItemOptions.Builder()
+        .subscriptionId(subscriptionIdLink)
+        .itemId("testString")
         .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
         .build();
 
       // Invoke operation
-      Response<DeliveryMethodConfig> response = service.updateDeliveryConfiguration(updateDeliveryConfigurationOptions).execute();
+      Response<ErrorModelResource> response = service.updateSubscriptionItem(updateSubscriptionItemOptions).execute();
       // Validate response
       assertNotNull(response);
       assertEquals(response.getStatusCode(), 200);
 
-      DeliveryMethodConfig deliveryMethodConfigResult = response.getResult();
-      assertNotNull(deliveryMethodConfigResult);
+      ErrorModelResource errorModelResourceResult = response.getResult();
+      assertNotNull(errorModelResourceResult);
 
     } catch (ServiceResponseException e) {
         fail(String.format("Service returned status code %d: %s%nError details: %s",
@@ -1791,7 +2320,31 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @Test(dependsOnMethods = { "testGetDeliveryConfiguration" })
+  @Test(dependsOnMethods = { "testUpdateSubscriptionItem" })
+  public void testGetRevokeAccessProcessState() throws Exception {
+    try {
+      GetRevokeAccessProcessStateOptions getRevokeAccessProcessStateOptions = new GetRevokeAccessProcessStateOptions.Builder()
+        .releaseId(getAReleaseByReleaseIdLink)
+        .limit(Long.valueOf("200"))
+        .start("testString")
+        .build();
+
+      // Invoke operation
+      Response<RevokeAccessStateResponse> response = service.getRevokeAccessProcessState(getRevokeAccessProcessStateOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 200);
+
+      RevokeAccessStateResponse revokeAccessStateResponseResult = response.getResult();
+      assertNotNull(revokeAccessStateResponseResult);
+
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testGetRevokeAccessProcessState" })
   public void testListDeliveryMethods() throws Exception {
     try {
       ListDeliveryMethodsOptions listDeliveryMethodsOptions = new ListDeliveryMethodsOptions.Builder()
@@ -1813,19 +2366,18 @@ public class DphIT extends SdkIntegrationTestBase {
     }
   }
 
-  @org.testng.annotations.Ignore
   @Test(dependsOnMethods = { "testListDeliveryMethods" })
   public void testCreateDeliveryMethod() throws Exception {
     try {
       ContainerReference containerReferenceModel = new ContainerReference.Builder()
-        .id("d29c42eb-7100-4b7a-8257-c196dbcca1cd")
+        .id(getStatusByCatalogIdLink)
         .type("catalog")
         .build();
 
       CreateDeliveryMethodOptions createDeliveryMethodOptions = new CreateDeliveryMethodOptions.Builder()
-        .catalogId("testString")
+        .catalogId(getStatusByCatalogIdLink)
         .name("New delivery method")
-        .resourceKey("new-delivery-method")
+        .resourceKey("new-delivery-method-" + System.currentTimeMillis())
         .description("Description of the new delivery method")
         .status("true")
         .container(containerReferenceModel)
@@ -1857,19 +2409,20 @@ public class DphIT extends SdkIntegrationTestBase {
       DeliveryMethodRes deliveryMethodResResult = response.getResult();
       assertNotNull(deliveryMethodResResult);
 
+      deliveryMethodIdLink = deliveryMethodResResult.getId();
+
     } catch (ServiceResponseException e) {
         fail(String.format("Service returned status code %d: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
 
-  @org.testng.annotations.Ignore
   @Test(dependsOnMethods = { "testCreateDeliveryMethod" })
   public void testGetDeliveryMethod() throws Exception {
     try {
       GetDeliveryMethodOptions getDeliveryMethodOptions = new GetDeliveryMethodOptions.Builder()
-        .catalogId("testString")
-        .deliveryMethodId("testString")
+        .catalogId(getStatusByCatalogIdLink)
+        .deliveryMethodId(deliveryMethodIdLink)
         .build();
 
       // Invoke operation
@@ -1886,21 +2439,19 @@ public class DphIT extends SdkIntegrationTestBase {
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
     }
   }
-    
-  @org.testng.annotations.Ignore
+
   @Test(dependsOnMethods = { "testGetDeliveryMethod" })
   public void testUpdateDeliveryMethod() throws Exception {
     try {
       JsonPatchOperation jsonPatchOperationModel = new JsonPatchOperation.Builder()
-        .op("add")
-        .path("testString")
-        .from("testString")
-        .value("testString")
+        .op("replace")
+        .path("/description")
+        .value("Updated by integration test")
         .build();
 
       UpdateDeliveryMethodOptions updateDeliveryMethodOptions = new UpdateDeliveryMethodOptions.Builder()
-        .catalogId("testString")
-        .deliveryMethodId("testString")
+        .catalogId(getStatusByCatalogIdLink)
+        .deliveryMethodId(deliveryMethodIdLink)
         .jsonPatchOperation(java.util.Arrays.asList(jsonPatchOperationModel))
         .build();
 
@@ -1913,6 +2464,121 @@ public class DphIT extends SdkIntegrationTestBase {
       DeliveryMethodRes deliveryMethodResResult = response.getResult();
       assertNotNull(deliveryMethodResResult);
 
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testUpdateDeliveryMethod" })
+  public void testDeleteCommunityMember() throws Exception {
+    try {
+      DeleteCommunityMemberOptions deleteCommunityMemberOptions = new DeleteCommunityMemberOptions.Builder()
+        .containerId(getStatusByCatalogIdLink)
+        .memberId("testString")
+        .memberType("all")
+        .build();
+
+      // Invoke operation
+      Response<Void> response = service.deleteCommunityMember(deleteCommunityMemberOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testDeleteCommunityMember" })
+  public void testDeleteDraftContractTermsDocument() throws Exception {
+    try {
+      DeleteDraftContractTermsDocumentOptions deleteDraftContractTermsDocumentOptions = new DeleteDraftContractTermsDocumentOptions.Builder()
+        .dataProductId(deleteContractDocumentByDataProductIdLink)
+        .draftId(deleteAContractDocumentByDraftIdLink)
+        .contractTermsId(deleteADraftByContractTermsIdLink)
+        .documentId(deleteContractTermsDocumentByDocumentIdLink)
+        .build();
+
+      // Invoke operation
+      Response<Void> response = service.deleteDraftContractTermsDocument(deleteDraftContractTermsDocumentOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testDeleteDraftContractTermsDocument" })
+  public void testDeleteDataProductDraft() throws Exception {
+    try {
+      DeleteDataProductDraftOptions deleteDataProductDraftOptions = new DeleteDataProductDraftOptions.Builder()
+        .dataProductId(deleteDraftOfDataProductByDataProductIdLink)
+        .draftId(deleteADraftByDraftIdLink)
+        .build();
+
+      // Invoke operation
+      Response<Void> response = service.deleteDataProductDraft(deleteDataProductDraftOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testDeleteDataProductDraft" })
+  public void testDeleteWorkflowDefinition() throws Exception {
+    try {
+      DeleteWorkflowDefinitionOptions deleteWorkflowDefinitionOptions = new DeleteWorkflowDefinitionOptions.Builder()
+        .workflowDefinitionId(deleteWorkflowDefinitionByIdLink)
+        .build();
+
+      // Invoke operation
+      Response<Void> response = service.deleteWorkflowDefinition(deleteWorkflowDefinitionOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testDeleteWorkflowDefinition" })
+  public void testDeleteDomain() throws Exception {
+    try {
+      DeleteDomainOptions deleteDomainOptions = new DeleteDomainOptions.Builder()
+        .domainId(domainIdLink)
+        .build();
+
+      // Invoke operation
+      Response<Void> response = service.deleteDomain(deleteDomainOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
+    } catch (ServiceResponseException e) {
+        fail(String.format("Service returned status code %d: %s%nError details: %s",
+          e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));
+    }
+  }
+
+  @Test(dependsOnMethods = { "testDeleteDomain" })
+  public void testDeleteDeliveryMethod() throws Exception {
+    try {
+      DeleteDeliveryMethodOptions deleteDeliveryMethodOptions = new DeleteDeliveryMethodOptions.Builder()
+        .catalogId(getStatusByCatalogIdLink)
+        .deliveryMethodId(deliveryMethodIdLink)
+        .build();
+
+      // Invoke operation
+      Response<Void> response = service.deleteDeliveryMethod(deleteDeliveryMethodOptions).execute();
+      // Validate response
+      assertNotNull(response);
+      assertEquals(response.getStatusCode(), 204);
     } catch (ServiceResponseException e) {
         fail(String.format("Service returned status code %d: %s%nError details: %s",
           e.getStatusCode(), e.getMessage(), e.getDebuggingInfo()));

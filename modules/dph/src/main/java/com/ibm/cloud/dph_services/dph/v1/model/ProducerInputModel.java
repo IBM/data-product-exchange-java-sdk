@@ -27,6 +27,8 @@ public class ProducerInputModel extends GenericModel {
   @SerializedName("engine_details")
   protected EngineDetailsModel engineDetails;
   protected List<EngineDetailsModel> engines;
+  @SerializedName("access_token_ids")
+  protected List<String> accessTokenIds;
 
   /**
    * Builder.
@@ -34,6 +36,7 @@ public class ProducerInputModel extends GenericModel {
   public static class Builder {
     private EngineDetailsModel engineDetails;
     private List<EngineDetailsModel> engines;
+    private List<String> accessTokenIds;
 
     /**
      * Instantiates a new Builder from an existing ProducerInputModel instance.
@@ -43,6 +46,7 @@ public class ProducerInputModel extends GenericModel {
     private Builder(ProducerInputModel producerInputModel) {
       this.engineDetails = producerInputModel.engineDetails;
       this.engines = producerInputModel.engines;
+      this.accessTokenIds = producerInputModel.accessTokenIds;
     }
 
     /**
@@ -77,6 +81,22 @@ public class ProducerInputModel extends GenericModel {
     }
 
     /**
+     * Adds a new element to accessTokenIds.
+     *
+     * @param accessTokenIds the new element to be added
+     * @return the ProducerInputModel builder
+     */
+    public Builder addAccessTokenIds(String accessTokenIds) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(accessTokenIds,
+        "accessTokenIds cannot be null");
+      if (this.accessTokenIds == null) {
+        this.accessTokenIds = new ArrayList<String>();
+      }
+      this.accessTokenIds.add(accessTokenIds);
+      return this;
+    }
+
+    /**
      * Set the engineDetails.
      *
      * @param engineDetails the engineDetails
@@ -98,6 +118,18 @@ public class ProducerInputModel extends GenericModel {
       this.engines = engines;
       return this;
     }
+
+    /**
+     * Set the accessTokenIds.
+     * Existing accessTokenIds will be replaced.
+     *
+     * @param accessTokenIds the accessTokenIds
+     * @return the ProducerInputModel builder
+     */
+    public Builder accessTokenIds(List<String> accessTokenIds) {
+      this.accessTokenIds = accessTokenIds;
+      return this;
+    }
   }
 
   protected ProducerInputModel() { }
@@ -105,6 +137,7 @@ public class ProducerInputModel extends GenericModel {
   protected ProducerInputModel(Builder builder) {
     engineDetails = builder.engineDetails;
     engines = builder.engines;
+    accessTokenIds = builder.accessTokenIds;
   }
 
   /**
@@ -136,6 +169,17 @@ public class ProducerInputModel extends GenericModel {
    */
   public List<EngineDetailsModel> engines() {
     return engines;
+  }
+
+  /**
+   * Gets the accessTokenIds.
+   *
+   * List of MDM access token IDs to associate with the delivery role.
+   *
+   * @return the accessTokenIds
+   */
+  public List<String> accessTokenIds() {
+    return accessTokenIds;
   }
 }
 

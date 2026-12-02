@@ -34,11 +34,11 @@ public class ContractServerTest {
   @Test
   public void testContractServer() throws Throwable {
     ContractAsset contractAssetModel = new ContractAsset.Builder()
-      .id("testString")
       .name("testString")
+      .id("testString")
       .build();
-    assertEquals(contractAssetModel.id(), "testString");
     assertEquals(contractAssetModel.name(), "testString");
+    assertEquals(contractAssetModel.id(), "testString");
 
     ContractTemplateCustomProperty contractTemplateCustomPropertyModel = new ContractTemplateCustomProperty.Builder()
       .id("custom-prop-001")
