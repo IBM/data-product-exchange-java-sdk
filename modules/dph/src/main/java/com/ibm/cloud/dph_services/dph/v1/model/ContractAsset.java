@@ -20,15 +20,15 @@ import com.ibm.cloud.sdk.core.service.model.GenericModel;
  */
 public class ContractAsset extends GenericModel {
 
-  protected String id;
   protected String name;
+  protected String id;
 
   /**
    * Builder.
    */
   public static class Builder {
-    private String id;
     private String name;
+    private String id;
 
     /**
      * Instantiates a new Builder from an existing ContractAsset instance.
@@ -36,8 +36,8 @@ public class ContractAsset extends GenericModel {
      * @param contractAsset the instance to initialize the Builder with
      */
     private Builder(ContractAsset contractAsset) {
-      this.id = contractAsset.id;
       this.name = contractAsset.name;
+      this.id = contractAsset.id;
     }
 
     /**
@@ -56,17 +56,6 @@ public class ContractAsset extends GenericModel {
     }
 
     /**
-     * Set the id.
-     *
-     * @param id the id
-     * @return the ContractAsset builder
-     */
-    public Builder id(String id) {
-      this.id = id;
-      return this;
-    }
-
-    /**
      * Set the name.
      *
      * @param name the name
@@ -76,13 +65,24 @@ public class ContractAsset extends GenericModel {
       this.name = name;
       return this;
     }
+
+    /**
+     * Set the id.
+     *
+     * @param id the id
+     * @return the ContractAsset builder
+     */
+    public Builder id(String id) {
+      this.id = id;
+      return this;
+    }
   }
 
   protected ContractAsset() { }
 
   protected ContractAsset(Builder builder) {
-    id = builder.id;
     name = builder.name;
+    id = builder.id;
   }
 
   /**
@@ -95,17 +95,6 @@ public class ContractAsset extends GenericModel {
   }
 
   /**
-   * Gets the id.
-   *
-   * ID of the data asset.
-   *
-   * @return the id
-   */
-  public String id() {
-    return id;
-  }
-
-  /**
    * Gets the name.
    *
    * Name of the data asset.
@@ -114,6 +103,17 @@ public class ContractAsset extends GenericModel {
    */
   public String name() {
     return name;
+  }
+
+  /**
+   * Gets the id.
+   *
+   * ID of the data asset.
+   *
+   * @return the id
+   */
+  public String id() {
+    return id;
   }
 }
 

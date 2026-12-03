@@ -25,6 +25,7 @@ public class ListDataProductDraftsOptions extends GenericModel {
   protected String version;
   protected Long limit;
   protected String start;
+  protected Long page;
 
   /**
    * Builder.
@@ -35,6 +36,7 @@ public class ListDataProductDraftsOptions extends GenericModel {
     private String version;
     private Long limit;
     private String start;
+    private Long page;
 
     /**
      * Instantiates a new Builder from an existing ListDataProductDraftsOptions instance.
@@ -47,6 +49,7 @@ public class ListDataProductDraftsOptions extends GenericModel {
       this.version = listDataProductDraftsOptions.version;
       this.limit = listDataProductDraftsOptions.limit;
       this.start = listDataProductDraftsOptions.start;
+      this.page = listDataProductDraftsOptions.page;
     }
 
     /**
@@ -127,6 +130,17 @@ public class ListDataProductDraftsOptions extends GenericModel {
       this.start = start;
       return this;
     }
+
+    /**
+     * Set the page.
+     *
+     * @param page the page
+     * @return the ListDataProductDraftsOptions builder
+     */
+    public Builder page(long page) {
+      this.page = page;
+      return this;
+    }
   }
 
   protected ListDataProductDraftsOptions() { }
@@ -139,6 +153,7 @@ public class ListDataProductDraftsOptions extends GenericModel {
     version = builder.version;
     limit = builder.limit;
     start = builder.start;
+    page = builder.page;
   }
 
   /**
@@ -203,6 +218,17 @@ public class ListDataProductDraftsOptions extends GenericModel {
    */
   public String start() {
     return start;
+  }
+
+  /**
+   * Gets the page.
+   *
+   * Page number for pagination (1-based). If provided, fetches all data and returns the specified page.
+   *
+   * @return the page
+   */
+  public Long page() {
+    return page;
   }
 }
 

@@ -16,6 +16,7 @@ package com.ibm.cloud.dph_services.dph.v1.model;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.annotations.SerializedName;
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
@@ -51,8 +52,6 @@ public class DataProductDraftPrototype extends GenericModel {
   protected String name;
   protected String description;
   protected List<String> tags;
-  @SerializedName("use_cases")
-  protected List<UseCase> useCases;
   protected List<String> types;
   @SerializedName("contract_terms")
   protected List<ContractTerms> contractTerms;
@@ -69,8 +68,16 @@ public class DataProductDraftPrototype extends GenericModel {
   protected Date lastUpdatedAt;
   @SerializedName("created_date")
   protected Date createdDate;
+  @SerializedName("published_date")
+  protected Date publishedDate;
   @SerializedName("sub_container")
   protected ContainerIdentity subContainer;
+  @SerializedName("member_roles")
+  protected Map<String, Object> memberRoles;
+  @SerializedName("contract_test_status")
+  protected String contractTestStatus;
+  @SerializedName("contract_test_last_run_at")
+  protected Date contractTestLastRunAt;
   @SerializedName("is_restricted")
   protected Boolean isRestricted;
   protected AssetPrototype asset;
@@ -85,7 +92,6 @@ public class DataProductDraftPrototype extends GenericModel {
     private String name;
     private String description;
     private List<String> tags;
-    private List<UseCase> useCases;
     private List<String> types;
     private List<ContractTerms> contractTerms;
     private Domain domain;
@@ -96,7 +102,11 @@ public class DataProductDraftPrototype extends GenericModel {
     private AssetListAccessControl accessControl;
     private Date lastUpdatedAt;
     private Date createdDate;
+    private Date publishedDate;
     private ContainerIdentity subContainer;
+    private Map<String, Object> memberRoles;
+    private String contractTestStatus;
+    private Date contractTestLastRunAt;
     private Boolean isRestricted;
     private AssetPrototype asset;
 
@@ -112,7 +122,6 @@ public class DataProductDraftPrototype extends GenericModel {
       this.name = dataProductDraftPrototype.name;
       this.description = dataProductDraftPrototype.description;
       this.tags = dataProductDraftPrototype.tags;
-      this.useCases = dataProductDraftPrototype.useCases;
       this.types = dataProductDraftPrototype.types;
       this.contractTerms = dataProductDraftPrototype.contractTerms;
       this.domain = dataProductDraftPrototype.domain;
@@ -123,7 +132,11 @@ public class DataProductDraftPrototype extends GenericModel {
       this.accessControl = dataProductDraftPrototype.accessControl;
       this.lastUpdatedAt = dataProductDraftPrototype.lastUpdatedAt;
       this.createdDate = dataProductDraftPrototype.createdDate;
+      this.publishedDate = dataProductDraftPrototype.publishedDate;
       this.subContainer = dataProductDraftPrototype.subContainer;
+      this.memberRoles = dataProductDraftPrototype.memberRoles;
+      this.contractTestStatus = dataProductDraftPrototype.contractTestStatus;
+      this.contractTestLastRunAt = dataProductDraftPrototype.contractTestLastRunAt;
       this.isRestricted = dataProductDraftPrototype.isRestricted;
       this.asset = dataProductDraftPrototype.asset;
     }
@@ -137,9 +150,11 @@ public class DataProductDraftPrototype extends GenericModel {
     /**
      * Instantiates a new builder with required properties.
      *
+     * @param state the state
      * @param asset the asset
      */
-    public Builder(AssetPrototype asset) {
+    public Builder(String state, AssetPrototype asset) {
+      this.state = state;
       this.asset = asset;
     }
 
@@ -165,22 +180,6 @@ public class DataProductDraftPrototype extends GenericModel {
         this.tags = new ArrayList<String>();
       }
       this.tags.add(tags);
-      return this;
-    }
-
-    /**
-     * Adds a new element to useCases.
-     *
-     * @param useCases the new element to be added
-     * @return the DataProductDraftPrototype builder
-     */
-    public Builder addUseCases(UseCase useCases) {
-      com.ibm.cloud.sdk.core.util.Validator.notNull(useCases,
-        "useCases cannot be null");
-      if (this.useCases == null) {
-        this.useCases = new ArrayList<UseCase>();
-      }
-      this.useCases.add(useCases);
       return this;
     }
 
@@ -300,18 +299,6 @@ public class DataProductDraftPrototype extends GenericModel {
     }
 
     /**
-     * Set the useCases.
-     * Existing useCases will be replaced.
-     *
-     * @param useCases the useCases
-     * @return the DataProductDraftPrototype builder
-     */
-    public Builder useCases(List<UseCase> useCases) {
-      this.useCases = useCases;
-      return this;
-    }
-
-    /**
      * Set the types.
      * Existing types will be replaced.
      *
@@ -425,6 +412,17 @@ public class DataProductDraftPrototype extends GenericModel {
     }
 
     /**
+     * Set the publishedDate.
+     *
+     * @param publishedDate the publishedDate
+     * @return the DataProductDraftPrototype builder
+     */
+    public Builder publishedDate(Date publishedDate) {
+      this.publishedDate = publishedDate;
+      return this;
+    }
+
+    /**
      * Set the subContainer.
      *
      * @param subContainer the subContainer
@@ -432,6 +430,39 @@ public class DataProductDraftPrototype extends GenericModel {
      */
     public Builder subContainer(ContainerIdentity subContainer) {
       this.subContainer = subContainer;
+      return this;
+    }
+
+    /**
+     * Set the memberRoles.
+     *
+     * @param memberRoles the memberRoles
+     * @return the DataProductDraftPrototype builder
+     */
+    public Builder memberRoles(Map<String, Object> memberRoles) {
+      this.memberRoles = memberRoles;
+      return this;
+    }
+
+    /**
+     * Set the contractTestStatus.
+     *
+     * @param contractTestStatus the contractTestStatus
+     * @return the DataProductDraftPrototype builder
+     */
+    public Builder contractTestStatus(String contractTestStatus) {
+      this.contractTestStatus = contractTestStatus;
+      return this;
+    }
+
+    /**
+     * Set the contractTestLastRunAt.
+     *
+     * @param contractTestLastRunAt the contractTestLastRunAt
+     * @return the DataProductDraftPrototype builder
+     */
+    public Builder contractTestLastRunAt(Date contractTestLastRunAt) {
+      this.contractTestLastRunAt = contractTestLastRunAt;
       return this;
     }
 
@@ -461,6 +492,8 @@ public class DataProductDraftPrototype extends GenericModel {
   protected DataProductDraftPrototype() { }
 
   protected DataProductDraftPrototype(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.state,
+      "state cannot be null");
     com.ibm.cloud.sdk.core.util.Validator.notNull(builder.asset,
       "asset cannot be null");
     version = builder.version;
@@ -469,7 +502,6 @@ public class DataProductDraftPrototype extends GenericModel {
     name = builder.name;
     description = builder.description;
     tags = builder.tags;
-    useCases = builder.useCases;
     types = builder.types;
     contractTerms = builder.contractTerms;
     domain = builder.domain;
@@ -480,7 +512,11 @@ public class DataProductDraftPrototype extends GenericModel {
     accessControl = builder.accessControl;
     lastUpdatedAt = builder.lastUpdatedAt;
     createdDate = builder.createdDate;
+    publishedDate = builder.publishedDate;
     subContainer = builder.subContainer;
+    memberRoles = builder.memberRoles;
+    contractTestStatus = builder.contractTestStatus;
+    contractTestLastRunAt = builder.contractTestLastRunAt;
     isRestricted = builder.isRestricted;
     asset = builder.asset;
   }
@@ -532,8 +568,9 @@ public class DataProductDraftPrototype extends GenericModel {
    *
    * The name that refers to the new data product version. If this is a new data product, this value must be specified.
    * If this is a new version of an existing data product, the name will default to the name of the previous data
-   * product version. A name can contain letters, numbers, understores, dashes, spaces or periods. A name must contain
-   * at least one non-space character.
+   * product version. A name can contain international characters (letters, numbers, diacritics), spaces, currency
+   * symbols, Unicode punctuation (including en dash and em dash), and common ASCII special characters. A name must
+   * contain at least one non-space character.
    *
    * @return the name
    */
@@ -565,17 +602,6 @@ public class DataProductDraftPrototype extends GenericModel {
   }
 
   /**
-   * Gets the useCases.
-   *
-   * A list of use cases associated with the data product version.
-   *
-   * @return the useCases
-   */
-  public List<UseCase> useCases() {
-    return useCases;
-  }
-
-  /**
    * Gets the types.
    *
    * Types of parts on the data product.
@@ -600,9 +626,7 @@ public class DataProductDraftPrototype extends GenericModel {
   /**
    * Gets the domain.
    *
-   * Domain that the data product version belongs to. If this is the first version of a data product, this field is
-   * required. If this is a new version of an existing data product, the domain will default to the domain of the
-   * previous version of the data product.
+   * Domain information.
    *
    * @return the domain
    */
@@ -690,6 +714,17 @@ public class DataProductDraftPrototype extends GenericModel {
   }
 
   /**
+   * Gets the publishedDate.
+   *
+   * The time when this data product version was published.
+   *
+   * @return the publishedDate
+   */
+  public Date publishedDate() {
+    return publishedDate;
+  }
+
+  /**
    * Gets the subContainer.
    *
    * The identity schema for a IBM knowledge catalog container (catalog/project/space).
@@ -698,6 +733,39 @@ public class DataProductDraftPrototype extends GenericModel {
    */
   public ContainerIdentity subContainer() {
     return subContainer;
+  }
+
+  /**
+   * Gets the memberRoles.
+   *
+   * Collaborators of the data product.
+   *
+   * @return the memberRoles
+   */
+  public Map<String, Object> memberRoles() {
+    return memberRoles;
+  }
+
+  /**
+   * Gets the contractTestStatus.
+   *
+   * Status of the last contract test run.
+   *
+   * @return the contractTestStatus
+   */
+  public String contractTestStatus() {
+    return contractTestStatus;
+  }
+
+  /**
+   * Gets the contractTestLastRunAt.
+   *
+   * Timestamp of when the contract test was last run.
+   *
+   * @return the contractTestLastRunAt
+   */
+  public Date contractTestLastRunAt() {
+    return contractTestLastRunAt;
   }
 
   /**

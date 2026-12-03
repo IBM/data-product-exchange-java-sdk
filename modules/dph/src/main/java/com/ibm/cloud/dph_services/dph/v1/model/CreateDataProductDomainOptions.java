@@ -14,6 +14,7 @@
 package com.ibm.cloud.dph_services.dph.v1.model;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
@@ -30,6 +31,8 @@ public class CreateDataProductDomainOptions extends GenericModel {
   protected String description;
   protected String id;
   protected String createdBy;
+  protected Date lastUpdatedAt;
+  protected String lastUpdatedBy;
   protected MemberRolesSchema memberRoles;
   protected PropertiesSchema xProperties;
   protected List<InitializeSubDomain> subDomains;
@@ -47,6 +50,8 @@ public class CreateDataProductDomainOptions extends GenericModel {
     private String description;
     private String id;
     private String createdBy;
+    private Date lastUpdatedAt;
+    private String lastUpdatedBy;
     private MemberRolesSchema memberRoles;
     private PropertiesSchema xProperties;
     private List<InitializeSubDomain> subDomains;
@@ -66,6 +71,8 @@ public class CreateDataProductDomainOptions extends GenericModel {
       this.description = createDataProductDomainOptions.description;
       this.id = createDataProductDomainOptions.id;
       this.createdBy = createDataProductDomainOptions.createdBy;
+      this.lastUpdatedAt = createDataProductDomainOptions.lastUpdatedAt;
+      this.lastUpdatedBy = createDataProductDomainOptions.lastUpdatedBy;
       this.memberRoles = createDataProductDomainOptions.memberRoles;
       this.xProperties = createDataProductDomainOptions.xProperties;
       this.subDomains = createDataProductDomainOptions.subDomains;
@@ -208,6 +215,28 @@ public class CreateDataProductDomainOptions extends GenericModel {
     }
 
     /**
+     * Set the lastUpdatedAt.
+     *
+     * @param lastUpdatedAt the lastUpdatedAt
+     * @return the CreateDataProductDomainOptions builder
+     */
+    public Builder lastUpdatedAt(Date lastUpdatedAt) {
+      this.lastUpdatedAt = lastUpdatedAt;
+      return this;
+    }
+
+    /**
+     * Set the lastUpdatedBy.
+     *
+     * @param lastUpdatedBy the lastUpdatedBy
+     * @return the CreateDataProductDomainOptions builder
+     */
+    public Builder lastUpdatedBy(String lastUpdatedBy) {
+      this.lastUpdatedBy = lastUpdatedBy;
+      return this;
+    }
+
+    /**
      * Set the memberRoles.
      *
      * @param memberRoles the memberRoles
@@ -277,6 +306,8 @@ public class CreateDataProductDomainOptions extends GenericModel {
       this.description = dataProductDomain.description();
       this.id = dataProductDomain.id();
       this.createdBy = dataProductDomain.createdBy();
+      this.lastUpdatedAt = dataProductDomain.lastUpdatedAt();
+      this.lastUpdatedBy = dataProductDomain.lastUpdatedBy();
       this.memberRoles = dataProductDomain.memberRoles();
       this.xProperties = dataProductDomain.xProperties();
       this.subDomains = dataProductDomain.subDomains();
@@ -297,6 +328,8 @@ public class CreateDataProductDomainOptions extends GenericModel {
     description = builder.description;
     id = builder.id;
     createdBy = builder.createdBy;
+    lastUpdatedAt = builder.lastUpdatedAt;
+    lastUpdatedBy = builder.lastUpdatedBy;
     memberRoles = builder.memberRoles;
     xProperties = builder.xProperties;
     subDomains = builder.subDomains;
@@ -388,6 +421,28 @@ public class CreateDataProductDomainOptions extends GenericModel {
    */
   public String createdBy() {
     return createdBy;
+  }
+
+  /**
+   * Gets the lastUpdatedAt.
+   *
+   * Timestamp of the last update to the data product domain.
+   *
+   * @return the lastUpdatedAt
+   */
+  public Date lastUpdatedAt() {
+    return lastUpdatedAt;
+  }
+
+  /**
+   * Gets the lastUpdatedBy.
+   *
+   * The identifier of the user who last updated the data product domain.
+   *
+   * @return the lastUpdatedBy
+   */
+  public String lastUpdatedBy() {
+    return lastUpdatedBy;
   }
 
   /**

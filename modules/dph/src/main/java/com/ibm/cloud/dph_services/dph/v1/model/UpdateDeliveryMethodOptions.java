@@ -174,11 +174,23 @@ public class UpdateDeliveryMethodOptions extends GenericModel {
    * Gets the jsonPatchOperation.
    *
    * JSON array of patch operations as defined in RFC 6902. Supported operations: add, remove, replace.
-   * &lt;br/&gt;&lt;br/&gt;Common paths: &lt;br/&gt;&lt;br/&gt; - /description &lt;br/&gt;- /status &lt;br/&gt;-
-   * /localized_name &lt;br/&gt;- /localized_description &lt;br/&gt;- /output_format &lt;br/&gt;- /consumer_input
-   * &lt;br/&gt; - /supported_asset_types &lt;br/&gt;- /is_restricted &lt;br/&gt;- /supports_redelivery &lt;br/&gt;-
-   * /supports_add_to_project &lt;br/&gt;- /supports_column_selection &lt;br/&gt;- /supported_data_sources &lt;br/&gt;-
-   * /producer_input &lt;br/&gt;- /auto_mark_delivered [this is only supported for 'external' delivery method].
+   *
+   * Common paths:
+   *
+   * - /description
+   * - /status
+   * - /localized_name
+   * - /localized_description
+   * - /output_format
+   * - /consumer_input
+   * - /supported_asset_types
+   * - /is_restricted
+   * - /supports_redelivery
+   * - /supports_add_to_project
+   * - /supports_column_selection
+   * - /supported_data_sources
+   * - /producer_input
+   * - /auto_mark_delivered [this is only supported for 'external' delivery method].
    *
    * @return the jsonPatchOperation
    */

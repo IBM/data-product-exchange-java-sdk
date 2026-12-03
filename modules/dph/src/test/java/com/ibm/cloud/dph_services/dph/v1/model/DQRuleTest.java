@@ -13,6 +13,8 @@
 
 package com.ibm.cloud.dph_services.dph.v1.model;
 
+import com.ibm.cloud.dph_services.dph.v1.model.DQJob;
+import com.ibm.cloud.dph_services.dph.v1.model.DQJobRun;
 import com.ibm.cloud.dph_services.dph.v1.model.DQRule;
 import com.ibm.cloud.dph_services.dph.v1.utils.TestUtilities;
 import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
@@ -31,8 +33,41 @@ public class DQRuleTest {
 
   @Test
   public void testDQRule() throws Throwable {
-    DQRule dqRuleModel = new DQRule();
-    assertNull(dqRuleModel.getId());
-    assertNull(dqRuleModel.getName());
+    DQJobRun dqJobRunModel = new DQJobRun.Builder()
+      .id("run-67890")
+      .state("completed")
+      .build();
+    assertEquals(dqJobRunModel.id(), "run-67890");
+    assertEquals(dqJobRunModel.state(), "completed");
+
+    DQJob dqJobModel = new DQJob.Builder()
+      .id("job-12345")
+      .run(dqJobRunModel)
+      .build();
+    assertEquals(dqJobModel.id(), "job-12345");
+    assertEquals(dqJobModel.run(), dqJobRunModel);
+
+    DQRule dqRuleModel = new DQRule.Builder()
+      .id("9e1c1ecb-5122-4dab-95ff-cf8c7f45261a")
+      .name("test sql id 2")
+      .job(dqJobModel)
+      .build();
+    assertEquals(dqRuleModel.id(), "9e1c1ecb-5122-4dab-95ff-cf8c7f45261a");
+    assertEquals(dqRuleModel.name(), "test sql id 2");
+    assertEquals(dqRuleModel.job(), dqJobModel);
+
+    String json = TestUtilities.serialize(dqRuleModel);
+
+    DQRule dqRuleModelNew = TestUtilities.deserialize(json, DQRule.class);
+    assertTrue(dqRuleModelNew instanceof DQRule);
+    assertEquals(dqRuleModelNew.id(), "9e1c1ecb-5122-4dab-95ff-cf8c7f45261a");
+    assertEquals(dqRuleModelNew.name(), "test sql id 2");
+    assertEquals(dqRuleModelNew.job().toString(), dqJobModel.toString());
   }
+
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDQRuleError() throws Throwable {
+    new DQRule.Builder().build();
+  }
+
 }

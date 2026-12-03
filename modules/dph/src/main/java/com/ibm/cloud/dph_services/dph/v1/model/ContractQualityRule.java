@@ -64,7 +64,7 @@ public class ContractQualityRule extends GenericModel {
   protected String name;
   protected String unit;
   protected String query;
-  protected Map<String, Object> arguments;
+  protected Map<String, String> arguments;
   @SerializedName("authoritative_definitions")
   protected List<ContractAuthoritativeDefinition> authoritativeDefinitions;
 
@@ -100,7 +100,7 @@ public class ContractQualityRule extends GenericModel {
     private String name;
     private String unit;
     private String query;
-    private Map<String, Object> arguments;
+    private Map<String, String> arguments;
     private List<ContractAuthoritativeDefinition> authoritativeDefinitions;
 
     /**
@@ -580,7 +580,7 @@ public class ContractQualityRule extends GenericModel {
      * @param arguments the arguments
      * @return the ContractQualityRule builder
      */
-    public Builder arguments(Map<String, Object> arguments) {
+    public Builder arguments(Map<String, String> arguments) {
       this.arguments = arguments;
       return this;
     }
@@ -956,11 +956,12 @@ public class ContractQualityRule extends GenericModel {
   /**
    * Gets the arguments.
    *
-   * Additional arguments for the metric (when type='library'). A dictionary/map of key-value pairs.
+   * Additional arguments for a quality rule metric (used when type is 'library'). A map of string keys to string
+   * values.
    *
    * @return the arguments
    */
-  public Map<String, Object> arguments() {
+  public Map<String, String> arguments() {
     return arguments;
   }
 

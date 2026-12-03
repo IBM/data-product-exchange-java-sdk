@@ -31,7 +31,21 @@ public class DQConnectionTest {
 
   @Test
   public void testDQConnection() throws Throwable {
-    DQConnection dqConnectionModel = new DQConnection();
-    assertNull(dqConnectionModel.getId());
+    DQConnection dqConnectionModel = new DQConnection.Builder()
+      .id("e4f6f8d8-7d38-43a5-b5e2-93edf7e65ac9")
+      .build();
+    assertEquals(dqConnectionModel.id(), "e4f6f8d8-7d38-43a5-b5e2-93edf7e65ac9");
+
+    String json = TestUtilities.serialize(dqConnectionModel);
+
+    DQConnection dqConnectionModelNew = TestUtilities.deserialize(json, DQConnection.class);
+    assertTrue(dqConnectionModelNew instanceof DQConnection);
+    assertEquals(dqConnectionModelNew.id(), "e4f6f8d8-7d38-43a5-b5e2-93edf7e65ac9");
   }
+
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDQConnectionError() throws Throwable {
+    new DQConnection.Builder().build();
+  }
+
 }

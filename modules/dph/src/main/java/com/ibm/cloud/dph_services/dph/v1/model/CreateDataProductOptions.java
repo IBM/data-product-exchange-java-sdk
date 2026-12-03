@@ -26,6 +26,10 @@ public class CreateDataProductOptions extends GenericModel {
   protected List<DataProductDraftPrototype> drafts;
   protected Long limit;
   protected String start;
+  protected String name;
+  protected String domain;
+  protected String publishedBy;
+  protected String description;
 
   /**
    * Builder.
@@ -34,6 +38,10 @@ public class CreateDataProductOptions extends GenericModel {
     private List<DataProductDraftPrototype> drafts;
     private Long limit;
     private String start;
+    private String name;
+    private String domain;
+    private String publishedBy;
+    private String description;
 
     /**
      * Instantiates a new Builder from an existing CreateDataProductOptions instance.
@@ -44,6 +52,10 @@ public class CreateDataProductOptions extends GenericModel {
       this.drafts = createDataProductOptions.drafts;
       this.limit = createDataProductOptions.limit;
       this.start = createDataProductOptions.start;
+      this.name = createDataProductOptions.name;
+      this.domain = createDataProductOptions.domain;
+      this.publishedBy = createDataProductOptions.publishedBy;
+      this.description = createDataProductOptions.description;
     }
 
     /**
@@ -119,6 +131,50 @@ public class CreateDataProductOptions extends GenericModel {
       this.start = start;
       return this;
     }
+
+    /**
+     * Set the name.
+     *
+     * @param name the name
+     * @return the CreateDataProductOptions builder
+     */
+    public Builder name(String name) {
+      this.name = name;
+      return this;
+    }
+
+    /**
+     * Set the domain.
+     *
+     * @param domain the domain
+     * @return the CreateDataProductOptions builder
+     */
+    public Builder domain(String domain) {
+      this.domain = domain;
+      return this;
+    }
+
+    /**
+     * Set the publishedBy.
+     *
+     * @param publishedBy the publishedBy
+     * @return the CreateDataProductOptions builder
+     */
+    public Builder publishedBy(String publishedBy) {
+      this.publishedBy = publishedBy;
+      return this;
+    }
+
+    /**
+     * Set the description.
+     *
+     * @param description the description
+     * @return the CreateDataProductOptions builder
+     */
+    public Builder description(String description) {
+      this.description = description;
+      return this;
+    }
   }
 
   protected CreateDataProductOptions() { }
@@ -129,6 +185,10 @@ public class CreateDataProductOptions extends GenericModel {
     drafts = builder.drafts;
     limit = builder.limit;
     start = builder.start;
+    name = builder.name;
+    domain = builder.domain;
+    publishedBy = builder.publishedBy;
+    description = builder.description;
   }
 
   /**
@@ -171,6 +231,50 @@ public class CreateDataProductOptions extends GenericModel {
    */
   public String start() {
     return start;
+  }
+
+  /**
+   * Gets the name.
+   *
+   * Filter by data product name.
+   *
+   * @return the name
+   */
+  public String name() {
+    return name;
+  }
+
+  /**
+   * Gets the domain.
+   *
+   * Filter by domain name.
+   *
+   * @return the domain
+   */
+  public String domain() {
+    return domain;
+  }
+
+  /**
+   * Gets the publishedBy.
+   *
+   * Filter by publisher name.
+   *
+   * @return the publishedBy
+   */
+  public String publishedBy() {
+    return publishedBy;
+  }
+
+  /**
+   * Gets the description.
+   *
+   * Filter by description.
+   *
+   * @return the description
+   */
+  public String description() {
+    return description;
   }
 }
 

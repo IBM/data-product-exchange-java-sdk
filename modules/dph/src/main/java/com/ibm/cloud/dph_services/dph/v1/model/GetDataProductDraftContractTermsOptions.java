@@ -27,6 +27,8 @@ public class GetDataProductDraftContractTermsOptions extends GenericModel {
   protected Boolean includeContractDocuments;
   protected Boolean autopopulateServerInformation;
   protected String serverId;
+  protected Boolean triggerDqMigration;
+  protected Boolean autopopulateSchemaInformation;
 
   /**
    * Builder.
@@ -39,6 +41,8 @@ public class GetDataProductDraftContractTermsOptions extends GenericModel {
     private Boolean includeContractDocuments;
     private Boolean autopopulateServerInformation;
     private String serverId;
+    private Boolean triggerDqMigration;
+    private Boolean autopopulateSchemaInformation;
 
     /**
      * Instantiates a new Builder from an existing GetDataProductDraftContractTermsOptions instance.
@@ -53,6 +57,8 @@ public class GetDataProductDraftContractTermsOptions extends GenericModel {
       this.includeContractDocuments = getDataProductDraftContractTermsOptions.includeContractDocuments;
       this.autopopulateServerInformation = getDataProductDraftContractTermsOptions.autopopulateServerInformation;
       this.serverId = getDataProductDraftContractTermsOptions.serverId;
+      this.triggerDqMigration = getDataProductDraftContractTermsOptions.triggerDqMigration;
+      this.autopopulateSchemaInformation = getDataProductDraftContractTermsOptions.autopopulateSchemaInformation;
     }
 
     /**
@@ -159,6 +165,28 @@ public class GetDataProductDraftContractTermsOptions extends GenericModel {
       this.serverId = serverId;
       return this;
     }
+
+    /**
+     * Set the triggerDqMigration.
+     *
+     * @param triggerDqMigration the triggerDqMigration
+     * @return the GetDataProductDraftContractTermsOptions builder
+     */
+    public Builder triggerDqMigration(Boolean triggerDqMigration) {
+      this.triggerDqMigration = triggerDqMigration;
+      return this;
+    }
+
+    /**
+     * Set the autopopulateSchemaInformation.
+     *
+     * @param autopopulateSchemaInformation the autopopulateSchemaInformation
+     * @return the GetDataProductDraftContractTermsOptions builder
+     */
+    public Builder autopopulateSchemaInformation(Boolean autopopulateSchemaInformation) {
+      this.autopopulateSchemaInformation = autopopulateSchemaInformation;
+      return this;
+    }
   }
 
   protected GetDataProductDraftContractTermsOptions() { }
@@ -177,6 +205,8 @@ public class GetDataProductDraftContractTermsOptions extends GenericModel {
     includeContractDocuments = builder.includeContractDocuments;
     autopopulateServerInformation = builder.autopopulateServerInformation;
     serverId = builder.serverId;
+    triggerDqMigration = builder.triggerDqMigration;
+    autopopulateSchemaInformation = builder.autopopulateSchemaInformation;
   }
 
   /**
@@ -264,6 +294,29 @@ public class GetDataProductDraftContractTermsOptions extends GenericModel {
    */
   public String serverId() {
     return serverId;
+  }
+
+  /**
+   * Gets the triggerDqMigration.
+   *
+   * Set to true to trigger automatic DQ service migration for this contract terms asset. Default is false.
+   *
+   * @return the triggerDqMigration
+   */
+  public Boolean triggerDqMigration() {
+    return triggerDqMigration;
+  }
+
+  /**
+   * Gets the autopopulateSchemaInformation.
+   *
+   * When true (default), automatically detects missing schema or server information in the contract terms asset and
+   * back-fills it from the associated draft. Set to false to skip this step.
+   *
+   * @return the autopopulateSchemaInformation
+   */
+  public Boolean autopopulateSchemaInformation() {
+    return autopopulateSchemaInformation;
   }
 }
 

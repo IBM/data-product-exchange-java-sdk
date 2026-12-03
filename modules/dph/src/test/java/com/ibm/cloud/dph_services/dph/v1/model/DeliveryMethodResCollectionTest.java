@@ -14,6 +14,7 @@
 package com.ibm.cloud.dph_services.dph.v1.model;
 
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodConfig;
+import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodConfigItem;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodRes;
 import com.ibm.cloud.dph_services.dph.v1.model.DeliveryMethodResCollection;
 import com.ibm.cloud.dph_services.dph.v1.model.FirstPage;

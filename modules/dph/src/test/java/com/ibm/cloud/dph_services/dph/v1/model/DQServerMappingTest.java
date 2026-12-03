@@ -32,8 +32,29 @@ public class DQServerMappingTest {
 
   @Test
   public void testDQServerMapping() throws Throwable {
-    DQServerMapping dqServerMappingModel = new DQServerMapping();
-    assertNull(dqServerMappingModel.getServer());
-    assertNull(dqServerMappingModel.getConnection());
+    DQConnection dqConnectionModel = new DQConnection.Builder()
+      .id("e4f6f8d8-7d38-43a5-b5e2-93edf7e65ac9")
+      .build();
+    assertEquals(dqConnectionModel.id(), "e4f6f8d8-7d38-43a5-b5e2-93edf7e65ac9");
+
+    DQServerMapping dqServerMappingModel = new DQServerMapping.Builder()
+      .server("snowflake_1")
+      .connection(dqConnectionModel)
+      .build();
+    assertEquals(dqServerMappingModel.server(), "snowflake_1");
+    assertEquals(dqServerMappingModel.connection(), dqConnectionModel);
+
+    String json = TestUtilities.serialize(dqServerMappingModel);
+
+    DQServerMapping dqServerMappingModelNew = TestUtilities.deserialize(json, DQServerMapping.class);
+    assertTrue(dqServerMappingModelNew instanceof DQServerMapping);
+    assertEquals(dqServerMappingModelNew.server(), "snowflake_1");
+    assertEquals(dqServerMappingModelNew.connection().toString(), dqConnectionModel.toString());
   }
+
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDQServerMappingError() throws Throwable {
+    new DQServerMapping.Builder().build();
+  }
+
 }

@@ -16,6 +16,7 @@ package com.ibm.cloud.dph_services.dph.v1.model;
 import com.ibm.cloud.dph_services.dph.v1.model.ContainerReference;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductDraftVersionRelease;
 import com.ibm.cloud.dph_services.dph.v1.model.DataProductSummary;
+import com.ibm.cloud.dph_services.dph.v1.model.Domain;
 import com.ibm.cloud.dph_services.dph.v1.utils.TestUtilities;
 import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
 import java.io.InputStream;
@@ -38,5 +39,12 @@ public class DataProductSummaryTest {
     assertNull(dataProductSummaryModel.getRelease());
     assertNull(dataProductSummaryModel.getContainer());
     assertNull(dataProductSummaryModel.getName());
+    assertNull(dataProductSummaryModel.getDescription());
+    assertNull(dataProductSummaryModel.getState());
+    assertNull(dataProductSummaryModel.getVersion());
+    assertNull(dataProductSummaryModel.getDomain());
+    assertNull(dataProductSummaryModel.getPublishedByUserIamId());
+    assertNull(dataProductSummaryModel.getPublishedAt());
+    assertNull(dataProductSummaryModel.isIsRestricted());
   }
 }

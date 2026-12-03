@@ -43,20 +43,22 @@ public class CreateDataContractTestRunOptionsTest {
       .dataProductId("testString")
       .projectId("f29c42eb-7100-4b7a-8257-c196dbcca1cd")
       .catalogId("d29c42eb-7100-4b7a-8257-c196dbcca1cd")
-      .contractName("My Data Contract")
-      .contractYaml("testString")
       .assetIds(java.util.Arrays.asList("testString"))
       .serverMapping(java.util.Arrays.asList(serverMappingModel))
+      .contractYaml("testString")
       .dataContractId("58be8340-2844-47ab-9528-c6d0cb235354")
+      .contractTermsId("2b0bf220-079c-41ee-be56-0242ac120002@2b0bf220-079c-41ee-be56-0242ac120002")
+      .draftId("2b0bf220-079c-41ee-be56-0242ac120002@2b0bf220-079c-41ee-be56-0242ac120002")
       .build();
     assertEquals(createDataContractTestRunOptionsModel.dataProductId(), "testString");
     assertEquals(createDataContractTestRunOptionsModel.projectId(), "f29c42eb-7100-4b7a-8257-c196dbcca1cd");
     assertEquals(createDataContractTestRunOptionsModel.catalogId(), "d29c42eb-7100-4b7a-8257-c196dbcca1cd");
-    assertEquals(createDataContractTestRunOptionsModel.contractName(), "My Data Contract");
-    assertEquals(createDataContractTestRunOptionsModel.contractYaml(), "testString");
     assertEquals(createDataContractTestRunOptionsModel.assetIds(), java.util.Arrays.asList("testString"));
     assertEquals(createDataContractTestRunOptionsModel.serverMapping(), java.util.Arrays.asList(serverMappingModel));
+    assertEquals(createDataContractTestRunOptionsModel.contractYaml(), "testString");
     assertEquals(createDataContractTestRunOptionsModel.dataContractId(), "58be8340-2844-47ab-9528-c6d0cb235354");
+    assertEquals(createDataContractTestRunOptionsModel.contractTermsId(), "2b0bf220-079c-41ee-be56-0242ac120002@2b0bf220-079c-41ee-be56-0242ac120002");
+    assertEquals(createDataContractTestRunOptionsModel.draftId(), "2b0bf220-079c-41ee-be56-0242ac120002@2b0bf220-079c-41ee-be56-0242ac120002");
   }
 
   @Test(expectedExceptions = IllegalArgumentException.class)

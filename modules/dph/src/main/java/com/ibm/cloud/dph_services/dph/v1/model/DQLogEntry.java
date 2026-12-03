@@ -40,7 +40,105 @@ public class DQLogEntry extends GenericModel {
   protected String message;
   protected Date timestamp;
 
+  /**
+   * Builder.
+   */
+  public static class Builder {
+    private String level;
+    private String message;
+    private Date timestamp;
+
+    /**
+     * Instantiates a new Builder from an existing DQLogEntry instance.
+     *
+     * @param dqLogEntry the instance to initialize the Builder with
+     */
+    private Builder(DQLogEntry dqLogEntry) {
+      this.level = dqLogEntry.level;
+      this.message = dqLogEntry.message;
+      this.timestamp = dqLogEntry.timestamp;
+    }
+
+    /**
+     * Instantiates a new builder.
+     */
+    public Builder() {
+    }
+
+    /**
+     * Instantiates a new builder with required properties.
+     *
+     * @param level the level
+     * @param message the message
+     */
+    public Builder(String level, String message) {
+      this.level = level;
+      this.message = message;
+    }
+
+    /**
+     * Builds a DQLogEntry.
+     *
+     * @return the new DQLogEntry instance
+     */
+    public DQLogEntry build() {
+      return new DQLogEntry(this);
+    }
+
+    /**
+     * Set the level.
+     *
+     * @param level the level
+     * @return the DQLogEntry builder
+     */
+    public Builder level(String level) {
+      this.level = level;
+      return this;
+    }
+
+    /**
+     * Set the message.
+     *
+     * @param message the message
+     * @return the DQLogEntry builder
+     */
+    public Builder message(String message) {
+      this.message = message;
+      return this;
+    }
+
+    /**
+     * Set the timestamp.
+     *
+     * @param timestamp the timestamp
+     * @return the DQLogEntry builder
+     */
+    public Builder timestamp(Date timestamp) {
+      this.timestamp = timestamp;
+      return this;
+    }
+  }
+
   protected DQLogEntry() { }
+
+  protected DQLogEntry(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.level,
+      "level cannot be null");
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.message,
+      "message cannot be null");
+    level = builder.level;
+    message = builder.message;
+    timestamp = builder.timestamp;
+  }
+
+  /**
+   * New builder.
+   *
+   * @return a DQLogEntry builder
+   */
+  public Builder newBuilder() {
+    return new Builder(this);
+  }
 
   /**
    * Gets the level.
@@ -49,7 +147,7 @@ public class DQLogEntry extends GenericModel {
    *
    * @return the level
    */
-  public String getLevel() {
+  public String level() {
     return level;
   }
 
@@ -60,7 +158,7 @@ public class DQLogEntry extends GenericModel {
    *
    * @return the message
    */
-  public String getMessage() {
+  public String message() {
     return message;
   }
 
@@ -71,7 +169,7 @@ public class DQLogEntry extends GenericModel {
    *
    * @return the timestamp
    */
-  public Date getTimestamp() {
+  public Date timestamp() {
     return timestamp;
   }
 }

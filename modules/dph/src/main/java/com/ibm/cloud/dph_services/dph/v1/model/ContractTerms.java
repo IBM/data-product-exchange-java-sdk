@@ -39,9 +39,11 @@ public class ContractTerms extends GenericModel {
   @SerializedName("custom_properties")
   protected List<ContractTemplateCustomProperty> customProperties;
   @SerializedName("contract_test")
-  protected ContractTest contractTest;
+  protected List<DataContractDQTestResult> contractTest;
   protected List<ContractServer> servers;
   protected List<ContractSchema> schema;
+  @SerializedName("data_contract_id")
+  protected String dataContractId;
 
   /**
    * Builder.
@@ -59,9 +61,10 @@ public class ContractTerms extends GenericModel {
     private ContractTemplateSLA sla;
     private List<ContractTemplateSupportAndCommunication> support;
     private List<ContractTemplateCustomProperty> customProperties;
-    private ContractTest contractTest;
+    private List<DataContractDQTestResult> contractTest;
     private List<ContractServer> servers;
     private List<ContractSchema> schema;
+    private String dataContractId;
 
     /**
      * Instantiates a new Builder from an existing ContractTerms instance.
@@ -84,6 +87,7 @@ public class ContractTerms extends GenericModel {
       this.contractTest = contractTerms.contractTest;
       this.servers = contractTerms.servers;
       this.schema = contractTerms.schema;
+      this.dataContractId = contractTerms.dataContractId;
     }
 
     /**
@@ -162,6 +166,22 @@ public class ContractTerms extends GenericModel {
         this.customProperties = new ArrayList<ContractTemplateCustomProperty>();
       }
       this.customProperties.add(customProperties);
+      return this;
+    }
+
+    /**
+     * Adds a new element to contractTest.
+     *
+     * @param contractTest the new element to be added
+     * @return the ContractTerms builder
+     */
+    public Builder addContractTest(DataContractDQTestResult contractTest) {
+      com.ibm.cloud.sdk.core.util.Validator.notNull(contractTest,
+        "contractTest cannot be null");
+      if (this.contractTest == null) {
+        this.contractTest = new ArrayList<DataContractDQTestResult>();
+      }
+      this.contractTest.add(contractTest);
       return this;
     }
 
@@ -335,11 +355,12 @@ public class ContractTerms extends GenericModel {
 
     /**
      * Set the contractTest.
+     * Existing contractTest will be replaced.
      *
      * @param contractTest the contractTest
      * @return the ContractTerms builder
      */
-    public Builder contractTest(ContractTest contractTest) {
+    public Builder contractTest(List<DataContractDQTestResult> contractTest) {
       this.contractTest = contractTest;
       return this;
     }
@@ -367,6 +388,17 @@ public class ContractTerms extends GenericModel {
       this.schema = schema;
       return this;
     }
+
+    /**
+     * Set the dataContractId.
+     *
+     * @param dataContractId the dataContractId
+     * @return the ContractTerms builder
+     */
+    public Builder dataContractId(String dataContractId) {
+      this.dataContractId = dataContractId;
+      return this;
+    }
   }
 
   protected ContractTerms() { }
@@ -387,6 +419,7 @@ public class ContractTerms extends GenericModel {
     contractTest = builder.contractTest;
     servers = builder.servers;
     schema = builder.schema;
+    dataContractId = builder.dataContractId;
   }
 
   /**
@@ -533,11 +566,11 @@ public class ContractTerms extends GenericModel {
   /**
    * Gets the contractTest.
    *
-   * Contains the contract test status and related metadata.
+   * Test result and metadata for this contract.
    *
    * @return the contractTest
    */
-  public ContractTest contractTest() {
+  public List<DataContractDQTestResult> contractTest() {
     return contractTest;
   }
 
@@ -561,6 +594,17 @@ public class ContractTerms extends GenericModel {
    */
   public List<ContractSchema> schema() {
     return schema;
+  }
+
+  /**
+   * Gets the dataContractId.
+   *
+   * The contract ID for Contract asset created in Data Quality API.
+   *
+   * @return the dataContractId
+   */
+  public String dataContractId() {
+    return dataContractId;
   }
 }
 

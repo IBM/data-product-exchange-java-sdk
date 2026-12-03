@@ -26,11 +26,12 @@ public class CreateDataContractTestRunOptions extends GenericModel {
   protected String dataProductId;
   protected String projectId;
   protected String catalogId;
-  protected String contractName;
-  protected String contractYaml;
   protected List<String> assetIds;
   protected List<ServerMapping> serverMapping;
+  protected String contractYaml;
   protected String dataContractId;
+  protected String contractTermsId;
+  protected String draftId;
 
   /**
    * Builder.
@@ -39,11 +40,12 @@ public class CreateDataContractTestRunOptions extends GenericModel {
     private String dataProductId;
     private String projectId;
     private String catalogId;
-    private String contractName;
-    private String contractYaml;
     private List<String> assetIds;
     private List<ServerMapping> serverMapping;
+    private String contractYaml;
     private String dataContractId;
+    private String contractTermsId;
+    private String draftId;
 
     /**
      * Instantiates a new Builder from an existing CreateDataContractTestRunOptions instance.
@@ -54,11 +56,12 @@ public class CreateDataContractTestRunOptions extends GenericModel {
       this.dataProductId = createDataContractTestRunOptions.dataProductId;
       this.projectId = createDataContractTestRunOptions.projectId;
       this.catalogId = createDataContractTestRunOptions.catalogId;
-      this.contractName = createDataContractTestRunOptions.contractName;
-      this.contractYaml = createDataContractTestRunOptions.contractYaml;
       this.assetIds = createDataContractTestRunOptions.assetIds;
       this.serverMapping = createDataContractTestRunOptions.serverMapping;
+      this.contractYaml = createDataContractTestRunOptions.contractYaml;
       this.dataContractId = createDataContractTestRunOptions.dataContractId;
+      this.contractTermsId = createDataContractTestRunOptions.contractTermsId;
+      this.draftId = createDataContractTestRunOptions.draftId;
     }
 
     /**
@@ -73,15 +76,11 @@ public class CreateDataContractTestRunOptions extends GenericModel {
      * @param dataProductId the dataProductId
      * @param projectId the projectId
      * @param catalogId the catalogId
-     * @param contractName the contractName
-     * @param contractYaml the contractYaml
      */
-    public Builder(String dataProductId, String projectId, String catalogId, String contractName, String contractYaml) {
+    public Builder(String dataProductId, String projectId, String catalogId) {
       this.dataProductId = dataProductId;
       this.projectId = projectId;
       this.catalogId = catalogId;
-      this.contractName = contractName;
-      this.contractYaml = contractYaml;
     }
 
     /**
@@ -159,28 +158,6 @@ public class CreateDataContractTestRunOptions extends GenericModel {
     }
 
     /**
-     * Set the contractName.
-     *
-     * @param contractName the contractName
-     * @return the CreateDataContractTestRunOptions builder
-     */
-    public Builder contractName(String contractName) {
-      this.contractName = contractName;
-      return this;
-    }
-
-    /**
-     * Set the contractYaml.
-     *
-     * @param contractYaml the contractYaml
-     * @return the CreateDataContractTestRunOptions builder
-     */
-    public Builder contractYaml(String contractYaml) {
-      this.contractYaml = contractYaml;
-      return this;
-    }
-
-    /**
      * Set the assetIds.
      * Existing assetIds will be replaced.
      *
@@ -205,6 +182,17 @@ public class CreateDataContractTestRunOptions extends GenericModel {
     }
 
     /**
+     * Set the contractYaml.
+     *
+     * @param contractYaml the contractYaml
+     * @return the CreateDataContractTestRunOptions builder
+     */
+    public Builder contractYaml(String contractYaml) {
+      this.contractYaml = contractYaml;
+      return this;
+    }
+
+    /**
      * Set the dataContractId.
      *
      * @param dataContractId the dataContractId
@@ -212,6 +200,28 @@ public class CreateDataContractTestRunOptions extends GenericModel {
      */
     public Builder dataContractId(String dataContractId) {
       this.dataContractId = dataContractId;
+      return this;
+    }
+
+    /**
+     * Set the contractTermsId.
+     *
+     * @param contractTermsId the contractTermsId
+     * @return the CreateDataContractTestRunOptions builder
+     */
+    public Builder contractTermsId(String contractTermsId) {
+      this.contractTermsId = contractTermsId;
+      return this;
+    }
+
+    /**
+     * Set the draftId.
+     *
+     * @param draftId the draftId
+     * @return the CreateDataContractTestRunOptions builder
+     */
+    public Builder draftId(String draftId) {
+      this.draftId = draftId;
       return this;
     }
   }
@@ -225,18 +235,15 @@ public class CreateDataContractTestRunOptions extends GenericModel {
       "projectId cannot be null");
     com.ibm.cloud.sdk.core.util.Validator.notNull(builder.catalogId,
       "catalogId cannot be null");
-    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.contractName,
-      "contractName cannot be null");
-    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.contractYaml,
-      "contractYaml cannot be null");
     dataProductId = builder.dataProductId;
     projectId = builder.projectId;
     catalogId = builder.catalogId;
-    contractName = builder.contractName;
-    contractYaml = builder.contractYaml;
     assetIds = builder.assetIds;
     serverMapping = builder.serverMapping;
+    contractYaml = builder.contractYaml;
     dataContractId = builder.dataContractId;
+    contractTermsId = builder.contractTermsId;
+    draftId = builder.draftId;
   }
 
   /**
@@ -282,28 +289,6 @@ public class CreateDataContractTestRunOptions extends GenericModel {
   }
 
   /**
-   * Gets the contractName.
-   *
-   * Name of the data product contract.
-   *
-   * @return the contractName
-   */
-  public String contractName() {
-    return contractName;
-  }
-
-  /**
-   * Gets the contractYaml.
-   *
-   * The contract content as YAML, represented as a string.
-   *
-   * @return the contractYaml
-   */
-  public String contractYaml() {
-    return contractYaml;
-  }
-
-  /**
    * Gets the assetIds.
    *
    * Data product assets to perform the bulkCopy.
@@ -326,6 +311,17 @@ public class CreateDataContractTestRunOptions extends GenericModel {
   }
 
   /**
+   * Gets the contractYaml.
+   *
+   * The contract content as YAML, represented as a string.
+   *
+   * @return the contractYaml
+   */
+  public String contractYaml() {
+    return contractYaml;
+  }
+
+  /**
    * Gets the dataContractId.
    *
    * ID of the data contract being tested.
@@ -334,6 +330,28 @@ public class CreateDataContractTestRunOptions extends GenericModel {
    */
   public String dataContractId() {
     return dataContractId;
+  }
+
+  /**
+   * Gets the contractTermsId.
+   *
+   * A unique identifier used to reduce the risk of dataset name collisions, such as a UUID.
+   *
+   * @return the contractTermsId
+   */
+  public String contractTermsId() {
+    return contractTermsId;
+  }
+
+  /**
+   * Gets the draftId.
+   *
+   * ID of the data product draft.
+   *
+   * @return the draftId
+   */
+  public String draftId() {
+    return draftId;
   }
 }
 

@@ -14,7 +14,6 @@
 package com.ibm.cloud.dph_services.dph.v1.model;
 
 import java.util.List;
-import java.util.Map;
 
 import com.google.gson.annotations.SerializedName;
 import com.ibm.cloud.sdk.core.service.model.GenericModel;
@@ -25,7 +24,7 @@ import com.ibm.cloud.sdk.core.service.model.GenericModel;
 public class DeliveryMethodConfig extends GenericModel {
 
   @SerializedName("delivery_methods")
-  protected List<Map<String, Object>> deliveryMethods;
+  protected List<DeliveryMethodConfigItem> deliveryMethods;
   @SerializedName("persist_consumer_connection")
   protected Boolean persistConsumerConnection;
 
@@ -38,7 +37,7 @@ public class DeliveryMethodConfig extends GenericModel {
    *
    * @return the deliveryMethods
    */
-  public List<Map<String, Object>> getDeliveryMethods() {
+  public List<DeliveryMethodConfigItem> getDeliveryMethods() {
     return deliveryMethods;
   }
 

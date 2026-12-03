@@ -108,6 +108,8 @@ public class DataProductDomainTest {
       .description("This is a description of the data product domain.")
       .id("testString")
       .createdBy("testString")
+      .lastUpdatedAt(DateUtils.parseAsDateTime("2019-01-01T12:00:00.000Z"))
+      .lastUpdatedBy("testString")
       .memberRoles(memberRolesSchemaModel)
       .xProperties(propertiesSchemaModel)
       .subDomains(java.util.Arrays.asList(initializeSubDomainModel))
@@ -120,6 +122,8 @@ public class DataProductDomainTest {
     assertEquals(dataProductDomainModel.description(), "This is a description of the data product domain.");
     assertEquals(dataProductDomainModel.id(), "testString");
     assertEquals(dataProductDomainModel.createdBy(), "testString");
+    assertEquals(dataProductDomainModel.lastUpdatedAt(), DateUtils.parseAsDateTime("2019-01-01T12:00:00.000Z"));
+    assertEquals(dataProductDomainModel.lastUpdatedBy(), "testString");
     assertEquals(dataProductDomainModel.memberRoles(), memberRolesSchemaModel);
     assertEquals(dataProductDomainModel.xProperties(), propertiesSchemaModel);
     assertEquals(dataProductDomainModel.subDomains(), java.util.Arrays.asList(initializeSubDomainModel));
@@ -135,6 +139,8 @@ public class DataProductDomainTest {
     assertEquals(dataProductDomainModelNew.description(), "This is a description of the data product domain.");
     assertEquals(dataProductDomainModelNew.id(), "testString");
     assertEquals(dataProductDomainModelNew.createdBy(), "testString");
+    assertEquals(dataProductDomainModelNew.lastUpdatedAt(), DateUtils.parseAsDateTime("2019-01-01T12:00:00.000Z"));
+    assertEquals(dataProductDomainModelNew.lastUpdatedBy(), "testString");
     assertEquals(dataProductDomainModelNew.memberRoles().toString(), memberRolesSchemaModel.toString());
     assertEquals(dataProductDomainModelNew.xProperties().toString(), propertiesSchemaModel.toString());
     assertEquals(dataProductDomainModelNew.subContainer().toString(), containerIdentityModel.toString());

@@ -14,6 +14,7 @@
 package com.ibm.cloud.dph_services.dph.v1.model;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import com.google.gson.annotations.SerializedName;
@@ -32,12 +33,18 @@ public class DataProductDomain extends GenericModel {
   protected String id;
   @SerializedName("created_by")
   protected String createdBy;
+  @SerializedName("last_updated_at")
+  protected Date lastUpdatedAt;
+  @SerializedName("last_updated_by")
+  protected String lastUpdatedBy;
   @SerializedName("member_roles")
   protected MemberRolesSchema memberRoles;
   @SerializedName("properties")
   protected PropertiesSchema xProperties;
   @SerializedName("sub_domains")
   protected List<InitializeSubDomain> subDomains;
+  @SerializedName("workflow_settings")
+  protected DomainWorkflowSettings workflowSettings;
   @SerializedName("sub_container")
   protected ContainerIdentity subContainer;
 
@@ -52,6 +59,8 @@ public class DataProductDomain extends GenericModel {
     private String description;
     private String id;
     private String createdBy;
+    private Date lastUpdatedAt;
+    private String lastUpdatedBy;
     private MemberRolesSchema memberRoles;
     private PropertiesSchema xProperties;
     private List<InitializeSubDomain> subDomains;
@@ -70,6 +79,8 @@ public class DataProductDomain extends GenericModel {
       this.description = dataProductDomain.description;
       this.id = dataProductDomain.id;
       this.createdBy = dataProductDomain.createdBy;
+      this.lastUpdatedAt = dataProductDomain.lastUpdatedAt;
+      this.lastUpdatedBy = dataProductDomain.lastUpdatedBy;
       this.memberRoles = dataProductDomain.memberRoles;
       this.xProperties = dataProductDomain.xProperties;
       this.subDomains = dataProductDomain.subDomains;
@@ -211,6 +222,28 @@ public class DataProductDomain extends GenericModel {
     }
 
     /**
+     * Set the lastUpdatedAt.
+     *
+     * @param lastUpdatedAt the lastUpdatedAt
+     * @return the DataProductDomain builder
+     */
+    public Builder lastUpdatedAt(Date lastUpdatedAt) {
+      this.lastUpdatedAt = lastUpdatedAt;
+      return this;
+    }
+
+    /**
+     * Set the lastUpdatedBy.
+     *
+     * @param lastUpdatedBy the lastUpdatedBy
+     * @return the DataProductDomain builder
+     */
+    public Builder lastUpdatedBy(String lastUpdatedBy) {
+      this.lastUpdatedBy = lastUpdatedBy;
+      return this;
+    }
+
+    /**
      * Set the memberRoles.
      *
      * @param memberRoles the memberRoles
@@ -268,6 +301,8 @@ public class DataProductDomain extends GenericModel {
     description = builder.description;
     id = builder.id;
     createdBy = builder.createdBy;
+    lastUpdatedAt = builder.lastUpdatedAt;
+    lastUpdatedBy = builder.lastUpdatedBy;
     memberRoles = builder.memberRoles;
     xProperties = builder.xProperties;
     subDomains = builder.subDomains;
@@ -361,6 +396,28 @@ public class DataProductDomain extends GenericModel {
   }
 
   /**
+   * Gets the lastUpdatedAt.
+   *
+   * Timestamp of the last update to the data product domain.
+   *
+   * @return the lastUpdatedAt
+   */
+  public Date lastUpdatedAt() {
+    return lastUpdatedAt;
+  }
+
+  /**
+   * Gets the lastUpdatedBy.
+   *
+   * The identifier of the user who last updated the data product domain.
+   *
+   * @return the lastUpdatedBy
+   */
+  public String lastUpdatedBy() {
+    return lastUpdatedBy;
+  }
+
+  /**
    * Gets the memberRoles.
    *
    * Member roles of a corresponding asset.
@@ -391,6 +448,17 @@ public class DataProductDomain extends GenericModel {
    */
   public List<InitializeSubDomain> subDomains() {
     return subDomains;
+  }
+
+  /**
+   * Gets the workflowSettings.
+   *
+   * The workflow settings of the data product domain.
+   *
+   * @return the workflowSettings
+   */
+  public DomainWorkflowSettings workflowSettings() {
+    return workflowSettings;
   }
 
   /**

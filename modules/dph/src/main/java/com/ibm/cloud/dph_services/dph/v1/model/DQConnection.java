@@ -22,7 +22,73 @@ public class DQConnection extends GenericModel {
 
   protected String id;
 
+  /**
+   * Builder.
+   */
+  public static class Builder {
+    private String id;
+
+    /**
+     * Instantiates a new Builder from an existing DQConnection instance.
+     *
+     * @param dqConnection the instance to initialize the Builder with
+     */
+    private Builder(DQConnection dqConnection) {
+      this.id = dqConnection.id;
+    }
+
+    /**
+     * Instantiates a new builder.
+     */
+    public Builder() {
+    }
+
+    /**
+     * Instantiates a new builder with required properties.
+     *
+     * @param id the id
+     */
+    public Builder(String id) {
+      this.id = id;
+    }
+
+    /**
+     * Builds a DQConnection.
+     *
+     * @return the new DQConnection instance
+     */
+    public DQConnection build() {
+      return new DQConnection(this);
+    }
+
+    /**
+     * Set the id.
+     *
+     * @param id the id
+     * @return the DQConnection builder
+     */
+    public Builder id(String id) {
+      this.id = id;
+      return this;
+    }
+  }
+
   protected DQConnection() { }
+
+  protected DQConnection(Builder builder) {
+    com.ibm.cloud.sdk.core.util.Validator.notNull(builder.id,
+      "id cannot be null");
+    id = builder.id;
+  }
+
+  /**
+   * New builder.
+   *
+   * @return a DQConnection builder
+   */
+  public Builder newBuilder() {
+    return new Builder(this);
+  }
 
   /**
    * Gets the id.
@@ -31,7 +97,7 @@ public class DQConnection extends GenericModel {
    *
    * @return the id
    */
-  public String getId() {
+  public String id() {
     return id;
   }
 }

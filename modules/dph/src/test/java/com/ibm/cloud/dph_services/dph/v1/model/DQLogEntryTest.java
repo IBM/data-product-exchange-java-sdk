@@ -16,6 +16,7 @@ package com.ibm.cloud.dph_services.dph.v1.model;
 import com.ibm.cloud.dph_services.dph.v1.model.DQLogEntry;
 import com.ibm.cloud.dph_services.dph.v1.utils.TestUtilities;
 import com.ibm.cloud.sdk.core.service.model.FileWithMetadata;
+import com.ibm.cloud.sdk.core.util.DateUtils;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
@@ -31,9 +32,27 @@ public class DQLogEntryTest {
 
   @Test
   public void testDQLogEntry() throws Throwable {
-    DQLogEntry dqLogEntryModel = new DQLogEntry();
-    assertNull(dqLogEntryModel.getLevel());
-    assertNull(dqLogEntryModel.getMessage());
-    assertNull(dqLogEntryModel.getTimestamp());
+    DQLogEntry dqLogEntryModel = new DQLogEntry.Builder()
+      .level("error")
+      .message("CDIWC6540E: Unexpected response from external service call")
+      .timestamp(DateUtils.parseAsDateTime("2026-01-18T16:18:15.155Z"))
+      .build();
+    assertEquals(dqLogEntryModel.level(), "error");
+    assertEquals(dqLogEntryModel.message(), "CDIWC6540E: Unexpected response from external service call");
+    assertEquals(dqLogEntryModel.timestamp(), DateUtils.parseAsDateTime("2026-01-18T16:18:15.155Z"));
+
+    String json = TestUtilities.serialize(dqLogEntryModel);
+
+    DQLogEntry dqLogEntryModelNew = TestUtilities.deserialize(json, DQLogEntry.class);
+    assertTrue(dqLogEntryModelNew instanceof DQLogEntry);
+    assertEquals(dqLogEntryModelNew.level(), "error");
+    assertEquals(dqLogEntryModelNew.message(), "CDIWC6540E: Unexpected response from external service call");
+    assertEquals(dqLogEntryModelNew.timestamp(), DateUtils.parseAsDateTime("2026-01-18T16:18:15.155Z"));
   }
+
+  @Test(expectedExceptions = IllegalArgumentException.class)
+  public void testDQLogEntryError() throws Throwable {
+    new DQLogEntry.Builder().build();
+  }
+
 }
